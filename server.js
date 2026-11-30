@@ -115,7 +115,7 @@ function send(res, code, obj) {
 const str = (v, max) => String(v ?? '').trim().slice(0, max);
 
 /* ---------- iş alanları ---------- */
-const STAGES = ['ÖLÇÜ ALINACAK', 'FİYAT AŞAMASINDA', 'TASARIM', 'İMALAT', 'MONTAJ', 'BİTTİ', 'TESLİM EDİLDİ'];
+const STAGES = ['ÖLÇÜ ALINACAK', 'FİYAT AŞAMASINDA', 'TASARIM', 'İMALAT', 'MONTAJ', 'BİTTİ', 'TESLİM EDİLDİ', 'İPTAL'];
 const YESNO = new Set(['EVET', 'HAYIR']);
 const FIELDS = ['tarih', 'fisNo', 'firma', 'tanim', 'maliyet', 'satis', 'kapora', 'termin', 'donus', 'alindi', 'durum', 'not'];
 const MONEY = new Set(['maliyet', 'satis', 'kapora']);
@@ -403,7 +403,7 @@ function dailySummary(day = dayKey(new Date())) {
   const jobs = all('SELECT * FROM jobs WHERE deleted_at IS NULL').map(jobRow);
   const custs = new Map(all('SELECT * FROM customers WHERE deleted_at IS NULL').map(r => [r.id, JSON.parse(r.data)]));
   const jday = j => j.tarih || dayKey(new Date(j.createdAt));
-  const done = j => j.durum === 'TESLİM EDİLDİ';
+  const done = j => j.durum === 'TESLİM EDİLDİ' || j.durum === 'İPTAL';
   const tomorrow = dayKey(new Date(Date.now() + 864e5));
   const today = jobs.filter(j => jday(j) === day);
   const bySrc = new Map();
@@ -411,7 +411,7 @@ function dailySummary(day = dayKey(new Date())) {
   return {
     day, n: today.length,
     sources: [...bySrc].sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${v}`).join(', ') || 'yok',
-    won: today.filter(j => j.alindi === 'EVET').length,
+    won: today.filter(j => j.alindi === 'EVET' && j.durum !== 'İPTAL').length,
     waiting: jobs.filter(j => !done(j) && j.alindi !== 'HAYIR' && j.donus !== 'EVET').length,
     late: jobs.filter(j => !done(j) && j.alindi !== 'HAYIR' && j.termin && j.termin < day).length,
     dueTomorrow: jobs.filter(j => !done(j) && j.alindi !== 'HAYIR' && j.termin === tomorrow).length

@@ -63,7 +63,7 @@ h1 span{display:inline-block;background:var(--accent);color:var(--accent-ink);pa
 .banner{background:var(--warn-bg);color:var(--warn);border-radius:8px;padding:8px 12px;font-size:14px;margin-bottom:10px}
 .list{display:flex;flex-direction:column;gap:8px;margin-top:4px}
 .job{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;display:grid;grid-template-columns:minmax(0,1.6fr) 120px 150px minmax(0,1fr) auto;gap:14px;align-items:center;border-left:5px solid var(--line)}
-.job.s-ÖLÇÜ{border-left-color:var(--danger)} .job.s-FİYAT{border-left-color:var(--warn)} .job.s-TASARIM{border-left-color:var(--info)} .job.s-İMALAT{border-left-color:var(--accent)} .job.s-MONTAJ{border-left-color:#8a5cd1} .job.s-BİTTİ{border-left-color:#0e8c8a} .job.s-TESLİM{border-left-color:var(--ok)}
+.job.s-ÖLÇÜ{border-left-color:var(--danger)} .job.s-FİYAT{border-left-color:var(--warn)} .job.s-TASARIM{border-left-color:var(--info)} .job.s-İMALAT{border-left-color:var(--accent)} .job.s-MONTAJ{border-left-color:#8a5cd1} .job.s-BİTTİ{border-left-color:#0e8c8a} .job.s-İPTAL{border-left-color:var(--muted)} .job.cancel{opacity:.6} .job.cancel .firm{text-decoration:line-through} .job.s-TESLİM{border-left-color:var(--ok)}
 .job.late{border-left-color:var(--danger)}
 .job.done{opacity:.72}
 .who{min-width:0}
@@ -423,7 +423,8 @@ legend{font-weight:600;font-size:13px;color:var(--muted);text-transform:uppercas
 <script>
 const PRICE="FİYAT AŞAMASINDA";
 const MEASURE="ÖLÇÜ ALINACAK";
-const STAGES=[MEASURE,PRICE,"TASARIM","İMALAT","MONTAJ","BİTTİ","TESLİM EDİLDİ"];
+const CANCEL="İPTAL";
+const STAGES=[MEASURE,PRICE,"TASARIM","İMALAT","MONTAJ","BİTTİ","TESLİM EDİLDİ",CANCEL];
 const TR="tr-TR";
 const $=s=>document.querySelector(s);
 const state={jobs:[],customers:[],sources:[],filter:"acik",q:"",loaded:false,tab:"isler",cFilter:"tum",cq:"",period:"ay",day:""};
@@ -442,8 +443,10 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 function toast(msg){document.querySelectorAll(".toast").forEach(x=>x.remove());const t=document.createElement("div");t.className="toast";t.setAttribute("role","status");t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
 
 const isDone=j=>j.durum==="TESLİM EDİLDİ";
-const isOpen=j=>j.alindi!=="HAYIR" && !isDone(j);
-const isLate=j=>!isDone(j)&&j.alindi!=="HAYIR"&&j.termin&&daysUntil(j.termin)<0;
+const isCancel=j=>j.durum===CANCEL;
+const isClosed=j=>isDone(j)||isCancel(j);
+const isOpen=j=>j.alindi!=="HAYIR" && !isClosed(j);
+const isLate=j=>!isClosed(j)&&j.alindi!=="HAYIR"&&j.termin&&daysUntil(j.termin)<0;
 const balance=j=>{const s=num(j.satis),k=num(j.kapora)||0;return s==null?null:s-k};
 const profit=j=>{const s=num(j.satis),m=num(j.maliyet);return s==null||m==null?null:s-m};
 const isAdmin=()=>!!me&&me.role==="admin";
@@ -520,15 +523,17 @@ const FILTERS=[
   {k:"acik",t:"Açık işler",f:isOpen},
   {k:"olcu",t:"Ölçü alınacaklar",f:j=>j.durum===MEASURE},
   {k:"fiyat",t:"Fiyat aşamasında",f:j=>j.durum===PRICE},
-  {k:"tahsil",t:"Tahsil edilecek",f:j=>j.alindi==="EVET"&&(balance(j)||0)>0},
+  {k:"tahsil",t:"Tahsil edilecek",f:j=>j.alindi==="EVET"&&!isCancel(j)&&(balance(j)||0)>0},
   {k:"bitti",t:"Bitti",f:j=>j.durum==="BİTTİ"},
   {k:"teslim",t:"Teslim edilen",f:isDone},
+  {k:"iptal",t:"İptal",f:isCancel},
   {k:"tum",t:"Tümü",f:()=>true}
 ];
 function sortJobs(a){
   return a.slice().sort((x,y)=>{
-    if(isDone(x)!==isDone(y))return isDone(x)?1:-1;
-    if(isDone(x))return (y.termin||y.tarih||"").localeCompare(x.termin||x.tarih||"");
+    const rk=j=>isCancel(j)?2:isDone(j)?1:0;
+    if(rk(x)!==rk(y))return rk(x)-rk(y);
+    if(isClosed(x))return (y.termin||y.tarih||"").localeCompare(x.termin||x.tarih||"");
     const dx=x.termin||"9999",dy=y.termin||"9999";
     return dx.localeCompare(dy)||(y.tarih||"").localeCompare(x.tarih||"");
   });
@@ -599,8 +604,8 @@ function renderJobs(){
   const jobs=state.jobs;
   const open=jobs.filter(isOpen),late=jobs.filter(isLate);
   const soon=open.filter(j=>{const d=daysUntil(j.termin);return d!=null&&d>=0&&d<=3});
-  const waiting=jobs.filter(j=>!isDone(j)&&j.donus!=="EVET");
-  const due=jobs.filter(j=>j.alindi==="EVET").reduce((s,j)=>s+Math.max(0,balance(j)||0),0);
+  const waiting=jobs.filter(j=>!isClosed(j)&&j.donus!=="EVET");
+  const due=jobs.filter(j=>j.alindi==="EVET"&&!isCancel(j)).reduce((s,j)=>s+Math.max(0,balance(j)||0),0);
   $("#stats").innerHTML=`
     <button class="stat" data-f="acik" type="button"><div class="n">${open.length}</div><div class="l">Açık iş</div></button>
     <button class="stat ${late.length?"alert":""}" data-f="acik" type="button"><div class="n">${late.length}<span style="font-size:16px;color:var(--muted);font-weight:600"> / ${soon.length}</span></div><div class="l">Geciken / 3 gün içinde</div></button>
@@ -623,9 +628,10 @@ function renderJobs(){
   L.innerHTML=rows.map(rowHtml).join("");
 }
 function rowHtml(j){
-  const d=daysUntil(j.termin), done=isDone(j), late=isLate(j);
+  const d=daysUntil(j.termin), done=isDone(j), cancel=isCancel(j), late=isLate(j);
   let dueCls="", rel="";
   if(!j.termin){dueCls="none"}
+  else if(cancel){rel="iptal edildi"}
   else if(done){rel="teslim edildi"}
   else if(d<0){dueCls="late";rel=`${-d} gün gecikti`}
   else if(d===0){dueCls="soon";rel="bugün"}
@@ -635,15 +641,16 @@ function rowHtml(j){
   const stageKey=(j.durum||"").split(" ")[0];
   const jc=jobCust(j);
   const flags=[jc?`<button type="button" class="tag" style="padding:0;background:none" data-act="cust" data-id="${jc.id}" title="Müşteri kartını aç">${srcTag(jc.kaynak)}</button>`:srcTag(null)];
-  if(j.alindi==="EVET")flags.push(`<span class="tag ok">İş alındı</span>`);
+  if(cancel)flags.push(`<span class="tag bad">İptal edildi</span>`);
+  else if(j.alindi==="EVET")flags.push(`<span class="tag ok">İş alındı</span>`);
   else if(j.alindi==="HAYIR")flags.push(`<span class="tag bad">İş alınmadı</span>`);
   else flags.push(`<span class="tag warn">Teklif aşamasında</span>`);
-  if(!done){
+  if(!done&&!cancel){
     flags.push(j.donus==="EVET"
       ?`<button type="button" class="tag ok" data-act="donus" data-id="${j.id}" title="Değiştirmek için dokunun">Dönüş yapıldı</button>`
       :`<button type="button" class="tag warn" data-act="donus" data-id="${j.id}" title="Dönüş yaptıysanız dokunun">Dönüş bekliyor</button>`);
   }
-  return `<article class="job s-${esc(stageKey)} ${late?"late":""} ${done?"done":""}">
+  return `<article class="job s-${esc(stageKey)} ${late?"late":""} ${done?"done":""} ${cancel?"cancel":""}">
     <div class="who">
       <div class="firm">${esc(up(j.firma))}</div>
       <div class="what">${esc(j.tanim)}</div>
@@ -680,7 +687,7 @@ function periodRange(p){
 const inRange=(day,[a,b])=>!!day&&day>=a&&day<=b;
 // Bir iş listesinin özeti: teklif, alınan, ciro, kâr, tahsil edilecek
 function sumJobs(js){
-  const won=js.filter(j=>j.alindi==="EVET"),decided=js.filter(j=>j.alindi==="EVET"||j.alindi==="HAYIR");
+  const won=js.filter(j=>j.alindi==="EVET"&&!isCancel(j)),decided=js.filter(j=>j.alindi==="EVET"||j.alindi==="HAYIR"||isCancel(j));
   return {n:js.length,won:won.length,decided:decided.length,
     ciro:won.reduce((s,j)=>s+(num(j.satis)||0),0),
     kar:won.reduce((s,j)=>s+(profit(j)||0),0),
@@ -857,8 +864,8 @@ document.addEventListener("change",async e=>{
   const s=e.target.closest('select[data-act="durum"]');
   if(!s)return;
   const ch={durum:s.value||null};const j=state.jobs.find(x=>x.id===s.dataset.id);
-  if(s.value&&s.value!=="TESLİM EDİLDİ"&&s.value!==PRICE&&s.value!==MEASURE&&j&&j.alindi!=="EVET")ch.alindi="EVET";
-  if(await patch(s.dataset.id,ch))toast(s.value==="TESLİM EDİLDİ"?"Teslim edildi olarak işaretlendi":"Durum: "+(s.value||"boş"));
+  if(s.value&&s.value!=="TESLİM EDİLDİ"&&s.value!==PRICE&&s.value!==MEASURE&&s.value!==CANCEL&&j&&j.alindi!=="EVET")ch.alindi="EVET";
+  if(await patch(s.dataset.id,ch))toast(s.value==="TESLİM EDİLDİ"?"Teslim edildi olarak işaretlendi":s.value===CANCEL?"İş iptal edildi":"Durum: "+(s.value||"boş"));
 });
 $("#q").addEventListener("input",e=>{state.q=e.target.value;render()});
 
