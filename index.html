@@ -30,7 +30,7 @@
     "addressCountry": "TR"
   },
   "hasMap": "https://maps.app.goo.gl/EEhwJXFecgeMGocp9",
-  "sameAs": ["https://www.instagram.com/cizgi.tabela/"]
+  "sameAs": ["https://www.instagram.com/cizgi.tabela/", "https://www.youtube.com/@cizgitabela"]
 }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -229,7 +229,9 @@ footer{border-top:1px solid var(--line);padding:32px 0 96px;color:var(--muted);f
 footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
 footer a{display:inline-flex;align-items:center;gap:8px}
 footer a:hover{color:var(--accent)}
-footer svg{width:20px;height:20px}
+footer svg{width:24px;height:24px}
+footer .social{display:flex;gap:6px}
+footer .social a{width:44px;height:44px;justify-content:center;border:1px solid var(--line);border-radius:50%}
 
 .wa-fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;width:60px;height:60px;border-radius:50%;background:#25d366;display:none;align-items:center;justify-content:center;box-shadow:0 10px 28px rgba(0,0,0,.45)}
 .wa-fab svg{width:32px;height:32px}
@@ -626,10 +628,14 @@ section.pin{padding:0}
 <footer>
   <div class="wrap">
     <span>© <span id="yr">2026</span> Çizgi Tabela Reklam · Süleymanpaşa, Tekirdağ</span>
-    <a href="https://www.instagram.com/cizgi.tabela/" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
-      @cizgi.tabela
-    </a>
+    <span class="social">
+      <a href="https://www.instagram.com/cizgi.tabela/" target="_blank" rel="noopener" aria-label="Instagram: @cizgi.tabela" title="@cizgi.tabela">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+      </a>
+      <a href="https://www.youtube.com/@cizgitabela" target="_blank" rel="noopener" aria-label="YouTube: @cizgitabela" title="@cizgitabela">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg>
+      </a>
+    </span>
   </div>
 </footer>
 
