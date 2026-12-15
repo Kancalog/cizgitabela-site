@@ -364,6 +364,23 @@ section.pin{padding:0}
   .lu-track{width:auto;overflow-x:auto}
 }
 </style>
+<style>
+.intro{background:#070708}
+.intro::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,transparent 42%,rgba(0,0,0,.7) 100%)}
+.intro .skip-hint{z-index:2}
+#fener{background:#0b0b0d;color:#f3f1ee}
+#fener .pin-stage{background:#0b0b0d}
+#fener .pin-kicker{color:var(--accent)}
+#fener .fn-lines{display:none}
+#fener .fn-meta p{color:#f3f1ee}
+#fener .fn-meta p b{color:#fff;font-size:30px;letter-spacing:.01em}
+#fener .fn-meta p>span:not(.fn-steps){display:block;color:rgba(243,241,238,.72);font-weight:500}
+#fener .fn-steps i{background:rgba(243,241,238,.2);width:26px}
+#fener .fn-steps i.on{background:var(--accent)}
+#fener .btn-dark{background:var(--accent);color:#141414}
+.kh-label{background:rgba(18,18,20,.82);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+@media (max-width:760px){#fener .fn-meta p b{font-size:23px}}
+</style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs id="fx"></defs></svg>
 
 
@@ -720,6 +737,7 @@ function logoShapes(T, total) {
 </script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/GammaCorrectionShader.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
@@ -727,123 +745,164 @@ function logoShapes(T, total) {
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
 <script>
 /* ======== Açılış sahnesi: Çizgi logosu, beton duvarda ışıklı kutu harf olarak ======== */
+/* ---- ortak yardımcılar ---- */
+function hasGamma(T) { return !!T.GammaCorrectionShader; }
+function lin(T, hex) { const c = new T.Color(hex); if (hasGamma(T)) c.convertSRGBToLinear(); return c; }
+function studioEnv(T, renderer) {           // cilalı yüzeyler için yumuşak ışık kutuları (stüdyo yansıması)
+  try {
+    const s = new T.Scene();
+    s.add(new T.Mesh(new T.BoxGeometry(70, 44, 70), new T.MeshBasicMaterial({ color: 0x0c0c0e, side: T.BackSide })));
+    const panel = (w, h, x, y, z, k, tint) => {
+      const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: new T.Color(k * tint[0], k * tint[1], k * tint[2]), side: T.DoubleSide }));
+      m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m);
+    };
+    panel(26, 12, -20, 13, 14, 6, [1, .96, .9]);
+    panel(10, 26, 24, 3, 8, 2.6, [.85, .92, 1]);
+    panel(34, 6, 0, 20, 2, 2.2, [1, 1, 1]);
+    panel(30, 8, 0, -4, 26, 1.4, [1, .85, .7]);
+    const pm = new T.PMREMGenerator(renderer);
+    const rt = pm.fromScene(s, .03); pm.dispose();
+    return rt.texture;
+  } catch (e) { return null; }
+}
+function grainPass(T) {                 // çok ince dalgalanma: koyu geçişlerdeki bantlaşmayı gizler
+  return new T.ShaderPass({
+    uniforms: { tDiffuse: { value: null }, amt: { value: .014 }, t: { value: 0 } },
+    vertexShader: 'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    fragmentShader: 'uniform sampler2D tDiffuse;uniform float amt,t;varying vec2 vUv;float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233))+t)*43758.5453);}void main(){vec4 c=texture2D(tDiffuse,vUv);float n=h(vUv*1731.0)-.5;gl_FragColor=vec4(c.rgb+n*amt,c.a);}'
+  });
+}
 function runIntro3D(canvas, onDone) {
   if (!window.THREE || !THREE.EffectComposer || !THREE.UnrealBloomPass) throw new Error('3D yok');
   const T = THREE, clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-  const fine = matchMedia('(pointer: fine)').matches;
+  const easeOut = t => 1 - Math.pow(1 - t, 4);
+  const G = hasGamma(T), fine = matchMedia('(pointer: fine)').matches;
   const renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(devicePixelRatio, fine ? 1.75 : 1.5));
   renderer.outputEncoding = T.sRGBEncoding;
-  renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = .95;
-  renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap;
-  const scene = new T.Scene(); scene.background = new T.Color(0x0a0a0b); scene.fog = new T.Fog(0x0a0a0b, 80, 200);
-  const camera = new T.PerspectiveCamera(34, 1, .1, 400);
+  const scene = new T.Scene(); scene.background = lin(T, 0x070708); scene.fog = new T.Fog(lin(T, 0x070708), 70, 190);
+  const env = studioEnv(T, renderer); if (env) scene.environment = env;
+  const camera = new T.PerspectiveCamera(32, 1, .1, 400);
 
-  // beton duvar dokusu
-  const c = document.createElement('canvas'); c.width = 1024; c.height = 512; const g = c.getContext('2d');
-  g.fillStyle = '#6f6b65'; g.fillRect(0, 0, 1024, 512);
-  const id = g.getImageData(0, 0, 1024, 512), d = id.data;
-  for (let i = 0; i < d.length; i += 4) { const n = (Math.random() - .5) * 26; d[i] += n; d[i + 1] += n; d[i + 2] += n; }
+  // koyu, ince dokulu sıva duvar (ışık vurunca yüzeyi belli olur)
+  const c = document.createElement('canvas'); c.width = c.height = 512; const g = c.getContext('2d');
+  g.fillStyle = '#2a2a2e'; g.fillRect(0, 0, 512, 512);
+  const id = g.getImageData(0, 0, 512, 512), d = id.data;
+  for (let i = 0; i < d.length; i += 4) { const n = (Math.random() - .5) * 22; d[i] += n; d[i + 1] += n; d[i + 2] += n; }
   g.putImageData(id, 0, 0);
-  for (let k = 0; k < 900; k++) { g.fillStyle = `rgba(20,18,16,${Math.random() * .18})`; g.beginPath(); g.arc(Math.random() * 1024, Math.random() * 512, Math.random() * 2.2, 0, 7); g.fill(); }
-  g.strokeStyle = 'rgba(25,23,21,.55)'; g.lineWidth = 2;
-  for (let x = 0; x <= 1024; x += 256) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 512); g.stroke(); }
-  g.beginPath(); g.moveTo(0, 256); g.lineTo(1024, 256); g.stroke();
-  g.fillStyle = 'rgba(15,14,13,.7)'; for (let x = 64; x < 1024; x += 128) for (let y = 64; y < 512; y += 128) { g.beginPath(); g.arc(x, y, 5, 0, 7); g.fill(); }
-  const tex = new T.CanvasTexture(c); tex.wrapS = tex.wrapT = T.RepeatWrapping; tex.repeat.set(5, 3); tex.encoding = T.sRGBEncoding;
-  const wall = new T.Mesh(new T.PlaneGeometry(260, 160), new T.MeshStandardMaterial({ map: tex, roughness: .96, color: 0xb9b3aa }));
-  wall.position.z = -1.9; wall.receiveShadow = true; scene.add(wall);
+  const tex = new T.CanvasTexture(c); tex.wrapS = tex.wrapT = T.RepeatWrapping; tex.repeat.set(14, 9); tex.anisotropy = 4;
+  if (G) tex.encoding = T.sRGBEncoding;
+  const wall = new T.Mesh(new T.PlaneGeometry(260, 160), new T.MeshStandardMaterial({ map: tex, bumpMap: tex, bumpScale: 1.4, roughness: .86, metalness: 0, color: lin(T, 0xffffff), envMapIntensity: .15 }));
+  wall.position.z = -1.9; scene.add(wall);
 
   const LS = logoShapes(T, 36), H = LS.H, total = LS.total;
-  const extr = { depth: 2.2, bevelEnabled: true, bevelThickness: .1, bevelSize: .06, bevelSegments: 3, curveSegments: 14 };
-  const sideMat = new T.MeshStandardMaterial({ color: 0x1a1a1b, roughness: .32, metalness: .9 });
-  const mat = (col, em) => { const m = new T.MeshStandardMaterial({ color: col, emissive: em, emissiveIntensity: 0, roughness: .28 }); m.color.convertSRGBToLinear(); m.emissive.convertSRGBToLinear(); return m; };
+  const extr = { depth: 2.2, bevelEnabled: true, bevelThickness: .12, bevelSize: .07, bevelSegments: 4, curveSegments: 16 };
+  const sideMat = new T.MeshStandardMaterial({ color: lin(T, 0x2b2c30), roughness: .3, metalness: .95, envMapIntensity: 1.1 });
+  const OFF = lin(T, 0x140c08), ON = lin(T, 0xff7a1f);
+  const faceMat = () => { const m = new T.MeshPhysicalMaterial({ color: lin(T, 0xff7a1f), emissive: lin(T, 0xff4a00), emissiveIntensity: 0, roughness: .16, clearcoat: 1, clearcoatRoughness: .06, envMapIntensity: .9 }); return m; };
 
-  // harfler: logodaki ÇİZGİ'nin kendisi
   const logo = new T.Group(); scene.add(logo);
-  const parts = [];   // yanacak her parça: { mats:[{m,max}], lights:[{l,max}], at }
+  const parts = [];
   LS.letters.forEach((q, i) => {
-    const face = mat(0xff7a1f, 0xff4a00);
-    const m = new T.Mesh(new T.ExtrudeGeometry(q.shape, extr), [face, sideMat]);
-    m.castShadow = true; logo.add(m);
-    const L = new T.PointLight(0xff7424, 0, 11, 2); L.position.set(q.cx, 0, -1.1); logo.add(L);
-    parts.push({ mats: [{ m: face, max: 1.25 }], lights: [{ l: L, max: 2.4 }], at: 1.15 + i * .26 });
+    const face = faceMat();
+    const m = new T.Mesh(new T.ExtrudeGeometry(q.shape, extr), [face, sideMat]); logo.add(m);
+    const L = new T.PointLight(lin(T, 0xff6a1a), 0, 17, 2); L.position.set(q.cx, 0, -1.2); logo.add(L);
+    parts.push({ mats: [{ m: face, max: 1.05 }], lights: [{ l: L, max: 5.2 }], at: 1.5 + i * .3, tint: face });
   });
   LS.marks.forEach(q => {
-    const mf = mat(0xf4f1ea, 0xffffff);
-    const mm = new T.Mesh(new T.ExtrudeGeometry(q.shape, { ...extr, depth: 1.6 }), [mf, sideMat]);
-    mm.position.z = .3; mm.castShadow = true; logo.add(mm);
-    parts.push({ mats: [{ m: mf, max: .55 }], lights: [], at: 2.45 });
+    const mf = new T.MeshPhysicalMaterial({ color: lin(T, 0xf4f1ea), emissive: lin(T, 0xffffff), emissiveIntensity: 0, roughness: .2, clearcoat: 1, clearcoatRoughness: .08 });
+    const mm = new T.Mesh(new T.ExtrudeGeometry(q.shape, { ...extr, depth: 1.6 }), [mf, sideMat]); mm.position.z = .3; logo.add(mm);
+    parts.push({ mats: [{ m: mf, max: .5 }], lights: [], at: 3.0, tint: mf, off: lin(T, 0x2a2a2c), on: lin(T, 0xf4f1ea) });
   });
 
-  // kalem ucu: logonun kendisindeki kalem (logodaki oran ve konumla)
-  const px2u = total / 650;                                   // logo pikseli -> sahne birimi (yazı genişliği 650px)
-  const nibW = 243 * px2u, nibH = 262 * px2u;
-  const nibMat = new T.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false });
+  // kalem ucu
+  const px2u = total / 650, nibW = 243 * px2u, nibH = 262 * px2u;
+  const nibMat = new T.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, color: new T.Color(.64, .64, .64) });
   const nib = new T.Mesh(new T.PlaneGeometry(nibW, nibH), nibMat);
   const nibBottom = H / 2 + 47 * px2u * .9;
   nib.position.set(23.5 * px2u, nibBottom + nibH / 2, .8); logo.add(nib);
-  const nibLight = new T.PointLight(0xfff0e0, 0, 12, 2); nibLight.position.set(23.5 * px2u, nibBottom + nibH / 2, -1); logo.add(nibLight);
-  new T.TextureLoader().load('img/logo-nib.webp', t => { t.encoding = T.sRGBEncoding; t.anisotropy = 8; nibMat.map = t; nibMat.needsUpdate = true; });
-  parts.push({ mats: [], lights: [{ l: nibLight, max: .9 }], at: .35, img: nibMat });
-  const tip = new T.Vector3(0, nibBottom + nibH, 0);       // kompozisyonun üst sınırı için
+  const nibLight = new T.PointLight(lin(T, 0xfff0e0), 0, 12, 2); nibLight.position.set(23.5 * px2u, nibBottom + nibH / 2, -1); logo.add(nibLight);
+  new T.TextureLoader().load('img/logo-nib.webp', t => { if (G) t.encoding = T.sRGBEncoding; t.anisotropy = 8; nibMat.map = t; nibMat.needsUpdate = true; });
+  parts.push({ mats: [], lights: [{ l: nibLight, max: .6 }], at: .9, img: nibMat });
+  const tip = new T.Vector3(0, nibBottom + nibH, 0);
 
-  // "tabela reklam" (logodaki yazının kendisi)
-  const tagMat = new T.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false });
+  // "tabela reklam" yazısı
+  const tagMat = new T.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, color: new T.Color(.72, .72, .72) });
   const tagW = total * .98, tagH = tagW * 164 / 1260;
   const tag = new T.Mesh(new T.PlaneGeometry(tagW, tagH), tagMat);
-  tag.position.set(0, -H / 2 - tagH / 2 - .9, .6); logo.add(tag);
-  new T.TextureLoader().load('img/logo-tagline.webp', t => { t.encoding = T.sRGBEncoding; t.anisotropy = 8; tagMat.map = t; tagMat.needsUpdate = true; });
-  parts.push({ mats: [], lights: [], at: 2.7, tag: true });
+  tag.position.set(0, -H / 2 - tagH / 2 - 1.15, .6); logo.add(tag);
+  new T.TextureLoader().load('img/logo-tagline.webp', t => { if (G) t.encoding = T.sRGBEncoding; t.anisotropy = 8; tagMat.map = t; tagMat.needsUpdate = true; });
+  parts.push({ mats: [], lights: [], at: 3.25, tag: true });
 
-  // ışıklar
-  scene.add(new T.HemisphereLight(0x9aa4b0, 0x1a1512, .22));
-  const key = new T.SpotLight(0xfff1e0, 1.05, 150, Math.PI / 7, .6, 1.4);
-  key.position.set(-38, 36, 30); key.castShadow = true; key.shadow.mapSize.set(1024, 1024); key.shadow.bias = -.0004; scene.add(key, key.target);
-  const rim = new T.DirectionalLight(0xffb27a, .25); rim.position.set(30, -10, 20); scene.add(rim);
+  // ÇİZGİ: harflerle yazının arasına çekilen ışıklı çizgi
+  const lineY = -H / 2 - .55;
+  const lineMat = new T.MeshBasicMaterial({ color: new T.Color(G ? 2.6 : 1.2, G ? .95 : .5, G ? .22 : .1) });
+  const line = new T.Mesh(new T.BoxGeometry(total * .96, .09, .09), lineMat);
+  line.position.set(0, lineY, .5); line.scale.x = .0001; logo.add(line);
+  const lineGlow = new T.PointLight(lin(T, 0xff7a2a), 0, 22, 2); lineGlow.position.set(0, lineY, 2); logo.add(lineGlow);
+
+  // havada süzülen ışık tozu
+  const N = 150, pos = new Float32Array(N * 3);
+  for (let i = 0; i < N; i++) { pos[i * 3] = (Math.random() - .5) * 60; pos[i * 3 + 1] = (Math.random() - .5) * 30; pos[i * 3 + 2] = -1 + Math.random() * 16; }
+  const pg = new T.BufferGeometry(); pg.setAttribute('position', new T.BufferAttribute(pos, 3));
+  const dust = new T.Points(pg, new T.PointsMaterial({ color: lin(T, 0xffb27a), size: .1, transparent: true, opacity: .0, depthWrite: false, blending: T.AdditiveBlending, sizeAttenuation: true }));
+  scene.add(dust);
+
+  scene.add(new T.HemisphereLight(lin(T, 0x8d97a6), lin(T, 0x15110e), .16));
+  const key = new T.DirectionalLight(lin(T, 0xfff1e0), .7); key.position.set(-26, 22, 30); scene.add(key);
+  const rim = new T.DirectionalLight(lin(T, 0x7aa6ff), .35); rim.position.set(30, 10, -14); scene.add(rim);
 
   const composer = new T.EffectComposer(renderer);
   composer.addPass(new T.RenderPass(scene, camera));
-  const bloom = new T.UnrealBloomPass(new T.Vector2(256, 256), .75, .5, .7); composer.addPass(bloom);
+  const bloom = new T.UnrealBloomPass(new T.Vector2(256, 256), .8, .5, G ? .62 : .5); composer.addPass(bloom);
+  if (G) composer.addPass(new T.ShaderPass(T.GammaCorrectionShader));
+  const grain = grainPass(T); composer.addPass(grain);
 
-  // kompozisyon: kalem ucu tepesinden yazının altına kadar ekrana sığsın
   const topY = tip.y + 1, botY = tag.position.y - tagH / 2, midY = (topY + botY) / 2, compH = topY - botY;
   let baseDist = 60;
   const resize = () => {
     const w = innerWidth, h = innerHeight;
     renderer.setSize(w, h, false); composer.setSize(w, h); bloom.resolution.set(w / 2, h / 2);
-    camera.aspect = w / h; camera.fov = w / h < .8 ? 42 : 34; camera.updateProjectionMatrix();
+    camera.aspect = w / h; camera.fov = w / h < .8 ? 42 : 32; camera.updateProjectionMatrix();
     const vf = T.MathUtils.degToRad(camera.fov / 2), hf = Math.atan(Math.tan(vf) * camera.aspect);
-    baseDist = Math.max((total / 2 + 5) / Math.tan(hf), (compH / 2 + 4) / Math.tan(vf));
+    baseDist = Math.max((total / 2 + 5) / Math.tan(hf), (compH / 2 + 4.5) / Math.tan(vf));
   };
   resize(); addEventListener('resize', resize);
 
-  const flick = t => t <= 0 ? 0 : t < .07 ? .9 : t < .14 ? .08 : t < .2 ? 1 : t < .27 ? .25 : t < .36 ? 1 : t < .42 ? .55 : 1;
+  const flick = t => t <= 0 ? 0 : t < .07 ? .85 : t < .13 ? .06 : t < .2 ? 1 : t < .26 ? .3 : t < .34 ? 1 : t < .4 ? .6 : 1;
   let px = 0, py = 0, tpx = 0, tpy = 0;
   const onMove = e => { tpx = e.clientX / innerWidth * 2 - 1; tpy = -(e.clientY / innerHeight * 2 - 1); };
   addEventListener('pointermove', onMove, { passive: true });
 
   let t0 = null, raf = 0, finished = false;
-  const DONE_AT = 3.7;
+  const DONE_AT = 4.7;
   const tick = now => {
     if (t0 === null) t0 = now;
     const t = (now - t0) / 1000;
-    // kalem ucu yanar, çizgiyi çeker
-    // her parça sırayla, tabela gibi titreyerek yanar
+    // çizgi ortadan iki yana çekilir
+    const lp = easeOut(clamp((t - .35) / 1.15));
+    line.scale.x = Math.max(.0001, lp);
+    const lineLit = clamp((t - .3) / .4) * (1 - .35 * ease(clamp((t - 3.6) / 1)));
+    lineMat.color.setRGB((G ? 2.6 : 1.2) * lineLit, (G ? .95 : .5) * lineLit, (G ? .22 : .1) * lineLit);
+    lineGlow.intensity = lineLit * 1.6;
+    dust.material.opacity = clamp(t / 1.6) * .5;
+    dust.position.set(Math.sin(t * .22) * .9, Math.cos(t * .17) * .6 + t * .05, 0);
     parts.forEach(P => {
       const v = flick(t - P.at);
       P.mats.forEach(o => o.m.emissiveIntensity = v * o.max);
+      if (P.tint) P.tint.color.copy(P.off || OFF).lerp(P.on || ON, Math.min(1, v));
       P.lights.forEach(o => o.l.intensity = v * o.max);
-      if (P.tag) tagMat.opacity = tagMat.map ? v : 0;   // görsel yüklenmeden asla boş panel görünmez
+      if (P.tag) tagMat.opacity = tagMat.map ? clamp(t - P.at, 0, 1) * .98 : 0;   // yazı yumuşakça belirir
       if (P.img) P.img.opacity = P.img.map ? v : 0;
     });
-    // kamera: yavaşça yaklaşır, imleçle hafif oynar
+    bloom.strength = .55 + clamp((t - 1.4) / 1.8) * .45;
     px += (tpx - px) * .05; py += (tpy - py) * .05;
-    const zoom = 1 + .28 * (1 - ease(clamp(t / 3.4)));
-    const dist = baseDist * zoom, yaw = px * .12, pitch = py * .05 + .04;
+    const zoom = 1 + .22 * (1 - ease(clamp(t / 4.6)));
+    const dist = baseDist * zoom, yaw = px * .1 + Math.sin(t * .35) * .018, pitch = py * .04 + .035;
     camera.position.set(Math.sin(yaw) * dist, midY + Math.sin(pitch) * dist * .5, Math.cos(yaw) * dist);
     camera.lookAt(0, midY, 0);
+    grain.uniforms.t.value = (now % 1000) / 1000;
     composer.render();
     if (!finished && t > DONE_AT) { finished = true; onDone(); }
     raf = requestAnimationFrame(tick);
@@ -1033,120 +1092,171 @@ function runIntro3D(canvas, onDone) {
   // ---- Kutu harf: ÇİZGİ harfleri katmanlarına ayrılır, birleşir ve yanar ----
   let fenerP = 0, fener3D = null;
   function buildFener(canvas) {
-    if (!window.THREE) throw new Error('3D yok');
-    const T = THREE;
-    const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+    if (!window.THREE || !THREE.EffectComposer || !THREE.UnrealBloomPass) throw new Error('3D yok');
+    const T = THREE, G = hasGamma(T), coarse = !matchMedia('(pointer: fine)').matches;
+    const renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, coarse ? 1.5 : 1.75));
     renderer.outputEncoding = T.sRGBEncoding;
-    renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1;
     const scene = new T.Scene();
     const camera = new T.PerspectiveCamera(30, 1, .1, 300);
+    const env = studioEnv(T, renderer); if (env) scene.environment = env;
 
-    // logodaki ÇİZGİ'nin kendisi (açılıştaki ile aynı şekiller)
+    // arka plan: koyu stüdyo, ortada hafif ışık
+    const bc = document.createElement('canvas'); bc.width = bc.height = 512; const bg = bc.getContext('2d');
+    const gr = bg.createRadialGradient(256, 230, 20, 256, 256, 360); gr.addColorStop(0, '#222226'); gr.addColorStop(.3, '#19191c'); gr.addColorStop(.6, '#0f0f11'); gr.addColorStop(1, '#070708');
+    bg.fillStyle = gr; bg.fillRect(0, 0, 512, 512);
+    const bid = bg.getImageData(0, 0, 512, 512), bd = bid.data;
+    for (let i = 0; i < bd.length; i += 4) { const n = (Math.random() - .5) * 5; bd[i] += n; bd[i + 1] += n; bd[i + 2] += n; }
+    bg.putImageData(bid, 0, 0);
+    const bgTex = new T.CanvasTexture(bc); if (G) bgTex.encoding = T.sRGBEncoding; scene.background = bgTex;
+
     const LS = logoShapes(T, 36), H = LS.H, total = LS.total;
-
-    const DEPTH = 2.2;                                                  // kutunun derinliği
-    const M = (o) => { const m = new T.MeshStandardMaterial(Object.assign({ transparent: true }, o)); m.color.convertSRGBToLinear(); if (m.emissive) m.emissive.convertSRGBToLinear(); return m; };
+    const DEPTH = 2.2;
+    const M = o => {
+      const P = o.clearcoat ? T.MeshPhysicalMaterial : T.MeshStandardMaterial;
+      const m = new P(Object.assign({ transparent: true, envMapIntensity: .9 }, o));
+      m.color = lin(T, o.color); if (o.emissive !== undefined) m.emissive = lin(T, o.emissive); return m;
+    };
     const makeMats = () => ({
-      back: M({ color: 0x3a3a3f, roughness: .8, metalness: .1 }),
-      led: M({ color: 0xf2f2f2, emissive: 0xfff4e6, emissiveIntensity: 0, roughness: .4 }),
-      ledPcb: M({ color: 0x1d1d1f, roughness: .6 }),
-      side: M({ color: 0x1b1b1d, roughness: .3, metalness: .85, side: T.DoubleSide }),
-      face: M({ color: 0xf07a2c, emissive: 0xff3c00, emissiveIntensity: 0, roughness: .25 }),
-      mark: M({ color: 0xf4f1ea, emissive: 0xffffff, emissiveIntensity: 0, roughness: .3 })
+      back: M({ color: 0x555860, roughness: .45, metalness: .75 }),
+      led: M({ color: 0xffffff, emissive: 0xfff0dc, emissiveIntensity: 0, roughness: .3 }),
+      ledPcb: M({ color: 0x151517, roughness: .5, metalness: .4 }),
+      side: M({ color: 0xcfd2d8, roughness: .26, metalness: 1, side: T.DoubleSide, envMapIntensity: 1.2 }),
+      face: M({ color: 0xff7a1f, emissive: 0xff4a00, emissiveIntensity: 0, roughness: .16, clearcoat: 1, clearcoatRoughness: .06 }),
+      mark: M({ color: 0xf4f1ea, emissive: 0xffffff, emissiveIntensity: 0, roughness: .2, clearcoat: 1, clearcoatRoughness: .08 })
     });
-    const mats = makeMats();            // anlatılan harf (Z)
-    const matsO = makeMats();           // diğer harfler
+    const mats = makeMats(), matsO = makeMats();
     const hidden = new T.MeshBasicMaterial({ visible: false });
 
     const word = new T.Group(); scene.add(word);
     const layers = { back: new T.Group(), led: new T.Group(), side: new T.Group(), face: new T.Group() };
     Object.values(layers).forEach(g => word.add(g));
 
-    // bir şeklin içine eşit aralıklı LED modül diz
     const inside = (pts, x, y) => { let c = false; for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) { const a = pts[i], b = pts[j]; if ((a.y > y) !== (b.y > y) && x < (b.x - a.x) * (y - a.y) / (b.y - a.y) + a.x) c = !c; } return c; };
     const ledGeo = new T.BoxGeometry(.5, .24, .14), pcbGeo = new T.BoxGeometry(.74, .12, .05);
-    const addLeds = (shape, ox, oy, step, ms) => {
+    const addLeds = (shape, step, ms) => {
       const pts = shape.extractPoints(10).shape, bb = new T.Box2().setFromPoints(pts);
       for (let y = bb.min.y + step * .55; y < bb.max.y; y += step) for (let x = bb.min.x + step * .55; x < bb.max.x; x += step) {
         if (!inside(pts, x, y) || !inside(pts, x - .4, y) || !inside(pts, x + .4, y) || !inside(pts, x, y - .26) || !inside(pts, x, y + .26)) continue;
-        const l = new T.Mesh(ledGeo, ms.led); l.position.set(ox + x, oy + y, 0); layers.led.add(l);
-        const p = new T.Mesh(pcbGeo, ms.ledPcb); p.position.set(ox + x, oy + y, -.1); layers.led.add(p);
+        const l = new T.Mesh(ledGeo, ms.led); l.position.set(x, y, 0); layers.led.add(l);
+        const p = new T.Mesh(pcbGeo, ms.ledPcb); p.position.set(x, y, -.1); layers.led.add(p);
       }
     };
-    const piece = (shape, ox, oy, isMark, ms) => {
-      const back = new T.Mesh(new T.ExtrudeGeometry(shape, { depth: .22, bevelEnabled: false, curveSegments: 14 }), ms.back);
-      back.position.set(ox, oy, 0); layers.back.add(back);
-      const side = new T.Mesh(new T.ExtrudeGeometry(shape, { depth: DEPTH, bevelEnabled: false, curveSegments: 14 }), [hidden, ms.side]);
-      side.position.set(ox, oy, 0); layers.side.add(side);
-      const face = new T.Mesh(new T.ExtrudeGeometry(shape, { depth: .2, bevelEnabled: true, bevelThickness: .05, bevelSize: .05, bevelSegments: 2, curveSegments: 14 }), isMark ? ms.mark : ms.face);
-      face.position.set(ox, oy, 0); layers.face.add(face);
-      if (!isMark) addLeds(shape, ox, oy, 1.05, ms);
+    // anlatılan harfin (Z) hatları: odak dışındaki katmanlar çizim gibi görünür
+    const outlineMat = { back: null, led: null, side: null, face: null };
+    const mkLine = () => new T.LineBasicMaterial({ color: lin(T, 0xff8a3a), transparent: true, opacity: 0 });
+    Object.keys(outlineMat).forEach(k => outlineMat[k] = mkLine());
+    const outDepth = { back: .22, led: .0, side: DEPTH, face: .2 };
+    const ZI = 2;
+    const edgeOf = (shape, depth) => new T.EdgesGeometry(new T.ExtrudeGeometry(shape, { depth, bevelEnabled: false, curveSegments: 12 }), 25);
+    const piece = (shape, isMark, ms, li) => {
+      const back = new T.Mesh(new T.ExtrudeGeometry(shape, { depth: .22, bevelEnabled: false, curveSegments: 16 }), ms.back); layers.back.add(back);
+      const side = new T.Mesh(new T.ExtrudeGeometry(shape, { depth: DEPTH, bevelEnabled: false, curveSegments: 16 }), [hidden, ms.side]); layers.side.add(side);
+      const face = new T.Mesh(new T.ExtrudeGeometry(shape, { depth: .2, bevelEnabled: true, bevelThickness: .06, bevelSize: .06, bevelSegments: 3, curveSegments: 16 }), isMark ? ms.mark : ms.face); layers.face.add(face);
+      if (!isMark) addLeds(shape, 1.05, ms);
+      if (li === ZI) {
+        ['back', 'side', 'face'].forEach(k => layers[k].add(new T.LineSegments(edgeOf(shape, outDepth[k]), outlineMat[k])));
+        if (!isMark) { const bx = new T.Box2().setFromPoints(shape.extractPoints(10).shape); outlineMat.led.userData = { bx }; }
+      }
     };
-    const zCenter = LS.letters[2].cx;                                 // anlatılan harf: Z
-    LS.letters.forEach((q, li) => piece(q.shape, 0, 0, false, li === 2 ? mats : matsO));
-    LS.marks.forEach(q => piece(q.shape, 0, 0, true, q.letter === 2 ? mats : matsO));
+    LS.letters.forEach((q, li) => piece(q.shape, false, li === ZI ? mats : matsO, li));
+    LS.marks.forEach(q => piece(q.shape, true, q.letter === ZI ? mats : matsO, q.letter === ZI ? ZI : -1));
+    const zCenter = LS.letters[ZI].cx;
+    const zb = LS.letters[ZI].shape.extractPoints(10).shape, zbb = new T.Box2().setFromPoints(zb);
+    // LED katmanı için Z'nin çerçevesi
+    const ledFrame = new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(zbb.max.x - zbb.min.x, zbb.max.y - zbb.min.y, .02)), outlineMat.led);
+    ledFrame.position.set((zbb.max.x + zbb.min.x) / 2, (zbb.max.y + zbb.min.y) / 2, 0); layers.led.add(ledFrame);
 
-    // katmanların birleşik ve açılmış konumları (z)
-    const Z = { back: { a: 0, b: -6.2 }, led: { a: .38, b: -2.6 }, side: { a: 0, b: 0 }, face: { a: DEPTH, b: DEPTH + 4.4 } };
+    const Z = { back: { a: 0, b: -5.2 }, led: { a: .38, b: -2.3 }, side: { a: 0, b: 0 }, face: { a: DEPTH, b: DEPTH + 2.8 } };
 
-    scene.add(new T.HemisphereLight(0xfff1e6, 0x5a3a24, .8));
-    const key = new T.DirectionalLight(0xffffff, 1.05); key.position.set(-14, 16, 22); scene.add(key);
-    const rim = new T.DirectionalLight(0xffc28a, .6); rim.position.set(18, -6, -10); scene.add(rim);
-    const glowA = new T.PointLight(0xff7a2a, 0, 40, 2); glowA.position.set(-9, 0, 7); word.add(glowA);
-    const glowB = new T.PointLight(0xff7a2a, 0, 40, 2); glowB.position.set(9, 0, 7); word.add(glowB);
+    // katmanları bağlayan ince kılavuz çizgiler (mühendislik çizimi hissi)
+    const cornerXY = [[zbb.min.x, zbb.min.y], [zbb.max.x, zbb.min.y], [zbb.max.x, zbb.max.y], [zbb.min.x, zbb.max.y]];
+    const guidePos = new Float32Array(cornerXY.length * 6);
+    const guideGeo = new T.BufferGeometry(); guideGeo.setAttribute('position', new T.BufferAttribute(guidePos, 3));
+    const guideMat = new T.LineDashedMaterial({ color: lin(T, 0xff8a3a), transparent: true, opacity: 0, dashSize: .5, gapSize: .45 });
+    const guides = new T.LineSegments(guideGeo, guideMat); word.add(guides);
+
+    // gece için duvar (sadece en sonda belirir)
+    const wc = document.createElement('canvas'); wc.width = wc.height = 256; const wg = wc.getContext('2d');
+    wg.fillStyle = '#212226'; wg.fillRect(0, 0, 256, 256);
+    const wid = wg.getImageData(0, 0, 256, 256), wd = wid.data;
+    for (let i = 0; i < wd.length; i += 4) { const n = (Math.random() - .5) * 20; wd[i] += n; wd[i + 1] += n; wd[i + 2] += n; }
+    wg.putImageData(wid, 0, 0);
+    const wallTex = new T.CanvasTexture(wc); wallTex.wrapS = wallTex.wrapT = T.RepeatWrapping; wallTex.repeat.set(24, 14); if (G) wallTex.encoding = T.sRGBEncoding;
+    const wallMat = new T.MeshStandardMaterial({ map: wallTex, bumpMap: wallTex, bumpScale: 1, color: lin(T, 0xffffff), roughness: .9, metalness: 0, transparent: true, opacity: 0, depthWrite: false, envMapIntensity: .1 });
+    const wall = new T.Mesh(new T.PlaneGeometry(160, 90), wallMat); wall.position.z = -.4; word.add(wall);
+    const halos = [-12, -4, 4, 12].map(x => { const l = new T.PointLight(lin(T, 0xff6a1a), 0, 24, 2); l.position.set(x, 0, 1.1); word.add(l); return l; });
+
+    scene.add(new T.HemisphereLight(lin(T, 0xdfe6f2), lin(T, 0x2a2018), .32));
+    const key = new T.DirectionalLight(lin(T, 0xffffff), 1.0); key.position.set(-14, 16, 22); scene.add(key);
+    const rim = new T.DirectionalLight(lin(T, 0x7aa6ff), .7); rim.position.set(18, -4, -12); scene.add(rim);
+
+    const composer = new T.EffectComposer(renderer);
+    composer.addPass(new T.RenderPass(scene, camera));
+    const bloom = new T.UnrealBloomPass(new T.Vector2(256, 256), .2, .4, G ? .8 : .6); composer.addPass(bloom);
+    if (G) composer.addPass(new T.ShaderPass(T.GammaCorrectionShader));
+    const grain = grainPass(T); composer.addPass(grain);
 
     let fitDist = 80, fitZ = 60;
     const resize = () => {
       const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return;
-      renderer.setSize(w, h, false); camera.aspect = w / h;
+      renderer.setSize(w, h, false); composer.setSize(w, h); bloom.resolution.set(w / 2, h / 2);
+      camera.aspect = w / h;
       camera.fov = w / h < .8 ? 38 : 30; camera.updateProjectionMatrix();
       const vf = T.MathUtils.degToRad(camera.fov / 2), hf = Math.atan(Math.tan(vf) * camera.aspect);
-      const wide = w / h < .8 ? 1.3 : 1.5;                           // masaüstünde yazıya yer kalsın
+      const wide = w / h < .8 ? 1.3 : 1.5;
       fitDist = Math.max((total / 2) * wide / Math.tan(hf), (H + 6) / 2 / Math.tan(vf));
-      const zW = w / h < .8 ? 8.6 : 11.5;                              // açılmış Z harfinin kapladığı alan
+      const zW = w / h < .8 ? 9.4 : 12.5;
       fitZ = Math.max(zW / Math.tan(hf), (H + 5) / 2 / Math.tan(vf));
     };
     resize(); addEventListener('resize', resize);
 
-    // etiket: o an anlatılan katmanın yanında durur
     const label = document.getElementById('khLabel');
     const anchor = new T.Vector3();
-    const flick = t => t <= 0 ? 0 : t < .06 ? .8 : t < .12 ? .1 : t < .18 ? 1 : t < .25 ? .3 : t < .34 ? 1 : t < .4 ? .6 : 1;
-    let litAt = -1, sp = 0, lastNow = 0;
+    let sp = 0, lastNow = 0;
     const order = ['back', 'led', 'side', 'face'];
     const frame = (now, stepIdx) => {
       const p = fenerP, dt = Math.min(.25, lastNow ? (now - lastNow) / 1000 : .016); lastNow = now;
       sp += (p - sp) * (1 - Math.exp(-dt * 7));
-      const open = ease(clamp((sp - .1) / .16)) * (1 - ease(clamp((sp - .72) / .12)));   // açıl → birleş
-      const turn = ease(clamp((sp - .06) / .2)) * (1 - ease(clamp((sp - .7) / .14)));     // 3/4 açıya dön → karşıya
+      const open = ease(clamp((sp - .13) / .15)) * (1 - ease(clamp((sp - .72) / .12)));
+      const turn = ease(clamp((sp - .08) / .2)) * (1 - ease(clamp((sp - .7) / .14)));
       word.rotation.y = -.95 * turn;
       word.rotation.x = .18 * turn + .04;
       word.position.x = -zCenter * open;
       for (const n of order) layers[n].position.z = Z[n].a + (Z[n].b - Z[n].a) * open;
 
-      // anlatılan katman öne çıkar, diğerleri soluklaşır
       const focus = stepIdx >= 1 && stepIdx <= 4 ? order[stepIdx - 1] : null;
-      const dim = n => focus && open > .5 ? (n === focus ? 1 : .18) : 1;
-      const lerpOp = (m, v) => { m.opacity += (v - m.opacity) * .15; m.depthWrite = m.opacity > .9; };
+      const exploded = focus && open > .5;
+      const dim = n => exploded ? (n === focus ? 1 : 0) : 1;
+      const kk = 1 - Math.exp(-dt * 9);
+      const lerpOp = (m, v) => { m.opacity += (v - m.opacity) * kk; m.depthWrite = m.opacity > .9; m.visible = m.opacity > .02; };
       lerpOp(mats.back, dim('back')); lerpOp(mats.led, dim('led')); lerpOp(mats.ledPcb, dim('led'));
       lerpOp(mats.side, dim('side')); lerpOp(mats.face, dim('face')); lerpOp(mats.mark, dim('face'));
-      const others = 1 - clamp(open * 1.6);                            // anlatım sırasında diğer harfler kaybolur
-      Object.values(matsO).forEach(m => { m.opacity = others; m.depthWrite = others > .9; m.visible = others > .01; });
+      const others = (1 - ease(clamp((sp - .06) / .08))) + ease(clamp((sp - .74) / .1)); const othersC = clamp(others);
+      Object.values(matsO).forEach(m => { m.opacity = othersC; m.depthWrite = othersC > .9; m.visible = othersC > .01; });
+      // odak dışındaki katmanların hatları
+      Object.keys(outlineMat).forEach(k => { const want = (exploded && k !== focus ? .55 : 0) * clamp(open * 3); outlineMat[k].opacity += (want - outlineMat[k].opacity) * kk; });
 
-      // gece: harfler kaydırdıkça yumuşakça yanar (titreme yok)
+      // kılavuz çizgileri: arka panelden ön yüze
+      const zA = layers.back.position.z, zB = layers.face.position.z + DEPTH;
+      cornerXY.forEach((c, i) => { guidePos.set([c[0], c[1], zA, c[0], c[1], zB], i * 6); });
+      guideGeo.attributes.position.needsUpdate = true; guides.computeLineDistances();
+      guideMat.opacity = clamp(open * 2 - .3) * .4;
+
+      // gece: harfler yumuşakça yanar
       const v = ease(clamp((sp - .8) / .1));
-      const ledShow = focus === 'led' ? .9 : 0;
-      mats.led.emissiveIntensity += (Math.max(ledShow, v * 1.2) - mats.led.emissiveIntensity) * .2;
-      matsO.led.emissiveIntensity = v * 1.2;
-      mats.face.emissiveIntensity = matsO.face.emissiveIntensity = v * .5;
-      mats.mark.emissiveIntensity = matsO.mark.emissiveIntensity = v * .55;
-      glowA.intensity = glowB.intensity = v * .9;
-      key.intensity = 1.05 - v * .55;
+      const ledShow = focus === 'led' ? 1.5 : 0;
+      mats.led.emissiveIntensity += (Math.max(ledShow, v * 1.4) - mats.led.emissiveIntensity) * kk;
+      matsO.led.emissiveIntensity = v * 1.4;
+      mats.face.emissiveIntensity = matsO.face.emissiveIntensity = v * .9;
+      mats.mark.emissiveIntensity = matsO.mark.emissiveIntensity = v * .6;
+      halos.forEach(l => l.intensity = v * 3.2);
+      wallMat.opacity = v; wallMat.depthWrite = v > .95; wall.visible = v > .01;
+      key.intensity = 1.0 - v * .5;
+      bloom.strength = .12 + v * .75 + (focus === 'led' && open > .5 ? .35 : 0);
 
-      // kamera
-      camera.position.set(0, 1 + turn * 4, fitDist + (fitZ - fitDist) * open);
-      camera.lookAt(0, .6, 0);
+      camera.position.set(Math.sin(now / 3200) * .5 * open, 1 + turn * 4, fitDist + (fitZ - fitDist) * open);
+      camera.lookAt(0, .6 - 1.5 * open, 0);
       word.updateMatrixWorld();
 
       if (label) {
@@ -1160,7 +1270,8 @@ function runIntro3D(canvas, onDone) {
           label.classList.add('on');
         } else label.classList.remove('on');
       }
-      renderer.render(scene, camera);
+      grain.uniforms.t.value = (now % 1000) / 1000;
+      composer.render();
     };
     return { frame, resize };
   }
