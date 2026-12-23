@@ -1,0 +1,599 @@
+# -*- coding: utf-8 -*-
+"""Çizgi Yapı site üreticisi.
+
+Kullanım:  python3 build.py [dil]      (varsayılan: tr)
+Çıktı:     out/  (düz HTML dosyaları; göreli bağlantılar, yol öneki ile de çalışır)
+"""
+import os, sys, html, shutil, hashlib, importlib, re
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+LANG = sys.argv[1] if len(sys.argv) > 1 else 'tr'
+C = importlib.import_module('content_' + LANG)
+UI, PRODUCTS, GROUPS = C.UI, C.PRODUCTS, C.GROUPS
+OUT = os.path.join(HERE, 'out')
+PREFIX = '' if LANG == 'tr' else LANG + '-'
+
+
+def e(s):
+    return html.escape(s, quote=True)
+
+
+def href(page):
+    return PREFIX + page + '.html'
+
+
+def pdir(slug):
+    return href('urun-' + slug)
+
+
+def gdir(slug):
+    return href('rehber-' + slug)
+
+
+def pre(s):
+    return PREFIX + s
+
+
+# ----------------------------------------------------------------- simgeler
+_I = {
+    'arrow': '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    'arrow-l': '<path d="M19 12H5M11 6l-6 6 6 6"/>',
+    'chev-d': '<path d="M6 9l6 6 6-6"/>',
+    'chev-r': '<path d="M9 6l6 6-6 6"/>',
+    'check': '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    'plus': '<path d="M12 5v14M5 12h14"/>',
+    'info': '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+    'phone': '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+    'wa': '<path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M8.5 8.5c0 4 3 7 7 7l1-2-2.5-1-1 1c-1.5-.6-2.4-1.5-3-3l1-1-1-2.5z"/>',
+    'pin': '<path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+    'search': '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/>',
+    'ruler': '<rect x="3" y="8" width="18" height="8" rx="1.5"/><path d="M7 8v3M11 8v4M15 8v3"/>',
+    'key': '<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/>',
+    'wrench': '<path d="M14.5 6.5a4 4 0 0 0-5 5L3.5 17.5a1.8 1.8 0 0 0 3 3l6-6a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5z"/>',
+    'menu': '<path d="M3 7h18M3 12h18M3 17h18"/>',
+    'x': '<path d="M6 6l12 12M18 6L6 18"/>',
+    'doc': '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',
+    'palette': '<path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.5-2s0-2 1.5-2h2a3 3 0 0 0 3-3A9 9 0 0 0 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15" cy="7.5" r="1"/>',
+    'list': '<path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/>',
+    'print': '<path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/>',
+    'camera': '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+    'book': '<path d="M4 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4zM20 5h-6M20 5v13h-6"/>',
+}
+
+
+def ic(name, cls=''):
+    return '<svg class="ico %s" viewBox="0 0 24 24" aria-hidden="true">%s</svg>' % (cls, _I[name])
+
+
+# ----------------------------------------------------------------- yardımcılar
+def wa_link(text=None):
+    u = 'https://wa.me/' + C.WA_NUMBER
+    if text:
+        from urllib.parse import quote
+        u += '?text=' + quote(text, safe='')
+    return u
+
+
+def group_of(slug):
+    return PRODUCTS[slug]['group']
+
+
+def group_obj(key):
+    return [g for g in GROUPS if g['key'] == key][0]
+
+
+def card(slug, loading='lazy', extra_attr=''):
+    p = PRODUCTS[slug]
+    g = group_obj(p['group'])
+    return (
+        '<a class="pcard" href="%s" data-group="%s"%s>'
+        '<div class="ph"><img src="img/%s.jpg" alt="%s" width="1200" height="900" loading="%s" decoding="async">'
+        '<span class="tag">%s</span></div>'
+        '<div class="pb"><small>%s</small><h3>%s</h3><p>%s</p>'
+        '<span class="more">%s %s</span></div></a>'
+    ) % (pdir(slug), p['group'], extra_attr, slug, e(p['title']) + ' — ' + e(UI['sample_tag'].lower()), loading,
+         e(UI['sample_tag']), e(g['short']), e(p['title']), e(p['short']), e(UI['view_system']), ic('arrow'))
+
+
+def sec_head(kick, h, sub=None, link=None):
+    out = '<div class="sec-head rv"><div><span class="kick"><i></i>%s</span><h2>%s</h2>' % (e(kick), e(h))
+    if sub:
+        out += '<p>%s</p>' % e(sub)
+    out += '</div>'
+    if link:
+        out += '<a class="link-arrow" href="%s">%s %s</a>' % (link[0], e(link[1]), ic('arrow'))
+    return out + '</div>'
+
+
+def steps(compact=False):
+    out = '<ol class="steps%s">' % (' compact' if compact else '')
+    for i, (t, d) in enumerate(C.PROCESS, 1):
+        out += '<li class="step rv"><b>%02d</b><h3>%s</h3><p>%s</p></li>' % (i, e(t), e(d))
+    return out + '</ol>'
+
+
+def faq_list(items):
+    out = '<div class="faq">'
+    for q, a in items:
+        out += ('<details class="faq-i rv"><summary><span>%s</span><span class="pl">%s</span></summary>'
+                '<div class="ans"><p>%s</p></div></details>') % (e(q), ic('plus'), e(a))
+    return out + '</div>'
+
+
+def quote_form(fid='q'):
+    opts = '<option value="">%s</option>' % e(UI['f_unsure'])
+    for g in GROUPS:
+        opts += '<optgroup label="%s">' % e(g['title'])
+        for s in g['items']:
+            opts += '<option value="%s">%s</option>' % (e(PRODUCTS[s]['title']), e(PRODUCTS[s]['title']))
+        opts += '</optgroup>'
+    return (
+        '<div class="formcard"><form data-wa data-num="%(num)s" data-intro="%(intro)s" data-l-name="%(ln)s" '
+        'data-l-phone="%(lp)s" data-l-system="%(ls)s" data-l-msg="%(lm)s" novalidate>'
+        '<div class="row2">'
+        '<div class="fld" data-fld="name"><label for="%(id)s-n">%(fn)s *</label><input id="%(id)s-n" name="fname" type="text" autocomplete="name" required>'
+        '<span class="err">%(req)s</span></div>'
+        '<div class="fld" data-fld="phone"><label for="%(id)s-p">%(fp)s *</label><input id="%(id)s-p" name="fphone" type="tel" autocomplete="tel" inputmode="tel" placeholder="05__ ___ __ __" required>'
+        '<span class="err">%(req)s</span></div></div>'
+        '<div class="fld"><label for="%(id)s-s">%(fs)s</label><select id="%(id)s-s" name="fsystem">%(opts)s</select></div>'
+        '<div class="fld"><label for="%(id)s-m">%(fm)s</label><textarea id="%(id)s-m" name="fmsg" placeholder="%(ph)s"></textarea></div>'
+        '<button class="btn btn-wa" type="submit">%(wai)s %(send)s</button>'
+        '<p class="fnote">%(note)s</p></form></div>'
+    ) % dict(num=C.WA_NUMBER, intro=e(UI['wa_intro']), ln=e(UI['wa_name']), lp=e(UI['wa_phone']), ls=e(UI['wa_system']),
+             lm=e(UI['wa_msg']), id=fid, fn=e(UI['f_name']), fp=e(UI['f_phone']), fs=e(UI['f_system']), fm=e(UI['f_msg']),
+             ph=e(UI['f_msg_ph']), opts=opts, send=e(UI['f_send']), note=e(UI['f_note']), req=e(UI['f_required']),
+             wai=ic('wa'))
+
+
+def contact_list():
+    return (
+        '<ul class="contact-list">'
+        '<li><span class="ci">%s</span><div><small>%s</small><a href="tel:%s">%s</a></div></li>'
+        '<li><span class="ci">%s</span><div><small>%s</small><a href="%s" target="_blank" rel="noopener">%s</a></div></li>'
+        '<li><span class="ci">%s</span><div><small>%s</small><span class="v">%s</span><br><a href="%s" target="_blank" rel="noopener" style="font-size:14px;color:#e4a06a">%s</a></div></li>'
+        '</ul>'
+    ) % (ic('phone'), e(UI['phone_label']), C.PHONE_TEL, e(C.PHONE_DISPLAY),
+         ic('wa'), UI['wa_label'], wa_link(), e(C.PHONE_DISPLAY),
+         ic('pin'), e(UI['address_label']), e(C.ADDRESS), C.MAPS, e(UI['open_map']))
+
+
+# ----------------------------------------------------------------- sayfa kabuğu
+CSS_V = hashlib.md5(open(os.path.join(HERE, 'static', 'site.css'), 'rb').read()).hexdigest()[:8]
+JS_V = hashlib.md5(open(os.path.join(HERE, 'static', 'site.js'), 'rb').read()).hexdigest()[:8]
+
+
+def header(active):
+    n = UI['nav']
+
+    def link(key, page):
+        cur = ' aria-current="page"' if active == key else ''
+        return '<a href="%s"%s>%s</a>' % (href(page), cur, e(n[key]))
+
+    mega = '<div class="mega" aria-label="%s"><div class="wrap in2">' % e(n['products'])
+    for g in GROUPS:
+        mega += '<div><h3>%s</h3><ul>' % e(g['short'])
+        for s in g['items']:
+            mega += '<li><a href="%s">%s</a></li>' % (pdir(s), e(PRODUCTS[s]['nav']))
+        mega += '</ul></div>'
+    mega += ('<div class="promo"><b>%s</b><p>%s</p><a class="btn btn-acc btn-sm" href="%s">%s</a></div>'
+             '</div></div>') % (e(UI['free_survey']), e(UI['cta_p']), href('iletisim'), e(UI['quote']))
+    cur_p = ' aria-current="page"' if active == 'products' else ''
+    nav = ('<nav class="nav" aria-label="Ana menü">'
+           '%s'
+           '<div class="has-mega"><a href="%s"%s aria-haspopup="true">%s %s</a>%s</div>'
+           '%s%s%s%s</nav>') % (
+        link('about', 'kurumsal'), href('urunler'), cur_p, e(n['products']), ic('chev-d'), mega,
+        link('projects', 'projeler'), link('docs', 'dokumanlar'), link('guide', 'rehber'), link('contact', 'iletisim'))
+
+    drawer = '<div class="drawer" id="drawer"><a href="%s">%s</a>' % (href('index'), e(n['home']))
+    drawer += '<a href="%s">%s</a>' % (href('kurumsal'), e(n['about']))
+    drawer += '<details><summary>%s %s</summary>' % (e(n['products']), ic('chev-d'))
+    for g in GROUPS:
+        drawer += '<h4>%s</h4>' % e(g['title'])
+        for s in g['items']:
+            drawer += '<a href="%s">%s</a>' % (pdir(s), e(PRODUCTS[s]['nav']))
+    drawer += '</details>'
+    for key, page in (('projects', 'projeler'), ('docs', 'dokumanlar'), ('guide', 'rehber'), ('contact', 'iletisim')):
+        drawer += '<a href="%s">%s</a>' % (href(page), e(n[key]))
+    drawer += '<a class="btn btn-acc" href="%s">%s</a>' % (href('iletisim'), e(UI['quote']))
+    drawer += '<a class="btn btn-line" href="tel:%s">%s %s</a></div>' % (C.PHONE_TEL, ic('phone'), e(C.PHONE_DISPLAY))
+
+    return (
+        '<a class="skip" href="#main">%s</a>'
+        '<header class="hdr"><div class="wrap in">'
+        '<a class="logo" href="%s" aria-label="%s"><i></i><em style="font-style:normal">%s <span>%s</span></em></a>'
+        '%s'
+        '<div class="hdr-cta"><a class="hdr-tel" href="tel:%s">%s%s</a><a class="btn btn-acc btn-sm" href="%s">%s</a></div>'
+        '<button class="burger" type="button" aria-label="%s" aria-expanded="false" aria-controls="drawer">%s%s</button>'
+        '</div></header>%s'
+    ) % (e(UI['skip']), href('index'), e(UI['site_name']), e(UI['brand_a']), e(UI['brand_b']), nav,
+         C.PHONE_TEL, ic('phone'), e(C.PHONE_DISPLAY), href('iletisim'), e(UI['quote']),
+         e(UI['menu']), ic('menu', 'm'), ic('x', 'x'), drawer)
+
+
+def footer():
+    n = UI['nav']
+    col_prod = '<ul>'
+    for s in ['kis-bahcesi', 'katlanir-cam', 'bioklimatik-pergola', 'giyotin-cam', 'kapi-pencere', 'giydirme-cephe', 'ofis-bolme']:
+        col_prod += '<li><a href="%s">%s</a></li>' % (pdir(s), e(PRODUCTS[s]['nav']))
+    col_prod += '<li><a href="%s">%s →</a></li></ul>' % (href('urunler'), e(UI['view_all_products']))
+    col_co = '<ul>'
+    for key, page in (('about', 'kurumsal'), ('projects', 'projeler'), ('docs', 'dokumanlar'), ('guide', 'rehber'), ('contact', 'iletisim')):
+        col_co += '<li><a href="%s">%s</a></li>' % (href(page), e(n[key]))
+    col_co += '<li><a href="%s">%s</a></li></ul>' % (href('renk-kartelasi'), e(C.COLORS['h1']))
+    return (
+        '<footer class="ftr"><div class="wrap"><div class="cols">'
+        '<div class="brand"><a class="logo" href="%s"><i></i><em style="font-style:normal">%s <span>%s</span></em></a><p>%s</p></div>'
+        '<div><h4>%s</h4>%s</div><div><h4>%s</h4>%s</div>'
+        '<div><h4>%s</h4><a class="tel" href="tel:%s">%s</a><address>%s</address>'
+        '<ul><li><a href="%s" target="_blank" rel="noopener">%s</a></li><li><a href="%s">%s</a></li></ul></div>'
+        '</div><div class="bottom"><span>%s</span><span>%s</span></div></div></footer>'
+        '<a class="wa-float" href="%s" target="_blank" rel="noopener" aria-label="WhatsApp">%s</a>'
+    ) % (href('index'), e(UI['brand_a']), e(UI['brand_b']), e(UI['footer_blurb']),
+         e(UI['footer_products']), col_prod, e(UI['footer_company']), col_co,
+         e(UI['footer_contact']), C.PHONE_TEL, e(C.PHONE_DISPLAY), e(C.ADDRESS),
+         wa_link(), UI['wa_label'], href('iletisim'), e(n['contact']),
+         e(UI['footer_copy']), e(UI['footer_note']), wa_link(), ic('wa'))
+
+
+def shell(fname, title, desc, body, active=None, extra_head=''):
+    doc = (
+        '<!doctype html>\n<html lang="%s" dir="%s">\n<head>\n<meta charset="utf-8">\n'
+        '<meta name="viewport" content="width=device-width,initial-scale=1">\n'
+        '<meta name="robots" content="noindex">\n<title>%s</title>\n<meta name="description" content="%s">\n'
+        '<meta name="theme-color" content="#101214">\n'
+        '<meta property="og:type" content="website"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:locale" content="tr_TR">\n'
+        '<link rel="icon" href="favicon.svg" type="image/svg+xml">\n'
+        '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
+        '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&amp;display=swap">\n'
+        '<link rel="stylesheet" href="site.css?v=%s">\n%s'
+        '<script>document.documentElement.className+=" js"</script>\n</head>\n<body>\n%s\n<main id="main">\n%s\n</main>\n%s\n'
+        '<script src="site.js?v=%s" defer></script>\n</body>\n</html>\n'
+    ) % (C.LANG, C.DIR, e(title), e(desc), e(title), e(desc), CSS_V, extra_head, header(active), body, footer(), JS_V)
+    with open(os.path.join(OUT, fname), 'w', encoding='utf-8') as f:
+        f.write(doc)
+
+
+def crumb(items):
+    out = '<nav class="crumb" aria-label="Sayfa yolu">'
+    for i, (label, url) in enumerate(items):
+        if i:
+            out += ic('chev-r')
+        if url:
+            out += '<a href="%s">%s</a>' % (url, e(label))
+        else:
+            out += '<span aria-current="page">%s</span>' % e(label)
+    return out + '</nav>'
+
+
+def cta_band(title=None, text=None, system=None):
+    msg = None
+    if system:
+        msg = '%s — %s' % (UI['wa_intro'], system)
+    return (
+        '<section class="sec"><div class="wrap"><div class="ctaband rv"><div><h2>%s</h2><p>%s</p></div>'
+        '<div class="btns"><a class="btn btn-acc" href="%s" target="_blank" rel="noopener">%s %s</a>'
+        '<a class="btn btn-ghost" href="tel:%s">%s %s</a></div></div></div></section>'
+    ) % (e(title or (UI['cta_h'] if system else UI['cta_h_generic'])), e(text or UI['cta_p']), wa_link(msg), ic('wa'), e(UI['cta_wa']), C.PHONE_TEL,
+         ic('phone'), e(C.PHONE_DISPLAY))
+
+
+# ----------------------------------------------------------------- sayfalar
+def page_home():
+    # kaydırıcı
+    slides = ''
+    for k, s in enumerate(C.HERO_SLIDES):
+        p = PRODUCTS[s]
+        slides += (
+            '<div class="slide%s" role="group" aria-roledescription="slide" aria-label="%d / %d" data-name="%s" data-href="%s">'
+            '<img src="img/hero-%s.jpg" alt="%s" width="2000" height="1000"%s decoding="async"></div>'
+        ) % (' is-active' if k == 0 else '', k + 1, len(C.HERO_SLIDES), e(p['title']), pdir(s), s,
+             e(p['title'] + ' — ' + UI['sample_tag'].lower()), ' fetchpriority="high"' if k == 0 else ' loading="lazy"')
+    first = PRODUCTS[C.HERO_SLIDES[0]]
+    hero = (
+        '<section class="hero is-play" data-slider aria-roledescription="carousel" aria-label="%s">'
+        '<div class="slides">%s</div><div class="shade"></div><span class="tag">%s</span>'
+        '<div class="copy"><div class="wrap"><div class="in">'
+        '<span class="kick"><i></i>%s</span>'
+        '<h1>%s</h1><p class="sub">%s</p>'
+        '<div class="btns"><a class="btn btn-acc" href="%s">%s %s</a><a class="btn btn-ghost" href="%s">%s</a></div>'
+        '</div></div></div>'
+        '<div class="hbar"><div class="wrap in"><div class="hcur"><div class="hcount"><b>01</b><span> / 05</span></div>'
+        '<div class="hname"><small>%s</small><a href="%s"><span>%s</span>%s</a></div></div>'
+        '<div class="hnav"><button type="button" data-dir="-1" aria-label="%s">%s</button>'
+        '<button type="button" data-dir="1" aria-label="%s">%s</button></div>%s</div></div>'
+        '<div class="hprog" aria-hidden="true"><i></i></div></section>'
+    ) % (e(UI['featured_kicker']), slides, e(UI['sample_tag']),
+         e('Çizgi Yapı · Tekirdağ'), e(C.HOME['h1']), e(C.HOME['sub']),
+         href('iletisim'), e(UI['free_survey']), ic('arrow'), href('urunler'), e(UI['explore_products']),
+         e(UI['featured_kicker']), pdir(C.HERO_SLIDES[0]), e(first['title']), ic('arrow'),
+         e(UI['prev']), ic('arrow-l'), e(UI['next']), ic('arrow'),
+         '<div class="hdots">' + ''.join('<button type="button" aria-label="%s %d"></button>' % (e(UI['slide']), k + 1) for k in range(len(C.HERO_SLIDES))) + '</div>')
+
+    icons = ['search', 'ruler', 'key', 'wrench']
+    values = '<section class="values"><div class="wrap"><ul>'
+    for k, (t, d) in enumerate(C.VALUES):
+        values += '<li class="rv"><span class="vi">%s</span><div><h3>%s</h3><p>%s</p></div></li>' % (ic(icons[k]), e(t), e(d))
+    values += '</ul></div></section>'
+
+    chips = '<div class="chips" data-filter="#home-grid" role="group" aria-label="%s">' % e(UI['group_label'])
+    chips += '<button type="button" class="chip" data-group="all" aria-pressed="true">%s</button>' % e(UI['all'])
+    for g in GROUPS:
+        chips += '<button type="button" class="chip" data-group="%s" aria-pressed="false">%s</button>' % (g['key'], e(g['short']))
+    chips += '</div>'
+    grid = '<div class="pgrid" id="home-grid">'
+    for g in GROUPS:
+        for s in g['items']:
+            grid += card(s)
+    grid += '</div>'
+    products = ('<section class="sec alt" id="urunler"><div class="wrap">%s%s%s</div></section>'
+                % (sec_head(UI['products_kicker'], UI['products_h'], UI['products_sub'], (href('urunler'), UI['view_all_products'])), chips, grid))
+
+    areas = '<section class="sec"><div class="wrap">%s<div class="areas c5">' % sec_head(UI['areas_kicker'], UI['areas_h'])
+    for a in C.AREAS:
+        links = ''.join('<li><a href="%s">%s</a></li>' % (pdir(s), e(PRODUCTS[s]['nav'])) for s in a['links'])
+        areas += '<div class="area rv"><h3>%s</h3><p>%s</p><ul>%s</ul></div>' % (e(a['title']), e(a['text']), links)
+    areas += '</div></div></section>'
+
+    process = '<section class="sec alt"><div class="wrap">%s%s</div></section>' % (sec_head(UI['process_kicker'], UI['process_h']), steps())
+    faq_side = (
+        '<aside class="side rv"><div class="sidecard"><h3>%s</h3><p>%s</p>'
+        '<a class="tel" href="tel:%s">%s%s</a>'
+        '<a class="btn btn-acc" href="%s" target="_blank" rel="noopener">%s %s</a></div></aside>'
+    ) % (e(UI['faq_side_h']), e(UI['faq_side_p']), C.PHONE_TEL, ic('phone'), e(C.PHONE_DISPLAY), wa_link(UI['wa_intro']), ic('wa'), UI['wa_label'])
+    faq = '<section class="sec" id="sss"><div class="wrap">%s<div class="faqwrap">%s%s</div></div></section>' % (sec_head(UI['faq_kicker'], UI['faq_h']), faq_list(C.FAQ), faq_side)
+
+    quote = (
+        '<section class="sec dark" id="teklif"><div class="wrap"><div class="quote">'
+        '<div class="rv"><span class="kick"><i></i>%s</span><h2>%s</h2><p class="sub">%s</p>%s</div>'
+        '<div class="rv">%s</div></div></div></section>'
+    ) % (e(UI['quote_kicker']), e(UI['quote_h']), e(UI['quote_sub']), contact_list(), quote_form('hq'))
+
+    guides = '<section class="sec alt"><div class="wrap">%s<div class="gcards">' % sec_head(UI['guide_kicker'], UI['guide_h'], None, (href('rehber'), C.GUIDE_INDEX['h1']))
+    for g in C.GUIDES:
+        guides += ('<a class="gcard rv" href="%s"><span class="meta">%s · %s</span><h3>%s</h3><p>%s</p><span class="more">%s %s</span></a>'
+                   % (gdir(g['slug']), e(UI['guide_kicker']), e(g['read']), e(g['title']), e(g['summary']), e(UI['read_more']), ic('arrow')))
+    guides += '</div></div></section>'
+
+    shell(href('index'), UI['home_title'], UI['home_desc'], hero + values + products + areas + process + faq + quote + guides, 'home')
+
+
+def page_products_index():
+    chips = '<div class="chips" data-filter="#all-grid" role="group" aria-label="%s">' % e(UI['group_label'])
+    chips += '<button type="button" class="chip" data-group="all" aria-pressed="true">%s</button>' % e(UI['all'])
+    for g in GROUPS:
+        chips += '<button type="button" class="chip" data-group="%s" aria-pressed="false">%s</button>' % (g['key'], e(g['short']))
+    chips += '</div>'
+    body = (
+        '<section class="phead"><div class="wrap">%s<h1>%s</h1><p class="lead">%s</p></div></section>'
+        '<section class="sec"><div class="wrap">%s<div class="pgrid" id="all-grid">'
+    ) % (crumb([(UI['breadcrumb_home'], href('index')), (UI['nav']['products'], None)]), e(UI['products_h']), e(UI['products_sub']), chips)
+    for g in GROUPS:
+        for s in g['items']:
+            body += card(s)
+    body += '</div></div></section>' + cta_band()
+    shell(href('urunler'), UI['nav']['products'] + ' | ' + UI['site_name'], UI['products_sub'], body, 'products')
+
+
+def page_product(slug):
+    p = PRODUCTS[slug]
+    g = group_obj(p['group'])
+    hero = (
+        '<section class="phero"><div class="wrap">%s<div class="grid"><div>'
+        '<a class="pgroup" href="%s#%s"><i></i>%s</a><h1>%s</h1><p class="lead">%s</p>'
+        '<div class="btns"><a class="btn btn-acc" href="%s" target="_blank" rel="noopener">%s %s</a>'
+        '<a class="btn btn-line" href="#sss">%s</a></div></div>'
+        '<div class="figure"><img src="img/%s.jpg" alt="%s" width="1200" height="900" fetchpriority="high"><span class="tag">%s</span></div>'
+        '</div></div></section>'
+    ) % (crumb([(UI['breadcrumb_home'], href('index')), (UI['nav']['products'], href('urunler')), (p['nav'], None)]),
+         href('urunler'), g['key'], e(g['short']), e(p['title']), e(p['lead']),
+         wa_link('%s — %s' % (UI['wa_intro'], p['title'])), ic('wa'), e(UI['free_survey']), e(UI['faq_short_h']),
+         slug, e(p['title'] + ' — ' + UI['sample_tag'].lower()), e(UI['sample_tag']))
+
+    main = '<section class="what rv"><h2>%s</h2>%s</section>' % (e(UI['what_h']), ''.join('<p>%s</p>' % e(x) for x in p['what']))
+    if p.get('table'):
+        t = '<section class="rv"><div class="tablewrap"><table class="opt"><thead><tr><th>Cam türü</th><th>Özellik</th><th>Tipik kullanım</th></tr></thead><tbody>'
+        for a, b, c in p['table']:
+            t += '<tr><th scope="row">%s</th><td>%s</td><td>%s</td></tr>' % (e(a), e(b), e(c))
+        t += '</tbody></table></div></section>'
+        main += t
+    main += '<section class="rv"><h2>%s</h2><ul class="feat">%s</ul></section>' % (
+        e(UI['features_h']), ''.join('<li>%s<span>%s</span></li>' % (ic('check'), e(x)) for x in p['features']))
+    main += '<section class="rv"><h2>%s</h2><div class="usechips">%s</div></section>' % (
+        e(UI['uses_h']), ''.join('<span class="useChip">%s</span>' % e(x) for x in p['uses']))
+    main += '<section class="rv"><h2>%s</h2><div class="tablewrap"><table class="opt kv"><tbody>%s</tbody></table></div><p class="sheetnote">%s</p></section>' % (
+        e(UI['options_h']), ''.join('<tr><th scope="row">%s</th><td>%s</td></tr>' % (e(a), e(b)) for a, b in p['options']), e(UI['sheet_note']))
+    main += '<section class="callout rv"><h2>%s</h2><ul>%s</ul></section>' % (
+        e(UI['notes_h']), ''.join('<li>%s<span>%s</span></li>' % (ic('info'), e(x)) for x in p['notes']))
+    main += '<section class="rv"><h2>%s</h2>%s</section>' % (e(UI['process_short_h']), steps(True))
+    main += '<section id="sss"><h2 class="rv">%s</h2>%s</section>' % (e(UI['faq_short_h']), faq_list(p['faq']))
+
+    side = (
+        '<aside class="side"><div class="sidecard"><h3>%s</h3><p>%s</p>'
+        '<a class="tel" href="tel:%s">%s%s</a>'
+        '<a class="btn btn-acc" href="%s" target="_blank" rel="noopener">%s %s</a>'
+        '<a class="btn btn-ghost" href="%s">%s</a></div>'
+        '<div class="sidelist"><h3>%s</h3><ul>%s</ul></div></aside>'
+    ) % (e(UI['free_survey']), e(UI['cta_p']), C.PHONE_TEL, ic('phone'), e(C.PHONE_DISPLAY),
+         wa_link('%s — %s' % (UI['wa_intro'], p['title'])), ic('wa'), UI['wa_label'], href('iletisim') + '#teklif', e(UI['quote']),
+         e(g['title']), ''.join('<li><a href="%s"%s>%s</a></li>' % (pdir(s), ' aria-current="page"' if s == slug else '', e(PRODUCTS[s]['nav'])) for s in g['items']))
+
+    related = '<section class="sec alt"><div class="wrap">%s<div class="pgrid c3">%s</div></div></section>' % (
+        sec_head(UI['products_kicker'], UI['related_h']), ''.join(card(s) for s in p['related']))
+    body = hero + '<div class="wrap pbody"><div class="pmain">%s</div>%s</div>' % (main, side) + related + cta_band(system=p['title'])
+    shell(pdir(slug), p['title'] + ' | ' + UI['site_name'], p['meta'], body, 'products')
+
+
+def page_about():
+    A = C.ABOUT
+    prin = '<ul class="prin">' + ''.join(
+        '<li class="rv"><b>%02d</b><h3>%s</h3><p>%s</p></li>' % (i, e(t), e(d)) for i, (t, d) in enumerate(A['principles'], 1)) + '</ul>'
+    groups = '<div class="areas c4">' + ''.join(
+        '<div class="area rv"><h3>%s</h3><p>%s</p><ul>%s</ul></div>' % (
+            e(g['title']), e(g['intro']),
+            ''.join('<li><a href="%s">%s</a></li>' % (pdir(s), e(PRODUCTS[s]['nav'])) for s in g['items'][:3])) for g in GROUPS) + '</div>'
+    body = (
+        '<section class="phead"><div class="wrap">%s<h1>%s</h1><p class="lead">%s</p></div></section>'
+        '<section class="sec"><div class="wrap"><div class="two rv">%s</div></div></section>'
+        '<section class="sec alt"><div class="wrap">%s%s</div></section>'
+        '<section class="sec"><div class="wrap">%s%s</div></section>'
+        '<section class="sec alt"><div class="wrap">%s%s</div></section>'
+    ) % (crumb([(UI['breadcrumb_home'], href('index')), (A['h1'], None)]), e(A['h1']), e(A['lead']),
+         ''.join('<p>%s</p>' % e(x) for x in A['paras']),
+         sec_head(UI['process_kicker'], A['principles_h']), prin,
+         sec_head(UI['areas_kicker'], A['areas_h'], A['areas_p']), groups,
+         sec_head(UI['process_kicker'], UI['process_h']), steps()) + cta_band()
+    shell(href('kurumsal'), A['title'], A['desc'], body, 'about')
+
+
+def page_projects():
+    P = C.PROJECTS
+    helps = '<ul class="prin">' + ''.join(
+        '<li class="rv"><b>%02d</b><h3>%s</h3><p>%s</p></li>' % (i, e(t), e(d)) for i, (t, d) in enumerate(P['help_items'], 1)) + '</ul>'
+    body = (
+        '<section class="phead"><div class="wrap">%s<h1>%s</h1><p class="lead">%s</p></div></section>'
+        '<section class="sec"><div class="wrap"><div class="empty rv"><span class="ei">%s</span><h2>%s</h2><p>%s</p>'
+        '<a class="btn btn-ink" href="%s">%s</a></div></div></section>'
+        '<section class="sec alt"><div class="wrap">%s%s</div></section>'
+    ) % (crumb([(UI['breadcrumb_home'], href('index')), (P['h1'], None)]), e(P['h1']), e(P['lead']),
+         ic('camera'), e(P['empty_h']), e(P['empty_p']), href('urunler'), e(UI['view_all_products']),
+         sec_head(UI['process_kicker'], P['help_h']), helps) + cta_band()
+    shell(href('projeler'), P['title'], P['desc'], body, 'projects')
+
+
+def page_docs():
+    D = C.DOCS
+    icons = ['palette', 'list', 'book']
+    cards = '<div class="dcards">' + ''.join(
+        '<a class="dcard rv" href="%s"><span class="di">%s</span><h3>%s</h3><p>%s</p><span class="more">%s %s</span></a>' % (
+            href(u.replace('.html', '')), ic(icons[i]), e(t), e(d), e(UI['open_page']), ic('arrow'))
+        for i, (u, t, d) in enumerate(D['cards'])) + '</div>'
+    body = (
+        '<section class="phead"><div class="wrap">%s<h1>%s</h1><p class="lead">%s</p></div></section>'
+        '<section class="sec"><div class="wrap">%s<div class="soon rv"><h3>%s</h3><p>%s</p></div></div></section>'
+    ) % (crumb([(UI['breadcrumb_home'], href('index')), (D['h1'], None)]), e(D['h1']), e(D['lead']), cards, e(D['soon_h']), e(D['soon_p'])) + cta_band()
+    shell(href('dokumanlar'), D['title'], D['desc'], body, 'docs')
+
+
+def page_colors():
+    K = C.COLORS
+    sw = '<div class="swatches">' + ''.join(
+        '<div class="sw rv"><i style="background:%s"></i><div><b>%s</b><span>%s</span></div></div>' % (h, e(code), e(name)) for code, name, h in K['swatches']) + '</div>'
+    body = (
+        '<section class="phead"><div class="wrap">%s<h1>%s</h1><p class="lead">%s</p></div></section>'
+        '<section class="sec"><div class="wrap">%s<div class="notebox rv">%s</div></div></section>'
+    ) % (crumb([(UI['breadcrumb_home'], href('index')), (C.DOCS['h1'], href('dokumanlar')), (K['h1'], None)]), e(K['h1']), e(K['lead']), sw, e(K['note'])) + cta_band()
+    shell(href('renk-kartelasi'), K['title'], K['desc'], body, 'docs')
+
+
+def page_survey():
+    S = C.SURVEY
+    lists = '<div class="checklist">' + ''.join(
+        '<section class="cl"><h2>%s</h2><ul>%s</ul></section>' % (e(t), ''.join('<li>%s</li>' % e(x) for x in items)) for t, items in S['sections'])
+    lists += '<section class="cl"><h2>%s</h2><div class="lines"><i></i><i></i><i></i><i></i></div></section></div>' % e(S['notes_h'])
+    body = (
+        '<section class="phead"><div class="wrap">%s<h1>%s</h1><p class="lead">%s</p>'
+        '<div class="printbar"><button class="btn btn-ink" type="button" data-print>%s %s</button>'
+        '<a class="btn btn-line" href="%s" target="_blank" rel="noopener">%s %s</a></div></div></section>'
+        '<section class="sec"><div class="wrap">%s<p class="fnote" style="margin-top:22px">%s</p></div></section>'
+    ) % (crumb([(UI['breadcrumb_home'], href('index')), (C.DOCS['h1'], href('dokumanlar')), (S['h1'], None)]), e(S['h1']), e(S['lead']),
+         ic('print'), e(S['print_btn']), wa_link(), ic('wa'), UI['wa_label'], lists, e(S['contact'])) + cta_band()
+    shell(href('kesif-listesi'), S['title'], S['desc'], body, 'docs')
+
+
+def render_blocks(blocks):
+    out = ''
+    for b in blocks:
+        kind = b[0]
+        if kind == 'p':
+            out += '<p>%s</p>' % e(b[1])
+        elif kind == 'h2':
+            out += '<h2>%s</h2>' % e(b[1])
+        elif kind == 'ul':
+            out += '<ul>%s</ul>' % ''.join('<li>%s</li>' % e(x) for x in b[1])
+        elif kind == 'table':
+            rows = b[1]
+            out += '<div class="tablewrap"><table class="opt"><thead><tr>%s</tr></thead><tbody>' % ''.join('<th>%s</th>' % e(x) for x in rows[0])
+            for r in rows[1:]:
+                out += '<tr><th scope="row">%s</th>%s</tr>' % (e(r[0]), ''.join('<td>%s</td>' % e(x) for x in r[1:]))
+            out += '</tbody></table></div>'
+    return out
+
+
+def page_guide_index():
+    G = C.GUIDE_INDEX
+    cards = '<div class="gcards">' + ''.join(
+        '<a class="gcard rv" href="%s"><span class="meta">%s · %s</span><h3>%s</h3><p>%s</p><span class="more">%s %s</span></a>' % (
+            gdir(g['slug']), e(UI['guide_kicker']), e(g['read']), e(g['title']), e(g['summary']), e(UI['read_more']), ic('arrow'))
+        for g in C.GUIDES) + '</div>'
+    body = (
+        '<section class="phead"><div class="wrap">%s<h1>%s</h1><p class="lead">%s</p></div></section>'
+        '<section class="sec"><div class="wrap">%s</div></section>'
+    ) % (crumb([(UI['breadcrumb_home'], href('index')), (G['h1'], None)]), e(G['h1']), e(G['lead']), cards) + cta_band()
+    shell(href('rehber'), G['title'], G['desc'], body, 'guide')
+
+
+def page_guide(g):
+    rel = '<section class="sec alt"><div class="wrap">%s<div class="pgrid c3">%s</div></div></section>' % (
+        sec_head(UI['products_kicker'], UI['related_h']), ''.join(card(s) for s in g['related']))
+    body = (
+        '<section class="phead"><div class="wrap">%s<h1>%s</h1><div class="ameta"><span>%s</span><span>%s</span></div></div></section>'
+        '<article class="article wrap">%s</article>%s'
+    ) % (crumb([(UI['breadcrumb_home'], href('index')), (C.GUIDE_INDEX['h1'], href('rehber')), (g['title'], None)]),
+         e(g['title']), e(UI['guide_kicker']), e(g['read']), render_blocks(g['blocks']), rel) + cta_band()
+    shell(gdir(g['slug']), g['title'] + ' | ' + UI['site_name'], g['desc'], body, 'guide')
+
+
+def page_contact():
+    body = (
+        '<section class="phead"><div class="wrap">%s<h1>%s</h1><p class="lead">%s</p></div></section>'
+        '<section class="sec" id="teklif"><div class="wrap"><div class="cgrid"><div class="cinfo rv">'
+        '<div class="box"><span class="ci">%s</span><div><small>%s</small><a href="tel:%s">%s</a></div></div>'
+        '<div class="box"><span class="ci">%s</span><div><small>%s</small><a href="%s" target="_blank" rel="noopener">%s %s</a></div></div>'
+        '<div class="box"><span class="ci">%s</span><div><small>%s</small><span class="v">%s</span>'
+        '<a class="sub" href="%s" target="_blank" rel="noopener" style="color:var(--acc-d);font-size:14.5px;font-weight:700">%s →</a></div></div>'
+        '</div><div class="rv">%s</div></div></div></section>'
+    ) % (crumb([(UI['breadcrumb_home'], href('index')), (UI['nav']['contact'], None)]), e(UI['nav']['contact']), e(UI['quote_sub']),
+         ic('phone'), e(UI['phone_label']), C.PHONE_TEL, e(C.PHONE_DISPLAY),
+         ic('wa'), UI['wa_label'], wa_link(), UI['wa_label'], e(C.PHONE_DISPLAY),
+         ic('pin'), e(UI['address_label']), e(C.ADDRESS), C.MAPS, e(UI['open_map']),
+         quote_form('cq'))
+    shell(href('iletisim'), UI['nav']['contact'] + ' | ' + UI['site_name'],
+          'Çizgi Yapı iletişim: ' + C.PHONE_DISPLAY + ' · ' + C.ADDRESS, body, 'contact')
+
+
+def page_404():
+    body = ('<section class="nf"><div class="wrap"><h1>%s</h1><p>%s</p><a class="btn btn-ink" href="%s">%s</a></div></section>'
+            % (e(UI['not_found_h']), e(UI['not_found_p']), href('index'), e(UI['back_home'])))
+    shell('404.html' if LANG == 'tr' else PREFIX + '404.html', UI['not_found_h'] + ' | ' + UI['site_name'], UI['not_found_p'], body)
+
+
+# ----------------------------------------------------------------- yazdır
+def main():
+    if os.path.isdir(OUT):
+        for fn in os.listdir(OUT):
+            if fn.endswith('.html'):
+                os.remove(os.path.join(OUT, fn))
+    os.makedirs(OUT, exist_ok=True)
+    shutil.copy(os.path.join(HERE, 'static', 'site.css'), OUT)
+    shutil.copy(os.path.join(HERE, 'static', 'site.js'), OUT)
+    shutil.copy(os.path.join(HERE, 'static', 'favicon.svg'), OUT)
+    imgs = os.path.join(HERE, 'img')
+    dst = os.path.join(OUT, 'img')
+    if os.path.isdir(imgs):
+        shutil.rmtree(dst, ignore_errors=True)
+        shutil.copytree(imgs, dst)
+    page_home(); page_products_index()
+    for s in PRODUCTS:
+        page_product(s)
+    page_about(); page_projects(); page_docs(); page_colors(); page_survey()
+    page_guide_index()
+    for g in C.GUIDES:
+        page_guide(g)
+    page_contact(); page_404()
+    print('ok', len([f for f in os.listdir(OUT) if f.endswith('.html')]), 'sayfa')
+
+
+if __name__ == '__main__':
+    main()
