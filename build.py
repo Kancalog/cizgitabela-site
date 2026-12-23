@@ -1,15 +1,19 @@
 # -*- coding: utf-8 -*-
 """Çizgi Yapı site üreticisi.
 
-Kullanım:  python3 build.py [dil]      (varsayılan: tr)
-Çıktı:     out/  (düz HTML dosyaları; göreli bağlantılar, yol öneki ile de çalışır)
+Kullanım:  python3 build.py            tüm dilleri üretir (out/ temizlenir)
+           python3 build.py en --keep  yalnızca bir dili üretir, diğer dosyalara dokunmaz
+Çıktı:     out/  (düz HTML dosyaları; Türkçe öneksiz, diğer diller en-, de-, ru-, ro-, ar- önekli)
 """
 import os, sys, html, shutil, hashlib, importlib, re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-LANG = sys.argv[1] if len(sys.argv) > 1 else 'tr'
+LANG = next((a for a in sys.argv[1:] if not a.startswith('--')), 'tr')
 C = importlib.import_module('content_' + LANG)
+from langs import LANGS, BY, MIN_DIGITS, NAME_TR
+import content_tr as TRC
+L = BY[LANG]
 UI, PRODUCTS, GROUPS = C.UI, C.PRODUCTS, C.GROUPS
 OUT = os.path.join(HERE, 'out')
 PREFIX = '' if LANG == 'tr' else LANG + '-'
@@ -59,14 +63,45 @@ _I = {
     'print': '<path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/>',
     'camera': '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
     'book': '<path d="M4 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4zM20 5h-6M20 5v13h-6"/>',
+    'globe': '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/>',
 }
 
 
 def ic(name, cls=''):
+    if name in ('arrow', 'arrow-l', 'chev-r'):
+        cls += ' dir'          # sağdan sola dillerde aynalanır
     return '<svg class="ico %s" viewBox="0 0 24 24" aria-hidden="true">%s</svg>' % (cls, _I[name])
 
 
 # ----------------------------------------------------------------- yardımcılar
+def ph():
+    return '<span dir="ltr">%s</span>' % e(C.PHONE_DISPLAY)
+
+
+OWNER_NOTE = '(Mesaj sitenin %s sürümünden gönderildi.)' % NAME_TR[LANG]
+
+
+def sys_label(slug):
+    t = PRODUCTS[slug]['title']
+    return t if LANG == 'tr' else '%s (%s)' % (t, TRC.PRODUCTS[slug]['title'])
+
+
+def wa_intro():
+    # işletme sahibi Türkçe okur: Türkçe dışı sürümlerde mesajın altına Türkçe karşılığı eklenir
+    return UI['wa_intro'] if LANG == 'tr' else UI['wa_intro'] + '\n' + TRC.UI['wa_intro'] + ' ' + OWNER_NOTE
+
+
+def wa_text(slug=None):
+    t = wa_intro()
+    if slug:
+        t += (' — ' if LANG == 'tr' else '\n') + sys_label(slug)
+    return t
+
+
+def wa_pair(key):
+    return UI[key] if LANG == 'tr' else '%s / %s' % (UI[key], TRC.UI[key])
+
+
 def wa_link(text=None):
     u = 'https://wa.me/' + C.WA_NUMBER
     if text:
@@ -126,22 +161,23 @@ def quote_form(fid='q'):
     for g in GROUPS:
         opts += '<optgroup label="%s">' % e(g['title'])
         for s in g['items']:
-            opts += '<option value="%s">%s</option>' % (e(PRODUCTS[s]['title']), e(PRODUCTS[s]['title']))
+            opts += '<option value="%s">%s</option>' % (e(sys_label(s)), e(PRODUCTS[s]['title']))
         opts += '</optgroup>'
     return (
-        '<div class="formcard"><form data-wa data-num="%(num)s" data-intro="%(intro)s" data-l-name="%(ln)s" '
+        '<div class="formcard"><form data-wa data-num="%(num)s" data-min="%(mind)s" data-intro="%(intro)s" data-l-name="%(ln)s" '
         'data-l-phone="%(lp)s" data-l-system="%(ls)s" data-l-msg="%(lm)s" novalidate>'
         '<div class="row2">'
         '<div class="fld" data-fld="name"><label for="%(id)s-n">%(fn)s *</label><input id="%(id)s-n" name="fname" type="text" autocomplete="name" required>'
         '<span class="err">%(req)s</span></div>'
-        '<div class="fld" data-fld="phone"><label for="%(id)s-p">%(fp)s *</label><input id="%(id)s-p" name="fphone" type="tel" autocomplete="tel" inputmode="tel" placeholder="05__ ___ __ __" required>'
+        '<div class="fld" data-fld="phone"><label for="%(id)s-p">%(fp)s *</label><input id="%(id)s-p" name="fphone" type="tel" autocomplete="tel" inputmode="tel" placeholder="%(phph)s" required>'
         '<span class="err">%(req)s</span></div></div>'
         '<div class="fld"><label for="%(id)s-s">%(fs)s</label><select id="%(id)s-s" name="fsystem">%(opts)s</select></div>'
         '<div class="fld"><label for="%(id)s-m">%(fm)s</label><textarea id="%(id)s-m" name="fmsg" placeholder="%(ph)s"></textarea></div>'
         '<button class="btn btn-wa" type="submit">%(wai)s %(send)s</button>'
         '<p class="fnote">%(note)s</p></form></div>'
-    ) % dict(num=C.WA_NUMBER, intro=e(UI['wa_intro']), ln=e(UI['wa_name']), lp=e(UI['wa_phone']), ls=e(UI['wa_system']),
-             lm=e(UI['wa_msg']), id=fid, fn=e(UI['f_name']), fp=e(UI['f_phone']), fs=e(UI['f_system']), fm=e(UI['f_msg']),
+    ) % dict(num=C.WA_NUMBER, mind=MIN_DIGITS.get(LANG, 7), phph=e(UI['f_phone_ph']), intro=e(wa_intro()).replace('\n', '&#10;'),
+             ln=e(wa_pair('wa_name')), lp=e(wa_pair('wa_phone')), ls=e(wa_pair('wa_system')),
+             lm=e(wa_pair('wa_msg')), id=fid, fn=e(UI['f_name']), fp=e(UI['f_phone']), fs=e(UI['f_system']), fm=e(UI['f_msg']),
              ph=e(UI['f_msg_ph']), opts=opts, send=e(UI['f_send']), note=e(UI['f_note']), req=e(UI['f_required']),
              wai=ic('wa'))
 
@@ -153,8 +189,8 @@ def contact_list():
         '<li><span class="ci">%s</span><div><small>%s</small><a href="%s" target="_blank" rel="noopener">%s</a></div></li>'
         '<li><span class="ci">%s</span><div><small>%s</small><span class="v">%s</span><br><a href="%s" target="_blank" rel="noopener" style="font-size:14px;color:#e4a06a">%s</a></div></li>'
         '</ul>'
-    ) % (ic('phone'), e(UI['phone_label']), C.PHONE_TEL, e(C.PHONE_DISPLAY),
-         ic('wa'), UI['wa_label'], wa_link(), e(C.PHONE_DISPLAY),
+    ) % (ic('phone'), e(UI['phone_label']), C.PHONE_TEL, ph(),
+         ic('wa'), UI['wa_label'], wa_link(), ph(),
          ic('pin'), e(UI['address_label']), e(C.ADDRESS), C.MAPS, e(UI['open_map']))
 
 
@@ -163,7 +199,16 @@ CSS_V = hashlib.md5(open(os.path.join(HERE, 'static', 'site.css'), 'rb').read())
 JS_V = hashlib.md5(open(os.path.join(HERE, 'static', 'site.js'), 'rb').read()).hexdigest()[:8]
 
 
-def header(active):
+def lang_switch(base):
+    items = ''.join(
+        '<li><a href="%s" hreflang="%s" lang="%s"%s>%s</a></li>'
+        % (x['prefix'] + base, x['code'], x['code'], ' aria-current="true"' if x['code'] == LANG else '', e(x['name']))
+        for x in LANGS)
+    return ('<details class="lang"><summary aria-label="%s">%s<b>%s</b>%s</summary><ul>%s</ul></details>'
+            % (e(UI['lang_label']), ic('globe'), e(L['short']), ic('chev-d'), items))
+
+
+def header(active, base='index.html'):
     n = UI['nav']
 
     def link(key, page):
@@ -179,11 +224,11 @@ def header(active):
     mega += ('<div class="promo"><b>%s</b><p>%s</p><a class="btn btn-acc btn-sm" href="%s">%s</a></div>'
              '</div></div>') % (e(UI['free_survey']), e(UI['cta_p']), href('iletisim'), e(UI['quote']))
     cur_p = ' aria-current="page"' if active == 'products' else ''
-    nav = ('<nav class="nav" aria-label="Ana menü">'
+    nav = ('<nav class="nav" aria-label="%s">'
            '%s'
            '<div class="has-mega"><a href="%s"%s aria-haspopup="true">%s %s</a>%s</div>'
            '%s%s%s%s</nav>') % (
-        link('about', 'kurumsal'), href('urunler'), cur_p, e(n['products']), ic('chev-d'), mega,
+        e(UI['nav_label']), link('about', 'kurumsal'), href('urunler'), cur_p, e(n['products']), ic('chev-d'), mega,
         link('projects', 'projeler'), link('docs', 'dokumanlar'), link('guide', 'rehber'), link('contact', 'iletisim'))
 
     drawer = '<div class="drawer" id="drawer"><a href="%s">%s</a>' % (href('index'), e(n['home']))
@@ -197,7 +242,7 @@ def header(active):
     for key, page in (('projects', 'projeler'), ('docs', 'dokumanlar'), ('guide', 'rehber'), ('contact', 'iletisim')):
         drawer += '<a href="%s">%s</a>' % (href(page), e(n[key]))
     drawer += '<a class="btn btn-acc" href="%s">%s</a>' % (href('iletisim'), e(UI['quote']))
-    drawer += '<a class="btn btn-line" href="tel:%s">%s %s</a></div>' % (C.PHONE_TEL, ic('phone'), e(C.PHONE_DISPLAY))
+    drawer += '<a class="btn btn-line" href="tel:%s">%s %s</a></div>' % (C.PHONE_TEL, ic('phone'), ph())
 
     return (
         '<a class="skip" href="#main">%s</a>'
@@ -205,10 +250,11 @@ def header(active):
         '<a class="logo" href="%s" aria-label="%s"><i></i><em style="font-style:normal">%s <span>%s</span></em></a>'
         '%s'
         '<div class="hdr-cta"><a class="hdr-tel" href="tel:%s">%s%s</a><a class="btn btn-acc btn-sm" href="%s">%s</a></div>'
+        '%s'
         '<button class="burger" type="button" aria-label="%s" aria-expanded="false" aria-controls="drawer">%s%s</button>'
         '</div></header>%s'
     ) % (e(UI['skip']), href('index'), e(UI['site_name']), e(UI['brand_a']), e(UI['brand_b']), nav,
-         C.PHONE_TEL, ic('phone'), e(C.PHONE_DISPLAY), href('iletisim'), e(UI['quote']),
+         C.PHONE_TEL, ic('phone'), ph(), href('iletisim'), e(UI['quote']), lang_switch(base),
          e(UI['menu']), ic('menu', 'm'), ic('x', 'x'), drawer)
 
 
@@ -232,31 +278,40 @@ def footer():
         '<a class="wa-float" href="%s" target="_blank" rel="noopener" aria-label="WhatsApp">%s</a>'
     ) % (href('index'), e(UI['brand_a']), e(UI['brand_b']), e(UI['footer_blurb']),
          e(UI['footer_products']), col_prod, e(UI['footer_company']), col_co,
-         e(UI['footer_contact']), C.PHONE_TEL, e(C.PHONE_DISPLAY), e(C.ADDRESS),
+         e(UI['footer_contact']), C.PHONE_TEL, ph(), e(C.ADDRESS),
          wa_link(), UI['wa_label'], href('iletisim'), e(n['contact']),
          e(UI['footer_copy']), e(UI['footer_note']), wa_link(), ic('wa'))
 
 
 def shell(fname, title, desc, body, active=None, extra_head=''):
+    base = fname[len(PREFIX):]
+    alts = ''.join('<link rel="alternate" hreflang="%s" href="%s%s">\n' % (x['code'], x['prefix'], base) for x in LANGS)
+    alts += '<link rel="alternate" hreflang="x-default" href="%s">\n' % base
+    fonts = ''
+    if LANG == 'ar':
+        fonts = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&amp;display=swap">\n'
+    extra_head = fonts + alts + extra_head
     doc = (
         '<!doctype html>\n<html lang="%s" dir="%s">\n<head>\n<meta charset="utf-8">\n'
         '<meta name="viewport" content="width=device-width,initial-scale=1">\n'
         '<meta name="robots" content="noindex">\n<title>%s</title>\n<meta name="description" content="%s">\n'
         '<meta name="theme-color" content="#101214">\n'
-        '<meta property="og:type" content="website"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:locale" content="tr_TR">\n'
+        '<meta property="og:type" content="website"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:locale" content="%s">\n'
         '<link rel="icon" href="favicon.svg" type="image/svg+xml">\n'
         '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&amp;display=swap">\n'
         '<link rel="stylesheet" href="site.css?v=%s">\n%s'
         '<script>document.documentElement.className+=" js"</script>\n</head>\n<body>\n%s\n<main id="main">\n%s\n</main>\n%s\n'
         '<script src="site.js?v=%s" defer></script>\n</body>\n</html>\n'
-    ) % (C.LANG, C.DIR, e(title), e(desc), e(title), e(desc), CSS_V, extra_head, header(active), body, footer(), JS_V)
+    ) % (C.LANG, C.DIR, e(title), e(desc), e(title), e(desc), C.OG_LOCALE, CSS_V, extra_head, header(active, base), body, footer(), JS_V)
+    if C.DIR == 'rtl':
+        doc = doc.replace(' →<', ' ←<')
     with open(os.path.join(OUT, fname), 'w', encoding='utf-8') as f:
         f.write(doc)
 
 
 def crumb(items):
-    out = '<nav class="crumb" aria-label="Sayfa yolu">'
+    out = '<nav class="crumb" aria-label="%s">' % e(UI['crumb_label'])
     for i, (label, url) in enumerate(items):
         if i:
             out += ic('chev-r')
@@ -270,13 +325,13 @@ def crumb(items):
 def cta_band(title=None, text=None, system=None):
     msg = None
     if system:
-        msg = '%s — %s' % (UI['wa_intro'], system)
+        msg = wa_text(system)
     return (
         '<section class="sec"><div class="wrap"><div class="ctaband rv"><div><h2>%s</h2><p>%s</p></div>'
         '<div class="btns"><a class="btn btn-acc" href="%s" target="_blank" rel="noopener">%s %s</a>'
         '<a class="btn btn-ghost" href="tel:%s">%s %s</a></div></div></div></section>'
     ) % (e(title or (UI['cta_h'] if system else UI['cta_h_generic'])), e(text or UI['cta_p']), wa_link(msg), ic('wa'), e(UI['cta_wa']), C.PHONE_TEL,
-         ic('phone'), e(C.PHONE_DISPLAY))
+         ic('phone'), ph())
 
 
 # ----------------------------------------------------------------- sayfalar
@@ -341,7 +396,7 @@ def page_home():
         '<aside class="side rv"><div class="sidecard"><h3>%s</h3><p>%s</p>'
         '<a class="tel" href="tel:%s">%s%s</a>'
         '<a class="btn btn-acc" href="%s" target="_blank" rel="noopener">%s %s</a></div></aside>'
-    ) % (e(UI['faq_side_h']), e(UI['faq_side_p']), C.PHONE_TEL, ic('phone'), e(C.PHONE_DISPLAY), wa_link(UI['wa_intro']), ic('wa'), UI['wa_label'])
+    ) % (e(UI['faq_side_h']), e(UI['faq_side_p']), C.PHONE_TEL, ic('phone'), ph(), wa_link(wa_text()), ic('wa'), UI['wa_label'])
     faq = '<section class="sec" id="sss"><div class="wrap">%s<div class="faqwrap">%s%s</div></div></section>' % (sec_head(UI['faq_kicker'], UI['faq_h']), faq_list(C.FAQ), faq_side)
 
     quote = (
@@ -388,12 +443,18 @@ def page_product(slug):
         '</div></div></section>'
     ) % (crumb([(UI['breadcrumb_home'], href('index')), (UI['nav']['products'], href('urunler')), (p['nav'], None)]),
          href('urunler'), g['key'], e(g['short']), e(p['title']), e(p['lead']),
-         wa_link('%s — %s' % (UI['wa_intro'], p['title'])), ic('wa'), e(UI['free_survey']), e(UI['faq_short_h']),
+         wa_link(wa_text(slug)), ic('wa'), e(UI['free_survey']), e(UI['faq_short_h']),
          slug, e(p['title'] + ' — ' + UI['sample_tag'].lower()), e(UI['sample_tag']))
 
     main = '<section class="what rv"><h2>%s</h2>%s</section>' % (e(UI['what_h']), ''.join('<p>%s</p>' % e(x) for x in p['what']))
+    if p.get('states'):
+        figs = ''.join(
+            '<figure class="st"><img src="img/%s-%s.jpg" alt="%s" width="1200" height="900" loading="lazy">'
+            '<figcaption>%s</figcaption><span class="tag">%s</span></figure>'
+            % (slug, k, e(p['title'] + ' — ' + lbl), e(lbl), e(UI['sample_tag'])) for k, lbl in p['states'])
+        main += '<section class="rv"><h2>%s</h2><div class="states">%s</div></section>' % (e(p['states_h']), figs)
     if p.get('table'):
-        t = '<section class="rv"><div class="tablewrap"><table class="opt"><thead><tr><th>Cam türü</th><th>Özellik</th><th>Tipik kullanım</th></tr></thead><tbody>'
+        t = '<section class="rv"><div class="tablewrap"><table class="opt"><thead><tr>%s</tr></thead><tbody>' % ''.join('<th>%s</th>' % e(x) for x in UI['glass_cols'])
         for a, b, c in p['table']:
             t += '<tr><th scope="row">%s</th><td>%s</td><td>%s</td></tr>' % (e(a), e(b), e(c))
         t += '</tbody></table></div></section>'
@@ -415,13 +476,13 @@ def page_product(slug):
         '<a class="btn btn-acc" href="%s" target="_blank" rel="noopener">%s %s</a>'
         '<a class="btn btn-ghost" href="%s">%s</a></div>'
         '<div class="sidelist"><h3>%s</h3><ul>%s</ul></div></aside>'
-    ) % (e(UI['free_survey']), e(UI['cta_p']), C.PHONE_TEL, ic('phone'), e(C.PHONE_DISPLAY),
-         wa_link('%s — %s' % (UI['wa_intro'], p['title'])), ic('wa'), UI['wa_label'], href('iletisim') + '#teklif', e(UI['quote']),
+    ) % (e(UI['free_survey']), e(UI['cta_p']), C.PHONE_TEL, ic('phone'), ph(),
+         wa_link(wa_text(slug)), ic('wa'), UI['wa_label'], href('iletisim') + '#teklif', e(UI['quote']),
          e(g['title']), ''.join('<li><a href="%s"%s>%s</a></li>' % (pdir(s), ' aria-current="page"' if s == slug else '', e(PRODUCTS[s]['nav'])) for s in g['items']))
 
     related = '<section class="sec alt"><div class="wrap">%s<div class="pgrid c3">%s</div></div></section>' % (
         sec_head(UI['products_kicker'], UI['related_h']), ''.join(card(s) for s in p['related']))
-    body = hero + '<div class="wrap pbody"><div class="pmain">%s</div>%s</div>' % (main, side) + related + cta_band(system=p['title'])
+    body = hero + '<div class="wrap pbody"><div class="pmain">%s</div>%s</div>' % (main, side) + related + cta_band(system=slug)
     shell(pdir(slug), p['title'] + ' | ' + UI['site_name'], p['meta'], body, 'products')
 
 
@@ -555,12 +616,12 @@ def page_contact():
         '<a class="sub" href="%s" target="_blank" rel="noopener" style="color:var(--acc-d);font-size:14.5px;font-weight:700">%s →</a></div></div>'
         '</div><div class="rv">%s</div></div></div></section>'
     ) % (crumb([(UI['breadcrumb_home'], href('index')), (UI['nav']['contact'], None)]), e(UI['nav']['contact']), e(UI['quote_sub']),
-         ic('phone'), e(UI['phone_label']), C.PHONE_TEL, e(C.PHONE_DISPLAY),
-         ic('wa'), UI['wa_label'], wa_link(), UI['wa_label'], e(C.PHONE_DISPLAY),
+         ic('phone'), e(UI['phone_label']), C.PHONE_TEL, ph(),
+         ic('wa'), UI['wa_label'], wa_link(), UI['wa_label'], ph(),
          ic('pin'), e(UI['address_label']), e(C.ADDRESS), C.MAPS, e(UI['open_map']),
          quote_form('cq'))
     shell(href('iletisim'), UI['nav']['contact'] + ' | ' + UI['site_name'],
-          'Çizgi Yapı iletişim: ' + C.PHONE_DISPLAY + ' · ' + C.ADDRESS, body, 'contact')
+          '%s: %s · %s' % (UI['contact_meta'], C.PHONE_DISPLAY, C.ADDRESS), body, 'contact')
 
 
 def page_404():
@@ -570,20 +631,21 @@ def page_404():
 
 
 # ----------------------------------------------------------------- yazdır
-def main():
-    if os.path.isdir(OUT):
-        for fn in os.listdir(OUT):
-            if fn.endswith('.html'):
-                os.remove(os.path.join(OUT, fn))
+def copy_static():
     os.makedirs(OUT, exist_ok=True)
-    shutil.copy(os.path.join(HERE, 'static', 'site.css'), OUT)
-    shutil.copy(os.path.join(HERE, 'static', 'site.js'), OUT)
-    shutil.copy(os.path.join(HERE, 'static', 'favicon.svg'), OUT)
+    for fn in os.listdir(OUT):
+        if fn.endswith('.html'):
+            os.remove(os.path.join(OUT, fn))
+    for f in ('site.css', 'site.js', 'favicon.svg'):
+        shutil.copy(os.path.join(HERE, 'static', f), OUT)
     imgs = os.path.join(HERE, 'img')
     dst = os.path.join(OUT, 'img')
     if os.path.isdir(imgs):
         shutil.rmtree(dst, ignore_errors=True)
         shutil.copytree(imgs, dst)
+
+
+def build_lang():
     page_home(); page_products_index()
     for s in PRODUCTS:
         page_product(s)
@@ -592,7 +654,24 @@ def main():
     for g in C.GUIDES:
         page_guide(g)
     page_contact(); page_404()
-    print('ok', len([f for f in os.listdir(OUT) if f.endswith('.html')]), 'sayfa')
+    miss = getattr(C, '_MISSING', [])
+    if miss:
+        print('UYARI [%s]: %d metin çevrilmemiş' % (LANG, len(miss)))
+
+
+def main():
+    explicit = any(not a.startswith('--') for a in sys.argv[1:])
+    if not explicit:                                   # tüm diller
+        import subprocess
+        copy_static()
+        for l in LANGS:
+            subprocess.run([sys.executable, os.path.abspath(__file__), l['code'], '--keep'], check=True)
+        print('toplam', len([f for f in os.listdir(OUT) if f.endswith('.html')]), 'sayfa,', len(LANGS), 'dil')
+        return
+    if '--keep' not in sys.argv:
+        copy_static()
+    build_lang()
+    print('ok', LANG, len([f for f in os.listdir(OUT) if f.startswith(PREFIX) and f.endswith('.html') and (PREFIX or not any(f.startswith(x['prefix']) for x in LANGS if x['prefix']))]), 'sayfa')
 
 
 if __name__ == '__main__':

@@ -9,6 +9,7 @@ from content_products import PRODUCTS
 
 LANG = 'tr'
 DIR = 'ltr'
+OG_LOCALE = 'tr_TR'
 
 PHONE_DISPLAY = '0541 264 35 50'
 PHONE_TEL = '+905412643550'
@@ -87,6 +88,12 @@ UI = dict(
     not_found_h='Sayfa bulunamadı',
     not_found_p='Aradığınız sayfa taşınmış ya da hiç olmamış olabilir.',
     back_home='Ana sayfaya dön',
+    nav_label='Ana menü',
+    crumb_label='Sayfa yolu',
+    lang_label='Dil seçimi',
+    glass_cols=('Cam türü', 'Özellik', 'Tipik kullanım'),
+    contact_meta='Çizgi Yapı iletişim',
+    f_phone_ph='05__ ___ __ __',
 )
 
 # --- Ürün grupları -----------------------------------------------------------
@@ -96,7 +103,7 @@ GROUPS = [
          items=['kis-bahcesi', 'katlanir-cam', 'surme-cam', 'cam-korkuluk', 'ruzgarlik']),
     dict(key='pergola', title='Pergola ve Çatı Sistemleri', short='Pergola ve Çatı',
          intro='Gölge, yağmur ve rüzgâr koruması sağlayan çatı çözümleri.',
-         items=['bioklimatik-pergola', 'cam-tavan', 'kavisli-cam-cati', 'giyotin-cam', 'tenteli-sistemler']),
+         items=['bioklimatik-pergola', 'cam-tavan', 'acilir-kapanir-cam-cati', 'giyotin-cam', 'tenteli-sistemler']),
     dict(key='kapi', title='Kapı, Pencere ve Cephe', short='Kapı, Pencere, Cephe',
          intro='Binanın kabuğunu oluşturan doğrama, panjur ve cephe sistemleri.',
          items=['kapi-pencere', 'otomatik-kapi', 'panjur', 'giydirme-cephe', 'geleneksel-sistemler']),
@@ -133,9 +140,9 @@ AREAS = [
     dict(title='Konut ve Villa', text='Teras, balkon ve bahçe girişlerini yıl boyu kullanılabilir hale getirin.',
          links=['kis-bahcesi', 'katlanir-cam', 'kapi-pencere']),
     dict(title='Kafe ve Restoran', text='Dış alanı rüzgârdan ve yağmurdan koruyup kullanım sezonunu uzatın.',
-         links=['giyotin-cam', 'bioklimatik-pergola', 'kavisli-cam-cati', 'ruzgarlik']),
+         links=['giyotin-cam', 'bioklimatik-pergola', 'acilir-kapanir-cam-cati', 'ruzgarlik']),
     dict(title='Otel ve Tesisler', text='Teras, havuz başı ve ortak alanlar için dayanıklı cam ve çatı çözümleri.',
-         links=['cam-tavan', 'kavisli-cam-cati', 'cam-korkuluk', 'tenteli-sistemler']),
+         links=['cam-tavan', 'acilir-kapanir-cam-cati', 'cam-korkuluk', 'tenteli-sistemler']),
     dict(title='Ofis ve İşyeri', text='Işığı koruyan bölmeler, otomatik girişler ve modern cepheler.',
          links=['ofis-bolme', 'otomatik-kapi', 'giydirme-cephe']),
     dict(title='Mağaza ve Vitrin', text='Vitrin, giriş ve iç mekân bölümleri için sade ve ekonomik doğrama.',
@@ -163,7 +170,7 @@ FAQ = [
     ('Garanti veriyor musunuz?',
      'Garanti koşulları sisteme ve malzemeye göre değişir ve teklifte ya da sözleşmede yazılı olarak belirtilir. Geçerli olan, yazılı olandır.'),
     ('Hangi sistemi seçmem gerektiğine nasıl karar veririm?',
-     'Kullanım amacına bakmak yeterli: dört mevsim kullanım için kış bahçesi, rüzgâr ve yağmurdan korunmak için cam balkon ya da giyotin cam, gölge için pergola, geniş ve yüksek bir ışık hacmi için kavisli cam çatı. Karar veremezseniz fotoğraf ve ölçü üzerinden birlikte karar veririz. Kısa rehberlerimize de göz atabilirsiniz.'),
+     'Kullanım amacına bakmak yeterli: dört mevsim kullanım için kış bahçesi, rüzgâr ve yağmurdan korunmak için cam balkon ya da giyotin cam, gölge için pergola, yazın açık kışın kapalı kullanılacak geniş bir alan için açılır kapanır cam çatı. Karar veremezseniz fotoğraf ve ölçü üzerinden birlikte karar veririz. Kısa rehberlerimize de göz atabilirsiniz.'),
     ('Hangi bölgelere hizmet veriyorsunuz?',
      'Merkezimiz Süleymanpaşa / Tekirdağ’dadır. Tekirdağ ve çevresindeki işler için bizi arayın; farklı bir bölge için telefonda konuşup nasıl ilerleyeceğimize birlikte karar verelim.'),
     ('Kaçış yolu ve yangın yönetmeliği şartları dikkate alınıyor mu?',
@@ -384,7 +391,7 @@ GUIDES = [
                 ('Bioklimatik pergola', 'Lamel açısıyla gölge ve yağmur koruması', 'Elektrik ve kolon bağlantısı gerekir'),
                 ('Tenteli sistem', 'Hafif yapı, hızlı montaj', 'Sürekli yağmur ve kar için uygun değil'),
                 ('Cam tavan', 'Gün ışığı ve tam çatı koruması', 'Güneş kontrolü ve havalandırma planlanmalı'),
-                ('Kavisli cam çatı', 'Geniş açıklık, yüksek ve ferah iç hacim', 'Özel statik proje gerektirir'),
+                ('Açılır kapanır cam çatı', 'Aynı alanı hem açık hem kapalı kullanmak; geniş ve yüksek hacim', 'Ray altyapısı ve özel statik proje gerektirir'),
             ]),
         ],
         related=['bioklimatik-pergola', 'tenteli-sistemler', 'cam-tavan'],
