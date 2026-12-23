@@ -52,9 +52,11 @@ button,input,select,textarea{font:inherit;color:inherit}
 .logo span{font-weight:500}
 .logo:hover{color:var(--ink)}
 .nav{display:none;margin-inline-start:auto;align-items:stretch;height:100%}
-.nav>a,.nav>.has-mega>a{height:100%;padding:0 clamp(10px,1.1vw,15px);display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14.5px;text-decoration:none;border-bottom:3px solid transparent;border-top:3px solid transparent}
+.nav>a,.nav>.has-mega>a{height:100%;padding:0 clamp(10px,1.1vw,15px);display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14.5px;text-decoration:none;white-space:nowrap;border-bottom:3px solid transparent;border-top:3px solid transparent}
 .nav>a:hover,.nav>.has-mega:hover>a,.nav>.has-mega:focus-within>a{border-bottom-color:var(--acc);color:var(--ink)}
 .nav a[aria-current="page"]{border-bottom-color:var(--acc)}
+/* Türkçe dışı sürümlerde menü adları daha uzun: yan boşluk biraz dar */
+html:not([lang="tr"]) .nav>a,html:not([lang="tr"]) .nav>.has-mega>a{padding:0 clamp(8px,.85vw,11px)}
 .nav .ico{font-size:14px}
 .has-mega{display:flex}
 .mega{position:absolute;inset-inline:0;top:100%;background:#fff;border-top:1px solid var(--line);box-shadow:0 30px 60px rgba(16,18,20,.14);visibility:hidden;opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s}
@@ -67,10 +69,10 @@ button,input,select,textarea{font:inherit;color:inherit}
 .mega .promo{background:var(--ink);color:#fff;border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:12px;align-self:start}
 .mega .promo b{font-size:19px;line-height:1.25}
 .mega .promo p{font-size:14px;color:#cfccc6;line-height:1.55}
-.hdr-cta{display:none;align-items:center;gap:14px;margin-inline-start:6px}
+.hdr-cta{display:none;align-items:center;gap:14px;margin-inline-start:6px;white-space:nowrap}
 .hdr-tel{display:none;align-items:center;gap:8px;font-weight:800;font-size:14.5px;text-decoration:none;white-space:nowrap}
 .hdr-tel .ico{color:var(--acc);font-size:18px}
-.burger{margin-inline-start:auto;width:46px;height:46px;border-radius:99px;border:0;background:var(--ink);color:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.burger{margin-inline-start:0;width:46px;height:46px;border-radius:99px;border:0;background:var(--ink);color:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
 .burger .ico{font-size:22px;stroke-width:2}
 .burger .x{display:none}
 body.nav-open .burger .m{display:none}
@@ -85,13 +87,19 @@ body.nav-open{overflow:hidden}
 .drawer details[open] summary .ico{transform:rotate(180deg)}
 .drawer summary .ico{transition:transform .2s;font-size:18px}
 .drawer details a{border:0;min-height:44px;font-weight:600;font-size:15.5px;padding-inline-start:14px;color:var(--ink2)}
-.drawer details h4{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc-d);padding:12px 0 2px 14px}
+.drawer details h4{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc-d);padding-block:12px 2px;padding-inline:14px 0}
 .drawer .btn{margin-top:20px;width:100%;border-bottom:0}
 @media (min-width:1100px){
   .nav,.hdr-cta{display:flex}
   .burger,.drawer{display:none}
 }
 @media (min-width:1240px){.hdr-tel{display:inline-flex}}
+/* menü sığmazsa (uzun dil metni ya da yazı tipi farkı) site.js sırayla bu sınıfları ekler: önce telefon gizlenir, sonra mobil düzene geçilir */
+.hdr-tight .hdr-tel{display:none!important}
+.hdr-compact .nav,.hdr-compact .hdr-cta{display:none!important}
+.hdr-compact .burger{display:inline-flex!important}
+.hdr-compact .drawer{display:block!important}
+.hdr-compact .lang{margin-inline-start:auto}
 
 /* ---------- ortak bölüm düzeni ---------- */
 .sec{padding-block:clamp(60px,8vw,108px)}
@@ -165,7 +173,7 @@ body.nav-open{overflow:hidden}
 /* ---------- değer şeridi ---------- */
 .values{background:#fff;border-bottom:1px solid var(--line)}
 .values ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:0}
-.values li{display:flex;gap:16px;align-items:flex-start;padding:28px 24px 28px 0}
+.values li{display:flex;gap:16px;align-items:flex-start;padding-block:28px;padding-inline:0 24px}
 .values .vi{width:46px;height:46px;border-radius:12px;background:var(--soft);display:flex;align-items:center;justify-content:center;color:var(--acc-d);flex:none}
 .values .vi .ico{font-size:23px}
 .values h3{font-size:16.5px;margin-bottom:4px;letter-spacing:-.01em}
@@ -451,4 +459,40 @@ body.nav-open{overflow:hidden}
   .cl{border:1px solid #999;page-break-inside:avoid}
   .sec{padding:12pt 0}
   a{text-decoration:none}
+}
+
+/* ---------- iki konumlu görsel (açık / kapalı) ---------- */
+.states{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.states .st{position:relative;margin:0;border-radius:var(--r);overflow:hidden;background:var(--soft2);aspect-ratio:4/3}
+.states .st img{width:100%;height:100%;object-fit:cover}
+.states figcaption{position:absolute;z-index:3;inset-inline-start:12px;inset-block-start:12px;font-size:13px;font-weight:800;color:#fff;background:var(--acc-d);padding:5px 14px;border-radius:99px}
+@media(max-width:640px){.states{grid-template-columns:1fr}}
+
+/* ---------- dil seçici ---------- */
+.lang{position:relative;flex:none;margin-inline-start:auto}
+.lang summary{list-style:none;display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 13px;border:1.5px solid var(--line);border-radius:99px;font-weight:800;font-size:13.5px;letter-spacing:.04em;cursor:pointer;background:#fff;color:var(--ink);user-select:none;transition:border-color .15s}
+.lang summary::-webkit-details-marker{display:none}
+.lang summary:hover,.lang[open] summary{border-color:var(--ink)}
+.lang summary .ico{font-size:17px;flex:none}
+.lang summary .ico:last-child{font-size:13px;transition:transform .2s}
+.lang[open] summary .ico:last-child{transform:rotate(180deg)}
+.lang ul{position:absolute;inset-inline-end:0;top:calc(100% + 8px);z-index:70;min-width:178px;margin:0;padding:6px;list-style:none;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh)}
+.lang li a{display:flex;align-items:center;min-height:42px;padding:0 14px;border-radius:10px;font-weight:700;font-size:15px;text-decoration:none;color:var(--ink2)}
+.lang li a:hover{background:var(--soft);color:var(--ink)}
+.lang li a[aria-current="true"]{background:var(--ink);color:#fff}
+@media (min-width:1100px){.lang{margin-inline-start:0}}
+@media (max-width:420px){.hdr .in{gap:10px}.lang summary{padding:0 10px;gap:4px}.lang summary .ico:last-child{display:none}}
+
+/* ---------- sağdan sola yazılan diller (Arapça) ---------- */
+[lang="ar"]{--f:Cairo,"Segoe UI",Tahoma,"Noto Sans Arabic","Arabic Typesetting",system-ui,-apple-system,Arial,sans-serif}
+[dir="rtl"] *{letter-spacing:0!important}
+[dir="rtl"] body{line-height:1.8}
+[dir="rtl"] .ico.dir{transform:scaleX(-1)}
+[dir="rtl"] .link-arrow:hover .ico.dir,[dir="rtl"] .hname a:hover .ico.dir,[dir="rtl"] .pcard:hover .more .ico.dir{transform:scaleX(-1) translateX(4px)}
+[dir="rtl"] .mega ul a:hover{transform:translateX(-3px)}
+[dir="rtl"] .hprog i,[dir="rtl"] .gcard::before{transform-origin:right}
+[dir="rtl"] .fld select{background-position:left 16px center}
+[dir="rtl"] .logo,[dir="rtl"] .hdr-tel,[dir="rtl"] .tel{direction:ltr}
+@media (min-width:1101px){
+  [dir="rtl"] .hero .shade{background:linear-gradient(270deg,rgba(10,12,16,.9) 0%,rgba(10,12,16,.68) 38%,rgba(10,12,16,.16) 72%,rgba(10,12,16,.06) 100%),linear-gradient(0deg,rgba(10,12,16,.7),rgba(10,12,16,0) 38%)}
 }
