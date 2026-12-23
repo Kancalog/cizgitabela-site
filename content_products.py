@@ -284,7 +284,47 @@ add('cam-tavan',
         ('Yağmurda ses yapar mı?', 'Cam çatılarda yağmur sesi hissedilebilir. Çift cam veya akustik folyolu lamine cam seçenekleri sesi azaltır.'),
         ('Bakımı nasıl yapılır?', 'Yılda birkaç kez su ve cam temizleyiciyle yıkamak yeterlidir. Motorlu sistemlerde ray ve motor kontrolü için periyodik bakım önerilir.'),
     ],
-    related=['kis-bahcesi', 'bioklimatik-pergola', 'cam-kombinasyonlari'],
+    related=['kavisli-cam-cati', 'kis-bahcesi', 'cam-kombinasyonlari'],
+)
+
+add('kavisli-cam-cati',
+    group='pergola',
+    title='Kavisli Cam Çatı (Tonoz) Sistemleri',
+    nav='Kavisli Cam Çatı',
+    short='Kemerli taşıyıcılara oturan, kavisli hatlı cam çatı ve yan cam cephe.',
+    lead='Restoran terasını, avluyu ya da çatı katını tek bir kemerle örtüp gün ışığıyla dolu bir mekâna dönüştürüyoruz.',
+    meta='Tekirdağ’da kavisli (tonoz) cam çatı sistemleri: alüminyum veya çelik kemerli taşıyıcı, lamine ve ısıcam seçenekleri, restoran ve teras uygulamaları. Ücretsiz keşif: 0541 264 35 50',
+    what=[
+        'Kavisli cam çatı (tonoz çatı); yarım daire ya da elips kesitli kemerler üzerine oturan cam panellerden oluşur. Kemerler alüminyum ya da çelikten üretilir. Cam paneller çoğunlukla kemerin eğrisine uyan düz parçalar halinde (kesitli kemer) uygulanır; projeye uygunsa kavisli cam da kullanılabilir. Yan yüzeyler dikey cam duvar ya da çatıdan inen eğimli cam cephe ile tamamlanır.',
+        'Restoran ve kafe teraslarında, otel avlu ve atriyumlarında, çatı katlarında ve villa ek yapılarında tercih edilir. Düz bir cam tavandan farkı; kemer biçimi sayesinde geniş açıklığı az kolonla geçebilmesi, yüksek ve ferah bir iç hacim oluşturması ve yapıya belirgin bir mimari karakter kazandırmasıdır. Bu yüzden her kemerli yapı, ölçüye ve statik hesaba özel olarak tasarlanır.',
+    ],
+    features=[
+        'Kemer biçimi sayesinde geniş açıklığın az kolonla geçilebilmesi (statik hesaba bağlı olarak)',
+        'Yüksek, ferah ve gün ışığıyla dolu iç hacim',
+        'Alüminyum veya çelik taşıyıcı kemerler; açıklık ve yarıçap ölçüye özel',
+        'Lamine veya ısıcam; güneş kontrollü ve yalıtımlı seçenekler',
+        'Dikey yan cam, eğimli cam cephe ve camlı kapılarla bütünleşik uygulama',
+        'Açılabilir kanatlarla doğal havalandırma; stor veya perde ile gölgeleme',
+    ],
+    uses=['Restoran ve kafe terasları', 'Çatı katı ve çatı terasları', 'Otel avlu ve atriyumları', 'Villa ve konut ek alanları', 'Havuz çevresi kapalı alanlar'],
+    options=[
+        ('Taşıyıcı', 'Alüminyum veya çelik kemerler; kesit ve yarıçap statik hesaba göre belirlenir; statik toz boya ile renk seçimi'),
+        ('Cam', 'Lamine temperli veya ısıcam; güneş kontrollü, tonlu seçenekler; düz parçalı (kesitli) ya da kavisli cam'),
+        ('Yan cephe', 'Dikey cam duvar, eğimli cam cephe veya dolu duvar; sürme, katlanır ya da menteşeli cam kapı'),
+        ('Eklenti', 'Açılabilir çatı kanadı, stor veya perde, aydınlatma, ısıtma ve iklimlendirme altyapısı'),
+    ],
+    notes=[
+        'Kemer yarıçapı, açıklık, kar ve rüzgâr yükü proje aşamasında hesaplanır; taşıyıcı sistem ve bağlantı noktaları buna göre belirlenir.',
+        'Tepede kullanılan camda güvenlik açısından lamine cam tercih edilir; cam tipi ve kalınlığı projede netleşir.',
+        'Geniş ve yüksek cam hacimleri yazın ısınabilir; güneş kontrollü cam, gölgeleme ve açılabilir havalandırma bölümleri baştan planlanmalıdır.',
+        'Bina üzerindeki uygulamalarda döşemenin ek yükü taşıyıp taşımadığı ve belediye kuralları keşifte kontrol edilir.',
+    ],
+    faq=[
+        ('Kavisli cam çatı ile düz cam tavan arasındaki fark nedir?', 'Cam tavan genellikle düz ya da tek eğimli bir çatı yüzeyidir. Kavisli cam çatı ise kemerli taşıyıcılara oturur; geniş açıklıkları geçmeye ve yüksek, ferah bir iç hacim oluşturmaya elverişlidir, ama daha özel bir proje ve statik hesap gerektirir. Dar ve basit alanlarda cam tavan çoğu zaman daha sade bir çözümdür.'),
+        ('Cam da kavisli olmak zorunda mı?', 'Hayır. Kemerli yapılarda cam çoğunlukla düz parçalar halinde uygulanır; kavis taşıyıcılarla verilir. Kavisli (bükümlü) cam belirli ölçü ve koşullarda mümkündür ve daha özel üretim gerektirir. Seçenekleri keşifte birlikte değerlendiririz.'),
+        ('Yağmur ve kar yükü nasıl karşılanır?', 'Kemerler ve cam kalınlığı, bölgenin kar ve rüzgâr yüküne göre proje aşamasında hesaplanır. Çatı yüzeyinde akan yağmur suyu drenaj profilleriyle toplanıp tahliye edilir.'),
+    ],
+    related=['cam-tavan', 'kis-bahcesi', 'giydirme-cephe'],
 )
 
 add('giyotin-cam',

@@ -3,7 +3,7 @@
 Bu dal, `cizgiyapi-v2` dalında yayınlanan sitenin üretildiği kaynaktır. Site elle değil üreticiyle oluşturulur; metin değiştirmek ya da yeni dil eklemek için buradan çalışılır.
 
 - `content_tr.py` — arayüz ve sayfa metinleri (Türkçe)
-- `content_products.py` — 17 ürün sayfasının metinleri
+- `content_products.py` — 18 ürün sayfasının metinleri
 - `build.py` — sayfaları üretir: `python3 build.py` → `out/` klasörü
 - `static/` — CSS, JS, favicon
 - `img/` — ürün görselleri (3B temsili görseller)
