@@ -1,0 +1,2082 @@
+{
+ "UI": {
+  "brand_a": "ÇİZGİ",
+  "brand_b": "YAPI",
+  "site_name": "Çizgi Yapı",
+  "skip": "İçeriğe geç",
+  "nav": {
+   "home": "Ana Sayfa",
+   "about": "Kurumsal",
+   "products": "Ürünler",
+   "projects": "Projeler",
+   "docs": "Dökümanlar",
+   "guide": "Rehber",
+   "contact": "İletişim"
+  },
+  "quote": "Teklif Al",
+  "free_survey": "Ücretsiz Keşif İste",
+  "call": "Ara",
+  "menu": "Menü",
+  "close": "Kapat",
+  "all": "Tümü",
+  "view_system": "Sistemi İncele",
+  "explore_products": "Ürünleri İncele",
+  "open_page": "Aç",
+  "view_all_products": "Tüm ürünleri gör",
+  "featured_kicker": "Öne çıkan sistemler",
+  "prev": "Önceki",
+  "next": "Sonraki",
+  "slide": "Slayt",
+  "sample_tag": "Temsili görsel",
+  "sample_note": "Sitedeki görseller temsilidir; gerçek uygulamalar mekâna ve ölçüye göre farklılık gösterir.",
+  "home_title": "Çizgi Yapı | Teras, Balkon, Pergola, Kapı-Pencere ve Cephe Sistemleri | Tekirdağ",
+  "home_desc": "Tekirdağ Süleymanpaşa’da kış bahçesi, cam balkon, pergola, kapı-pencere, giydirme cephe ve ofis bölme sistemleri. Ücretsiz keşif: {{tel}}",
+  "products_kicker": "Ürünler",
+  "products_h": "Cam ve alüminyum sistemleri",
+  "products_sub": "Teras ve balkondan cepheye, ofis bölmeden pergolaya: ihtiyacınıza göre sistemi birlikte seçiyoruz.",
+  "areas_kicker": "Kullanım alanları",
+  "areas_h": "Nerelerde çözüm sunuyoruz?",
+  "process_kicker": "Süreç",
+  "process_h": "Süreç nasıl işler?",
+  "faq_kicker": "Sık sorulanlar",
+  "faq_h": "Merak edilenler",
+  "faq_side_h": "Aklınıza takılan başka bir şey mi var?",
+  "faq_side_p": "Bizi arayın ya da WhatsApp’tan yazın; mekânınızı ve ihtiyacınızı birlikte konuşalım.",
+  "quote_kicker": "Teklif",
+  "quote_h": "Ücretsiz keşif ve teklif isteyin",
+  "quote_sub": "Formu doldurun; mesajınız WhatsApp’ta hazır gelsin. Göndermeniz yeterli, size dönüş yapalım.",
+  "f_name": "Ad Soyad",
+  "f_phone": "Telefon",
+  "f_system": "İlgilendiğiniz sistem",
+  "f_msg": "Mesajınız",
+  "f_msg_ph": "Mekânın türü, yaklaşık ölçü ya da sormak istedikleriniz",
+  "f_unsure": "Emin değilim, yardımcı olun",
+  "f_send": "WhatsApp ile Gönder",
+  "f_note": "Gönder’e bastığınızda WhatsApp açılır; mesajı orada göndermeniz gerekir.",
+  "f_required": "Lütfen ad ve telefon alanlarını doldurun.",
+  "wa_intro": "Merhaba, Çizgi Yapı’dan teklif almak istiyorum.",
+  "wa_name": "Ad Soyad",
+  "wa_phone": "Telefon",
+  "wa_system": "Sistem",
+  "wa_msg": "Mesaj",
+  "guide_kicker": "Rehber",
+  "guide_h": "Doğru karar için kısa rehberler",
+  "read_more": "Yazıyı oku",
+  "breadcrumb_home": "Ana Sayfa",
+  "what_h": "Nedir?",
+  "features_h": "Öne çıkan özellikler",
+  "uses_h": "Kullanım alanları",
+  "options_h": "Seçenekler",
+  "notes_h": "Dikkat edilecek noktalar",
+  "process_short_h": "Nasıl ilerleriz?",
+  "faq_short_h": "Bu sistem hakkında sorulanlar",
+  "related_h": "Benzer sistemler",
+  "cta_h": "Bu sistem için ücretsiz keşif isteyin",
+  "cta_h_generic": "Ücretsiz keşif isteyin",
+  "cta_p": "Mekânı yerinde görür, ölçü alır ve size uygun seçenekleri birlikte belirleriz.",
+  "cta_wa": "WhatsApp’tan Yazın",
+  "group_label": "Sistem grubu",
+  "sheet_note": "Seçenekler kullanım yerine, bakıya ve seriye göre değişir; kesin seçim keşifte yapılır.",
+  "footer_blurb": "Cam ve alüminyum sistemlerinde keşif, fiyatlandırma, üretim ve montaj. Süleymanpaşa / Tekirdağ.",
+  "footer_products": "Ürünler",
+  "footer_company": "Kurumsal",
+  "footer_contact": "İletişim",
+  "footer_copy": "© 2026 Çizgi Yapı",
+  "footer_note": "Sitedeki görseller temsilidir.",
+  "wa_label": "WhatsApp",
+  "address_label": "Adres",
+  "phone_label": "Telefon",
+  "open_map": "Haritada aç",
+  "not_found_h": "Sayfa bulunamadı",
+  "not_found_p": "Aradığınız sayfa taşınmış ya da hiç olmamış olabilir.",
+  "back_home": "Ana sayfaya dön",
+  "nav_label": "Ana menü",
+  "crumb_label": "Sayfa yolu",
+  "lang_label": "Dil seçimi",
+  "glass_cols": [
+   "Cam türü",
+   "Özellik",
+   "Tipik kullanım"
+  ],
+  "contact_meta": "Çizgi Yapı iletişim",
+  "f_phone_ph": "05__ ___ __ __"
+ },
+ "HOME": {
+  "h1": "Teras, balkon ve cephe için cam ve alüminyum sistemleri",
+  "sub": "Kış bahçesi, pergola, cam balkon, kapı-pencere ve cephe sistemlerinde ölçüye özel üretim ve anahtar teslim montaj. Önce ücretsiz keşif, sonra yazılı teklif."
+ },
+ "HERO_SLIDES": [
+  "kis-bahcesi",
+  "bioklimatik-pergola",
+  "katlanir-cam",
+  "giyotin-cam",
+  "giydirme-cephe"
+ ],
+ "HERO_SUB": {
+  "kis-bahcesi": "Terasınızı yılın her günü kullanabileceğiniz aydınlık bir odaya dönüştürün.",
+  "bioklimatik-pergola": "Güneşi, gölgeyi ve havalandırmayı tek kumandayla ayarlayın.",
+  "katlanir-cam": "Açıkken tüm manzara sizin, kapalıyken rüzgâr ve yağmur dışarıda.",
+  "giyotin-cam": "Restoran ve terasları rüzgârdan korurken manzarayı açık tutan motorlu cam paneller.",
+  "giydirme-cephe": "Geniş cam yüzeylerle ışık dolu, modern bina cepheleri."
+ },
+ "VALUES": [
+  [
+   "Ücretsiz Keşif",
+   "Yerinde ölçü alır, ihtiyacınıza uygun sistemi birlikte seçeriz."
+  ],
+  [
+   "Ölçüye Özel Üretim",
+   "Her yapı farklıdır; sistemi mekâna göre hazırlarız."
+  ],
+  [
+   "Anahtar Teslim Montaj",
+   "Ölçüden teslime kadar süreci tek ekip yürütür."
+  ],
+  [
+   "Teknik Destek",
+   "Montaj sonrası da ulaşabileceğiniz bir ekip."
+  ]
+ ],
+ "GROUPS": [
+  {
+   "key": "teras",
+   "title": "Teras ve Balkon Cam Sistemleri",
+   "short": "Teras ve Balkon",
+   "intro": "Balkon, teras ve bahçe girişlerini kapatan ya da açıp kapatılabilir hale getiren cam sistemleri.",
+   "items": [
+    "kis-bahcesi",
+    "katlanir-cam",
+    "surme-cam",
+    "cam-korkuluk",
+    "ruzgarlik"
+   ]
+  },
+  {
+   "key": "pergola",
+   "title": "Pergola ve Çatı Sistemleri",
+   "short": "Pergola ve Çatı",
+   "intro": "Gölge, yağmur ve rüzgâr koruması sağlayan çatı çözümleri.",
+   "items": [
+    "bioklimatik-pergola",
+    "cam-tavan",
+    "acilir-kapanir-cam-cati",
+    "giyotin-cam",
+    "tenteli-sistemler"
+   ]
+  },
+  {
+   "key": "kapi",
+   "title": "Kapı, Pencere ve Cephe",
+   "short": "Kapı, Pencere, Cephe",
+   "intro": "Binanın kabuğunu oluşturan doğrama, panjur ve cephe sistemleri.",
+   "items": [
+    "kapi-pencere",
+    "otomatik-kapi",
+    "panjur",
+    "giydirme-cephe",
+    "geleneksel-sistemler"
+   ]
+  },
+  {
+   "key": "ofis",
+   "title": "Ofis Bölme ve Diğer",
+   "short": "Ofis ve Diğer",
+   "intro": "İç mekân bölmeleri, cam seçimi ve metal örgü paneller.",
+   "items": [
+    "ofis-bolme",
+    "cam-kombinasyonlari",
+    "mesh-panel"
+   ]
+  }
+ ],
+ "AREAS": [
+  {
+   "title": "Konut ve Villa",
+   "text": "Teras, balkon ve bahçe girişlerini yıl boyu kullanılabilir hale getirin.",
+   "links": [
+    "kis-bahcesi",
+    "katlanir-cam",
+    "kapi-pencere"
+   ]
+  },
+  {
+   "title": "Kafe ve Restoran",
+   "text": "Dış alanı rüzgârdan ve yağmurdan koruyup kullanım sezonunu uzatın.",
+   "links": [
+    "giyotin-cam",
+    "bioklimatik-pergola",
+    "acilir-kapanir-cam-cati",
+    "ruzgarlik"
+   ]
+  },
+  {
+   "title": "Otel ve Tesisler",
+   "text": "Teras, havuz başı ve ortak alanlar için dayanıklı cam ve çatı çözümleri.",
+   "links": [
+    "cam-tavan",
+    "acilir-kapanir-cam-cati",
+    "cam-korkuluk",
+    "tenteli-sistemler"
+   ]
+  },
+  {
+   "title": "Ofis ve İşyeri",
+   "text": "Işığı koruyan bölmeler, otomatik girişler ve modern cepheler.",
+   "links": [
+    "ofis-bolme",
+    "otomatik-kapi",
+    "giydirme-cephe"
+   ]
+  },
+  {
+   "title": "Mağaza ve Vitrin",
+   "text": "Vitrin, giriş ve iç mekân bölümleri için sade ve ekonomik doğrama.",
+   "links": [
+    "geleneksel-sistemler",
+    "otomatik-kapi",
+    "cam-kombinasyonlari"
+   ]
+  }
+ ],
+ "PROCESS": [
+  [
+   "Ücretsiz Keşif",
+   "Mekânı yerinde görür, ölçü alır ve ihtiyacınızı dinleriz."
+  ],
+  [
+   "Fiyatlandırma",
+   "Seçilen sisteme göre kalem kalem, yazılı teklif hazırlarız."
+  ],
+  [
+   "Üretim",
+   "Sistemi ölçülere göre hazırlarız."
+  ],
+  [
+   "Montaj",
+   "Kurulumu yapar, teslim eder ve sonrasında da yanınızda oluruz."
+  ]
+ ],
+ "FAQ": [
+  [
+   "Keşif ücretli mi?",
+   "Hayır, keşif ücretsizdir. Mekânı yerinde görür, ölçü alır ve seçenekleri anlatırız; sonrasında teklifi yazılı olarak hazırlarız."
+  ],
+  [
+   "Fiyat nasıl belirlenir?",
+   "Fiyat; sistemin türüne, ölçüsüne, profil serisine, cam tipine ve aksesuarlara göre değişir. Bu yüzden hazır bir fiyat listesi yerine keşif sonrası kalem kalem teklif veriyoruz."
+  ],
+  [
+   "Teslim süresi ne kadar?",
+   "Sistemler ölçüye özel hazırlandığı için süre; sistemin türüne, ölçüsüne ve işin yoğunluğuna göre değişir. Tahmini takvimi teklif aşamasında yazılı olarak paylaşırız."
+  ],
+  [
+   "Balkon ya da teras kapatmak için izin gerekir mi?",
+   "Bu, binanın durumuna göre değişir. Apartman ve sitelerde yönetim ya da kat malikleri kararı, bazı uygulamalarda belediye ve imar kuralları devreye girebilir. Keşifte durumu birlikte değerlendirir, atılması gereken adımları anlatırız. Bu bilgi hukuki danışmanlık yerine geçmez."
+  ],
+  [
+   "Anahtar teslim hizmet veriyor musunuz?",
+   "Evet. Keşif, fiyatlandırma, üretim ve montajı tek ekip olarak yürütüyoruz; böylece her aşamada tek muhatabınız oluyor."
+  ],
+  [
+   "Garanti veriyor musunuz?",
+   "Garanti koşulları sisteme ve malzemeye göre değişir ve teklifte ya da sözleşmede yazılı olarak belirtilir. Geçerli olan, yazılı olandır."
+  ],
+  [
+   "Hangi sistemi seçmem gerektiğine nasıl karar veririm?",
+   "Kullanım amacına bakmak yeterli: dört mevsim kullanım için kış bahçesi, rüzgâr ve yağmurdan korunmak için cam balkon ya da giyotin cam, gölge için pergola, yazın açık kışın kapalı kullanılacak geniş bir alan için açılır kapanır cam çatı. Karar veremezseniz fotoğraf ve ölçü üzerinden birlikte karar veririz. Kısa rehberlerimize de göz atabilirsiniz."
+  ],
+  [
+   "Hangi bölgelere hizmet veriyorsunuz?",
+   "Merkezimiz Süleymanpaşa / Tekirdağ’dadır. Tekirdağ ve çevresindeki işler için bizi arayın; farklı bir bölge için telefonda konuşup nasıl ilerleyeceğimize birlikte karar verelim."
+  ],
+  [
+   "Kaçış yolu ve yangın yönetmeliği şartları dikkate alınıyor mu?",
+   "Kaçış yolu üzerindeki kapılarda, bölmelerde ve cephe sistemlerinde yangın yönetmeliği şartları ayrıca değerlendirilir. Ticari projelerde bu şartlar, proje aşamasında ilgili mühendislikle netleştirilir."
+  ]
+ ],
+ "ABOUT": {
+  "title": "Kurumsal | Çizgi Yapı",
+  "desc": "Çizgi Yapı; Süleymanpaşa / Tekirdağ merkezli, cam ve alüminyum sistemlerinde keşif, fiyatlandırma, üretim ve montaj hizmeti veren yeni kurulan bir firmadır.",
+  "h1": "Kurumsal",
+  "lead": "Çizgi Yapı; teras, balkon, cephe ve ofis alanları için cam ve alüminyum sistemlerinde keşif, fiyatlandırma, üretim ve montaj hizmeti veren, Süleymanpaşa / Tekirdağ merkezli yeni kurulan bir firmadır.",
+  "paras": [
+   "Bir mekânı doğru kapatmak, yalnızca cam takmak değildir. Bakı, rüzgâr, kar, taşıyıcı yapı, kullanım amacı ve bütçe birlikte düşünülmeli; sonra bunlara uyan sistem seçilmelidir. Bu yüzden her işe yerinde keşifle başlıyoruz.",
+   "Yeni kurulan bir firma olarak ilk projelerimizi özenle tamamlayıp bu sitede yayınlayacağız. O zamana kadar yaptığımız tek şey, söylediklerimizi yazılı hale getirmek: ne yapacağımızı, hangi malzemeyi kullanacağımızı ve ne zaman teslim edeceğimizi teklifte açıkça belirtiyoruz."
+  ],
+  "principles_h": "Nasıl çalışırız?",
+  "principles": [
+   [
+    "Önce dinleriz",
+    "Satmak istediğimiz sistemi değil, mekânın ve kullanım amacınızın gerektirdiği sistemi öneririz."
+   ],
+   [
+    "Açık teklif",
+    "Teklifi kalem kalem, yazılı hazırlarız; neyin dahil olduğu baştan görünür."
+   ],
+   [
+    "Tek ekip",
+    "Keşiften montaja kadar süreci tek ekip yürütür; arayacağınız kişi hep aynıdır."
+   ],
+   [
+    "Sonrası da bizde",
+    "Montaj bittiğinde işimiz bitmez; teknik destek için ulaşabileceğiniz bir ekip olarak kalırız."
+   ]
+  ],
+  "areas_h": "Çalışma alanlarımız",
+  "areas_p": "Teras ve balkon cam sistemleri, pergola ve çatı çözümleri, kapı-pencere ve cephe sistemleri ile ofis bölmeleri."
+ },
+ "PROJECTS": {
+  "title": "Projeler | Çizgi Yapı",
+  "desc": "Çizgi Yapı projeleri: tamamlanan işler tamamlandıkça bu sayfada yayınlanacak.",
+  "h1": "Projeler",
+  "lead": "Yeni kurulan bir firma olarak ilk projelerimizi tamamladıkça burada yayınlayacağız.",
+  "empty_h": "Proje fotoğrafları yakında",
+  "empty_p": "Bu sayfa, yalnızca gerçekten tamamladığımız işlerin fotoğraflarıyla dolacak. Sitedeki ürün görselleri temsilidir ve proje olarak sunulmaz.",
+  "help_h": "Bu arada ne yapabilirsiniz?",
+  "help_items": [
+   [
+    "Sistemleri inceleyin",
+    "Ürün sayfalarında her sistemin ne işe yaradığını, hangi seçeneklerle geldiğini ve nelere dikkat edilmesi gerektiğini bulabilirsiniz."
+   ],
+   [
+    "Ücretsiz keşif isteyin",
+    "Mekânınızı yerinde görür, size uygun sistemi birlikte seçeriz."
+   ],
+   [
+    "Rehberleri okuyun",
+    "Cam balkon mu kış bahçesi mi, ısıcam nedir, pergola seçerken nelere dikkat edilir? Kısa yazılarla yanıtladık."
+   ]
+  ]
+ },
+ "DOCS": {
+  "title": "Dökümanlar | Çizgi Yapı",
+  "desc": "Renk kartelası, keşif öncesi kontrol listesi ve rehber yazıları.",
+  "h1": "Dökümanlar",
+  "lead": "Karar sürecinizde işinize yarayacak sayfalar.",
+  "cards": [
+   [
+    "renk-kartelasi.html",
+    "Renk Kartelası",
+    "Alüminyum profillerde sık tercih edilen RAL renklerinden bir seçki. Ekran renkleri yaklaşıktır."
+   ],
+   [
+    "kesif-listesi.html",
+    "Keşif Öncesi Kontrol Listesi",
+    "Keşfe hazırlanırken toplamanız gereken bilgiler. Yazdırılabilir."
+   ],
+   [
+    "rehber.html",
+    "Rehber Yazıları",
+    "Cam balkon, ısıcam ve pergola seçimi üzerine kısa yazılar."
+   ]
+  ],
+  "soon_h": "Katalog ve belgeler",
+  "soon_p": "Tedarikçilerimizin teknik katalogları ve ürün belgeleri hazır olduğunda burada yayınlanacak. Şimdiden bir belgeye ihtiyacınız varsa bize yazın, ilgili belgeyi birlikte netleştirelim."
+ },
+ "COLORS": {
+  "title": "Renk Kartelası | Çizgi Yapı",
+  "desc": "Alüminyum doğramada sık tercih edilen RAL renklerinden bir seçki.",
+  "h1": "Renk Kartelası",
+  "lead": "Alüminyum profiller statik toz boya ile renklendirilir. Aşağıda sık tercih edilen RAL renklerinden bir seçki var.",
+  "note": "Ekran renkleri yaklaşıktır; cihazınıza ve ekran ayarlarınıza göre farklı görünebilir. Kesin seçim için fiziksel numune isteyin. Uygulanabilir renkler seriye ve tedarikçiye göre değişebilir.",
+  "swatches": [
+   [
+    "RAL 9016",
+    "Trafik Beyazı",
+    "#F1F0EA"
+   ],
+   [
+    "RAL 9010",
+    "Saf Beyaz",
+    "#F1ECE1"
+   ],
+   [
+    "RAL 1013",
+    "İnci Beyazı",
+    "#EAE6CA"
+   ],
+   [
+    "RAL 7035",
+    "Açık Gri",
+    "#C5C7C4"
+   ],
+   [
+    "RAL 9006",
+    "Beyaz Alüminyum",
+    "#A5A8A6"
+   ],
+   [
+    "RAL 9007",
+    "Gri Alüminyum",
+    "#8F8F8C"
+   ],
+   [
+    "RAL 7039",
+    "Kuvars Gri",
+    "#6C6960"
+   ],
+   [
+    "RAL 7022",
+    "Umbra Gri",
+    "#4C4A44"
+   ],
+   [
+    "RAL 7016",
+    "Antrasit Gri",
+    "#293133"
+   ],
+   [
+    "RAL 7021",
+    "Siyah Gri",
+    "#23282B"
+   ],
+   [
+    "RAL 9005",
+    "Simsiyah",
+    "#0E0E10"
+   ],
+   [
+    "RAL 8003",
+    "Kil Kahve",
+    "#7E4B26"
+   ],
+   [
+    "RAL 8014",
+    "Sepya Kahve",
+    "#49392D"
+   ],
+   [
+    "RAL 8017",
+    "Çikolata Kahve",
+    "#45322E"
+   ],
+   [
+    "RAL 6005",
+    "Yosun Yeşili",
+    "#2F4538"
+   ],
+   [
+    "RAL 5010",
+    "Gentiyan Mavisi",
+    "#0E518D"
+   ]
+  ]
+ },
+ "SURVEY": {
+  "title": "Keşif Öncesi Kontrol Listesi | Çizgi Yapı",
+  "desc": "Ücretsiz keşfe hazırlanırken toplamanız gereken bilgiler.",
+  "h1": "Keşif Öncesi Kontrol Listesi",
+  "lead": "Keşfi hızlandırmak için aşağıdakileri hazırlayın. Hepsi şart değil; elinizde olanlar yeterli.",
+  "sections": [
+   [
+    "Mekân hakkında",
+    [
+     "Kullanılacak yer: balkon, teras, bahçe girişi, işyeri, cephe…",
+     "Bina türü: müstakil, apartman, site, ticari bina",
+     "Kat ve bakı (güneşin hangi yönden geldiği)",
+     "Mevcut zemin ve duvar durumu"
+    ]
+   ],
+   [
+    "Ölçü ve fotoğraf",
+    [
+     "Genişlik, yükseklik ve derinlik için kabaca ölçü",
+     "Mekânın farklı açılardan fotoğrafları",
+     "Varsa mimari proje ya da plan"
+    ]
+   ],
+   [
+    "Beklentiniz",
+    [
+     "Kullanım amacı: gölge, rüzgâr koruması, dört mevsim kullanım, güvenlik, görünüm",
+     "Tercih ettiğiniz renk ve görünüm",
+     "Kabaca bütçe aralığı ve istenen zamanlama"
+    ]
+   ],
+   [
+    "Altyapı ve izin",
+    [
+     "Elektrik noktaları (motor, aydınlatma, sensör gerekiyorsa)",
+     "Apartman ya da sitede yönetim kararı gerekip gerekmediği",
+     "Belediye ya da imar açısından bilinen bir kısıt"
+    ]
+   ]
+  ],
+  "notes_h": "Notlarınız",
+  "contact": "Hazır olduğunuzda {{tel}} numarasını arayın ya da WhatsApp’tan yazın.",
+  "print_btn": "Yazdır"
+ },
+ "GUIDE_INDEX": {
+  "title": "Rehber | Çizgi Yapı",
+  "desc": "Cam balkon mu kış bahçesi mi, ısıcam nedir, pergola seçerken nelere dikkat edilir? Kısa rehber yazıları.",
+  "h1": "Rehber",
+  "lead": "Doğru sistemi seçmeye yardımcı olacak kısa yazılar."
+ },
+ "GUIDES": [
+  {
+   "slug": "cam-balkon-mu-kis-bahcesi-mi",
+   "title": "Cam balkon mu, kış bahçesi mi? Nasıl karar verilir?",
+   "desc": "Cam balkon ve kış bahçesi arasındaki farklar, hangisinin kime uygun olduğu ve karar verirken sorulması gereken sorular.",
+   "summary": "İkisi de açık alanı camla kapatır ama çözdükleri sorun aynı değildir.",
+   "read": "4 dk",
+   "blocks": [
+    [
+     "p",
+     "Cam balkon da kış bahçesi de açık bir alanı camla kapatır. Ancak biri alanı rüzgârdan ve yağmurdan korumak için, diğeri o alanı yıl boyu kullanılan bir odaya dönüştürmek için tasarlanır. Doğru karar için önce neyi çözmek istediğinizi netleştirmek gerekir."
+    ],
+    [
+     "h2",
+     "Temel fark nedir?"
+    ],
+    [
+     "p",
+     "Cam balkon; çoğunlukla çerçevesiz ya da ince profilli, temperli cam panellerden oluşur ve genellikle ısı yalıtımı sağlamaz. Rüzgârı, yağmuru, tozu ve dış gürültüyü keser; yaz aylarında panelleri açarak balkonu yine açık kullanabilirsiniz."
+    ],
+    [
+     "p",
+     "Kış bahçesi ise ısı yalıtımlı profil ve ısıcamla yapılır; çatısı da camdır. Yalıtımlı olduğu için kışın da kullanılabilir; yeterli ısıtma ve havalandırmayla bir oturma odası ya da yemek köşesi gibi çalışır."
+    ],
+    [
+     "h2",
+     "Hangisi size uygun?"
+    ],
+    [
+     "ul",
+     [
+      "Sadece rüzgâr, yağmur ve toza karşı korunmak istiyorsanız: cam balkon (katlanır ya da sürme).",
+      "Alanı yıl boyu oda gibi kullanmak istiyorsanız: yalıtımlı kış bahçesi.",
+      "Gölge ve açık hava hissi öncelikliyse: pergola ya da cam tavan.",
+      "Restoran ya da kafe terasının sezonunu uzatmak istiyorsanız: giyotin cam ya da rüzgârlık."
+     ]
+    ],
+    [
+     "h2",
+     "Karar verirken sorulacaklar"
+    ],
+    [
+     "ul",
+     [
+      "Alanın bakısı ne? Güneye ve batıya bakan geniş camlar yazın ısınabilir; güneş kontrollü cam ve havalandırma gerekir.",
+      "Zemin ve taşıyıcı yapı sistemi taşır mı? Özellikle çatılı sistemlerde bu keşifte kontrol edilir.",
+      "Bina ya da sitede yönetim kararı, belediye ya da imar kuralları gerekiyor mu?",
+      "Bütçeniz ve beklentiniz örtüşüyor mu? Yalıtımlı sistemler daha kapsamlıdır; beklentiniz sadece korunmaksa daha sade bir çözüm yeterli olabilir."
+     ]
+    ],
+    [
+     "h2",
+     "Sık yapılan hatalar"
+    ],
+    [
+     "ul",
+     [
+      "Yalıtımsız bir sistemden dört mevsim konfor beklemek.",
+      "Kapalı alana yeterli havalandırma planlamamak.",
+      "Ölçü almadan hazır ürün seçmek; her yapı farklıdır."
+     ]
+    ],
+    [
+     "p",
+     "Kararsız kaldıysanız fotoğraf ve kabaca ölçü yeterli: keşifte birlikte değerlendirip size uygun sistemi önerelim."
+    ]
+   ],
+   "related": [
+    "kis-bahcesi",
+    "katlanir-cam",
+    "surme-cam"
+   ]
+  },
+  {
+   "slug": "isicam-nedir",
+   "title": "Isıcam nedir? Çift cam neden önemli?",
+   "desc": "Isıcamın yapısı, nasıl yalıttığı, low-e ve güneş kontrollü kaplamalar ile hangi sistemlerde gerekli olduğu.",
+   "summary": "Isıcam; iki cam arasında kapalı bir boşluk bırakılarak yapılan, ısı kaybını azaltan cam birimidir.",
+   "read": "4 dk",
+   "blocks": [
+    [
+     "p",
+     "Isıcam, iki (bazen üç) cam tabakasının, aralarında kapalı bir boşluk bırakılarak birleştirilmesiyle oluşan cam birimidir. Boşluk hava ya da argon gibi bir gazla doldurulur; kenarlar ise ara çıta ve sızdırmaz macunla kapatılır."
+    ],
+    [
+     "h2",
+     "Nasıl yalıtır?"
+    ],
+    [
+     "p",
+     "İki cam arasındaki kapalı boşluk, ısının bir camdan diğerine geçişini yavaşlatır. Tek camda ısı doğrudan geçerken ısıcamda bu boşluk bir tampon görevi görür. Böylece kışın içerideki ısı daha az kaybolur, yazın dışarıdaki ısı daha az içeri girer."
+    ],
+    [
+     "h2",
+     "Low-e ve güneş kontrollü kaplama"
+    ],
+    [
+     "ul",
+     [
+      "Isı kontrollü (low-e) kaplama: camın üzerine uygulanan çok ince bir katmandır; ısının cam yüzeyinden dışarıya doğru ışınmasını azaltır.",
+      "Güneş kontrollü kaplama: güneşten gelen ısının içeri girmesini sınırlar. Güneşe bakan geniş cam yüzeylerde yaz konforu için tercih edilir."
+     ]
+    ],
+    [
+     "h2",
+     "Kalınlık gösterimi"
+    ],
+    [
+     "p",
+     "Isıcam ölçüleri “4+16+4” gibi yazılır: 4 mm cam, 16 mm boşluk ve tekrar 4 mm cam anlamına gelir. Cam kalınlıkları ve boşluk, uygulamaya, ölçüye ve beklenen performansa göre seçilir."
+    ],
+    [
+     "h2",
+     "Yoğuşma konusunda ne değişir?"
+    ],
+    [
+     "p",
+     "Isıcamın iç yüzeyi tek cama göre daha sıcak kalır. Bu, cam üzerinde yoğuşma (buğulanma) riskini azaltır; ancak havalandırma ve ortamın nem durumu yine de etkilidir."
+    ],
+    [
+     "h2",
+     "Hangi sistemde gerekli?"
+    ],
+    [
+     "ul",
+     [
+      "Kış bahçesi, pencere ve kapı gibi ısı yalıtımının beklendiği sistemlerde: gerekli.",
+      "Cephe ve cam tavanda: ısı kontrolü ve konfor için sıkça tercih edilir.",
+      "Cam balkon, rüzgârlık gibi açık alan uygulamalarında: genellikle gerekmez; temperli cam yeterli olur."
+     ]
+    ],
+    [
+     "p",
+     "Isıcam yalnızca camdan ibaret değildir: profil ve montaj kalitesi de sonucu belirler. Bu yüzden cam ve profili birlikte seçmek gerekir."
+    ]
+   ],
+   "related": [
+    "kapi-pencere",
+    "kis-bahcesi",
+    "cam-kombinasyonlari"
+   ]
+  },
+  {
+   "slug": "pergola-secerken-7-soru",
+   "title": "Pergola seçerken kendinize sormanız gereken 7 soru",
+   "desc": "Bioklimatik pergola, tenteli sistem ve cam tavan arasında seçim yaparken sorulması gereken sorular.",
+   "summary": "Doğru pergolayı seçmek için önce kullanım amacınızı ve yerel koşulları netleştirin.",
+   "read": "3 dk",
+   "blocks": [
+    [
+     "p",
+     "Pergola seçimi çoğu zaman “hangisi daha güzel” sorusuyla başlar ama doğru seçim kullanım amacına ve yerel koşullara bağlıdır. Aşağıdaki yedi soru kararı kolaylaştırır."
+    ],
+    [
+     "h2",
+     "1. Pergolayı ne için istiyorum?"
+    ],
+    [
+     "p",
+     "Sadece gölge mi, yoksa yağmurdan da korunmak mı istiyorsunuz? Gölge için tenteli sistem yeterli olabilir; yağmurda da kullanmak istiyorsanız sert çatılı bir sistem gerekir."
+    ],
+    [
+     "h2",
+     "2. Yağmurda kullanacak mıyım?"
+    ],
+    [
+     "p",
+     "Tente kumaşı hafif yağmura karşı koruma sağlar ama sürekli yağmur için tasarlanmamıştır. Açılıp kapanan alüminyum lamelli bioklimatik pergola ya da cam tavan, yağmurda daha güvenli bir çözümdür."
+    ],
+    [
+     "h2",
+     "3. Bölgenin rüzgâr ve kar koşulları nasıl?"
+    ],
+    [
+     "p",
+     "Rüzgâr ve kar yükü; kolon, çatı ve bağlantı detaylarını doğrudan etkiler. Bu hesaplar proje aşamasında yapılmalı, sistem buna göre seçilmelidir."
+    ],
+    [
+     "h2",
+     "4. Duvara bitişik mi, bağımsız mı olacak?"
+    ],
+    [
+     "p",
+     "Duvara bitişik yapı daha az kolon gerektirir; bağımsız yapı ise bahçe ya da avlu gibi açık alanlara uygundur. Duvarın taşıma durumu keşifte kontrol edilir."
+    ],
+    [
+     "h2",
+     "5. Elektrik ve aydınlatma gerekecek mi?"
+    ],
+    [
+     "p",
+     "Motor, sensör, LED aydınlatma ve ısıtıcı gibi eklentiler için elektrik hattı gerekir. Noktaları montajdan önce belirlemek daha düzgün bir sonuç verir."
+    ],
+    [
+     "h2",
+     "6. Yanlarını kapatmak isteyecek miyim?"
+    ],
+    [
+     "p",
+     "Rüzgâr ve soğuk için yanlara giyotin cam, zip perde ya da sabit cam eklenebilir. Bu ihtiyacı baştan düşünmek, taşıyıcı sistemin doğru seçilmesini sağlar."
+    ],
+    [
+     "h2",
+     "7. İzin ve bakım konusunu düşündüm mü?"
+    ],
+    [
+     "p",
+     "Apartman ya da sitede yönetim kararı, belediye ve imar kuralları gerekebilir. Bakım tarafında ise motorlu sistemlerde periyodik kontrol, tenteli sistemlerde kumaş temizliği önemlidir."
+    ],
+    [
+     "h2",
+     "Kısa karşılaştırma"
+    ],
+    [
+     "table",
+     [
+      [
+       "Sistem",
+       "Güçlü yanı",
+       "Dikkat edilecek nokta"
+      ],
+      [
+       "Bioklimatik pergola",
+       "Lamel açısıyla gölge ve yağmur koruması",
+       "Elektrik ve kolon bağlantısı gerekir"
+      ],
+      [
+       "Tenteli sistem",
+       "Hafif yapı, hızlı montaj",
+       "Sürekli yağmur ve kar için uygun değil"
+      ],
+      [
+       "Cam tavan",
+       "Gün ışığı ve tam çatı koruması",
+       "Güneş kontrolü ve havalandırma planlanmalı"
+      ],
+      [
+       "Açılır kapanır cam çatı",
+       "Aynı alanı hem açık hem kapalı kullanmak; geniş ve yüksek hacim",
+       "Ray altyapısı ve özel statik proje gerektirir"
+      ]
+     ]
+    ]
+   ],
+   "related": [
+    "bioklimatik-pergola",
+    "tenteli-sistemler",
+    "cam-tavan"
+   ]
+  }
+ ],
+ "PRODUCTS": {
+  "kis-bahcesi": {
+   "group": "teras",
+   "title": "Kış Bahçesi Sistemleri",
+   "nav": "Kış Bahçesi",
+   "short": "Dört mevsim kullanılabilen, ısı yalıtımlı camlı yaşam alanı.",
+   "lead": "Terasınızı, bahçe girişinizi ya da balkonunuzu yılın her günü kullanabileceğiniz aydınlık bir odaya dönüştürüyoruz.",
+   "meta": "Tekirdağ Süleymanpaşa’da ısı yalıtımlı alüminyum profil ve ısıcamlı kış bahçesi sistemleri. Ücretsiz keşif: {{tel}}",
+   "what": [
+    "Kış bahçesi; ısı yalıtımlı alüminyum profil ve ısıcam ile kapatılmış, hem duvarları hem çatısı camdan oluşan bir yaşam alanıdır. Yağmurdan, rüzgârdan ve soğuktan korurken doğal ışığı içeri alır; oturma odası, yemek köşesi, çalışma alanı ya da bitki odası olarak kullanılabilir.",
+    "Her yapının ölçüsü, bakısı ve bağlandığı duvar farklıdır. Bu yüzden sistemi hazır kalıba oturtmuyoruz; keşifte aldığımız ölçülere göre çatı eğimini, cam tipini, açılır kanatları ve havalandırmayı birlikte planlıyoruz."
+   ],
+   "features": [
+    "Isı yalıtımlı alüminyum profil ve ısıcam ile kış aylarında da kullanılabilir alan",
+    "Eğimli cam çatı ve drenaj ile yağmur suyunun kontrollü tahliyesi",
+    "Açılır pencere ve çatı kanatlarıyla doğal havalandırma",
+    "Güneş kontrollü cam, stor veya perde ile yaz aylarında ısınmanın azaltılması",
+    "Kapı, sürme veya katlanır kanat seçenekleriyle bahçeye ve eve bağlantı",
+    "Ölçüye özel üretim; mevcut cephe ve bahçe düzenine uyum"
+   ],
+   "uses": [
+    "Konut terasları",
+    "Bahçe girişleri",
+    "Kafe ve restoran ek alanları",
+    "Otel ve pansiyon oturma alanları",
+    "Ofis ve işyeri dinlenme alanları"
+   ],
+   "options": [
+    [
+     "Profil",
+     "Isı yalıtımlı (poliamid bariyerli) alüminyum seriler"
+    ],
+    [
+     "Cam",
+     "Çift cam (ısıcam); çatıda lamine veya temperli, ısı ve güneş kontrollü seçenekler"
+    ],
+    [
+     "Renk",
+     "Statik toz boya; renk kartelasından seçim"
+    ],
+    [
+     "Aksesuar",
+     "Motorlu çatı penceresi, stor veya perde, yağmur sensörü, aydınlatma"
+    ]
+   ],
+   "notes": [
+    "Çatı eğimi, kar ve rüzgâr yükü proje aşamasında hesaplanır; keşifte binaya bağlantı noktaları kontrol edilir.",
+    "Güneşe bakan cephelerde havalandırma ve güneş kontrolü baştan planlanmalıdır; aksi halde yaz aylarında iç mekân ısınabilir.",
+    "Apartman ve sitelerde yönetim kararı ve belediye kuralları sistemin türünü belirleyebilir; keşifte birlikte netleştiririz."
+   ],
+   "faq": [
+    [
+     "Kış bahçesi ile cam balkon aynı şey mi?",
+     "Hayır. Cam balkon genellikle çerçevesiz, yalıtımsız cam panellerle rüzgâr ve yağmurdan korur. Kış bahçesi ise yalıtımlı profil ve ısıcamla yapılır, çatısı da camdır; dört mevsim kullanıma yöneliktir."
+    ],
+    [
+     "Kış bahçesi kışın ısıtılabilir mi?",
+     "Isı yalıtımlı sistemle ısıtma yükü azalır. Yine de ısıtma çözümü (yerden ısıtma, klima vb.) mekânın boyutuna ve bakısına göre ayrıca planlanır."
+    ],
+    [
+     "Yaz aylarında çok ısınır mı?",
+     "Güneş kontrollü cam, stor ve açılır kanatlarla ısınma azaltılır. Bu seçenekleri keşifte bakıya göre birlikte belirleriz."
+    ]
+   ],
+   "related": [
+    "cam-tavan",
+    "surme-cam",
+    "cam-kombinasyonlari"
+   ],
+   "slug": "kis-bahcesi"
+  },
+  "katlanir-cam": {
+   "group": "teras",
+   "title": "Katlanır Cam ve Kapı Sistemleri",
+   "nav": "Katlanır Cam",
+   "short": "Balkon ve terası açıp kapatan, yan yana katlanan cam paneller.",
+   "lead": "Açıkken tüm manzara sizin, kapalıyken rüzgâr ve yağmur dışarıda.",
+   "meta": "Tekirdağ’da balkon ve teras için katlanır cam (cam balkon) ve katlanır kapı sistemleri. Ücretsiz keşif: {{tel}}",
+   "what": [
+    "Katlanır sistemlerde cam paneller üstten ve alttan raylara bağlıdır, menteşelerle birbirine bağlanır ve açılırken yan yana katlanarak bir köşede toplanır. Çerçevesiz cam balkon uygulamalarında ince profiller sayesinde görüntü kesintisiz kalır; çerçeveli katlanır kapı seçeneğinde ise ısı yalıtımlı profil kullanılabilir.",
+    "Balkonu, terası, kafe ve restoran dış alanlarını mevsime göre açıp kapatmak istediğinizde pratik bir çözümdür. Çerçevesiz cam balkon sistemleri genellikle ısı yalıtımı sağlamaz; rüzgâr, yağmur, toz ve gürültüye karşı koruma sunar."
+   ],
+   "features": [
+    "Açıkken geniş, kesintisiz açıklık",
+    "Paneller açıldığında yan yana toplanarak az yer kaplar",
+    "Temperli cam (çerçevesiz sistemlerde genellikle 8 veya 10 mm) ile güvenli kullanım",
+    "İnce profilli, sade ve estetik görünüm",
+    "Fitil ve kilit seçenekleriyle rüzgâr ve toz sızıntısının azaltılması",
+    "Şeffaf, füme veya bronz cam seçenekleri"
+   ],
+   "uses": [
+    "Konut balkonları",
+    "Teras ve çatı katları",
+    "Kafe ve restoran dış alanları",
+    "Otel teras ve havuz çevresi",
+    "İşyeri terasları"
+   ],
+   "options": [
+    [
+     "Sistem",
+     "Çerçevesiz cam balkon veya alüminyum çerçeveli katlanır kapı"
+    ],
+    [
+     "Cam",
+     "Temperli cam (şeffaf, füme, bronz); çerçeveli sistemde ısıcam seçeneği"
+    ],
+    [
+     "Renk",
+     "Alüminyum profiller için statik toz boya"
+    ],
+    [
+     "Aksesuar",
+     "Kilit, kol, alt eşik ve fitil seçenekleri"
+    ]
+   ],
+   "notes": [
+    "Çerçevesiz sistemler ısı yalıtımı vermez; yalıtım önceliğiniz varsa çerçeveli, ısıcamlı çözümü konuşalım.",
+    "Apartmanlarda cam balkon için yönetim kararı ve belediye kuralları devreye girebilir.",
+    "Panellerin toplanacağı alan ve mekânın kullanım düzeni keşifte birlikte planlanır."
+   ],
+   "faq": [
+    [
+     "Cam balkon balkonu ısıtır mı?",
+     "Çerçevesiz cam balkon ısı yalıtımı sağlamaz; rüzgârı ve yağmuru keserek ortamı bir miktar daha konforlu hale getirir. Daha yüksek yalıtım için ısıcamlı, çerçeveli sistem önerilir."
+    ],
+    [
+     "Paneller kolay açılır mı?",
+     "Evet. Paneller raylarda hareket eder ve elle açılıp katlanır. Büyük ölçülerde ağırlık ve ray tipi projeye göre seçilir."
+    ],
+    [
+     "Temizliği nasıl yapılır?",
+     "Paneller açılıp katlanarak iki yüzü de temizlenebilir. Ray ve fitil bölgesi için kuru fırça ve nemli bez yeterlidir."
+    ]
+   ],
+   "related": [
+    "surme-cam",
+    "cam-korkuluk",
+    "ruzgarlik"
+   ],
+   "slug": "katlanir-cam"
+  },
+  "surme-cam": {
+   "group": "teras",
+   "title": "Sürme Cam Sistemleri",
+   "nav": "Sürme Cam",
+   "short": "Ray üzerinde yana kayan, yer kazandıran cam kanatlar.",
+   "lead": "Balkon, teras ve cephe açıklıklarında hem sade hem sağlam bir çözüm.",
+   "meta": "Tekirdağ’da sürme cam sistemleri: çerçeveli ısıcamlı ve çerçevesiz sürme cam çözümleri. Ücretsiz keşif: {{tel}}",
+   "what": [
+    "Sürme sistemlerde cam kanatlar alt ve üst raylarda yana kayar; açma ve kapama için ek alan gerekmez. Dar balkonlarda, bahçe girişlerinde ve geniş cephe açıklıklarında tercih edilir.",
+    "Çerçeveli sürme sistemlerde ısıcam ve ısı yalıtımlı profil kullanılabilir. Çerçevesiz sürme cam çözümleri ise daha çok balkon ve teras kapatmada, görüntüyü kesmeden koruma sağlamak için seçilir."
+   ],
+   "features": [
+    "Açılırken yer kaplamaz, dar alanlara uygundur",
+    "İki, üç veya daha fazla raylı seçenekler",
+    "Çerçeveli ısıcam ya da çerçevesiz temperli cam uygulaması",
+    "Geniş cam yüzeyler ve ince profil görünümü",
+    "Fitil ve kilit seçenekleriyle sızdırmazlık",
+    "Kaldırmalı sürme sistemlerle büyük ve ağır kanatlarda kolay kullanım"
+   ],
+   "uses": [
+    "Balkon ve teras kapatma",
+    "Bahçeye açılan giriş kapıları",
+    "Salon ve mutfak açıklıkları",
+    "Kafe ve restoran cepheleri",
+    "Ofis ve işyeri girişleri"
+   ],
+   "options": [
+    [
+     "Sistem",
+     "Isı yalıtımlı veya yalıtımsız profil; çerçevesiz sürme cam"
+    ],
+    [
+     "Cam",
+     "Temperli, lamine veya ısıcam"
+    ],
+    [
+     "Kanat düzeni",
+     "İki, üç veya daha fazla raylı; kaldırmalı sürme seçeneği"
+    ],
+    [
+     "Aksesuar",
+     "Kol, kilit, sineklik; statik toz boya ile renk seçimi"
+    ]
+   ],
+   "notes": [
+    "Kanat ağırlığı arttıkça ray ve makara tipi değişir; büyük ölçülerde kaldırmalı sistem önerebiliriz.",
+    "Raylar zamanla toz toplar; düzenli temizlik kolay hareket için yeterlidir.",
+    "Yalıtım önceliğiniz varsa cam ve profil seçimi bakıya göre yapılmalıdır."
+   ],
+   "faq": [
+    [
+     "Sürme ile katlanır sistem arasında nasıl seçim yapılır?",
+     "Tam açıklık ve manzara öncelikliyse katlanır, sade kullanım ve yalıtım öncelikliyse sürme sistem çoğu zaman daha uygundur. Mekânı görerek birlikte karar veririz."
+    ],
+    [
+     "Sineklik takılabilir mi?",
+     "Çerçeveli sürme sistemlerde, seriye bağlı olarak sineklik uygulanabilir."
+    ],
+    [
+     "Kanatlar ne kadar geniş olabilir?",
+     "Cam ve profil seçimine bağlıdır; keşifte ölçüyü ve kullanım yerini görerek sınırı birlikte belirleriz."
+    ]
+   ],
+   "related": [
+    "katlanir-cam",
+    "kapi-pencere",
+    "cam-kombinasyonlari"
+   ],
+   "slug": "surme-cam"
+  },
+  "cam-korkuluk": {
+   "group": "teras",
+   "title": "Cam Korkuluk Sistemleri",
+   "nav": "Cam Korkuluk",
+   "short": "Güvenli, şeffaf ve zamansız balkon, merdiven ve teras korkulukları.",
+   "lead": "Manzarayı kesmeden güvenlik sağlayan lamine cam korkuluklar.",
+   "meta": "Tekirdağ’da lamine cam korkuluk sistemleri: balkon, teras ve merdiven. Gömme profilli, kelepçeli ve nokta bağlantılı. Ücretsiz keşif: {{tel}}",
+   "what": [
+    "Cam korkuluk; lamine temperli cam panellerin, zemine veya kenara sabitlenmiş paslanmaz çelik ya da alüminyum bağlantı elemanlarıyla monte edilmesiyle oluşur. Lamine yapı, cam kırılsa bile parçaların folyoya yapışık kalmasını sağlar.",
+    "Balkonlarda, teraslarda, merdivenlerde, galeri boşluklarında ve havuz çevresinde kullanılır. Gömme profil, kelepçe veya nokta bağlantı seçenekleriyle farklı mimari görünümler elde edilir."
+   ],
+   "features": [
+    "Lamine temperli cam ile güvenlik",
+    "Kesintisiz manzara ve ferah görünüm",
+    "Gömme alt profil, kelepçe veya nokta bağlantı seçenekleri",
+    "Paslanmaz çelik veya alüminyum küpeşte seçeneği",
+    "Şeffaf, buzlu veya tonlu cam",
+    "Dış mekâna uygun, dayanıklı malzemeler"
+   ],
+   "uses": [
+    "Balkon ve teraslar",
+    "İç merdiven ve galeri boşlukları",
+    "Havuz ve bahçe çevresi",
+    "Kafe, otel ve ofis terasları",
+    "Çatı terasları"
+   ],
+   "options": [
+    [
+     "Bağlantı",
+     "Alt profilli (gömme), kelepçeli veya nokta bağlantılı"
+    ],
+    [
+     "Cam",
+     "Lamine temperli; kalınlık yük ve yüksekliğe göre belirlenir; şeffaf, buzlu veya füme"
+    ],
+    [
+     "Küpeşte",
+     "Paslanmaz çelik veya alüminyum; küpeşteli ya da küpeştesiz"
+    ],
+    [
+     "Yüzey",
+     "Fırçalı veya parlak paslanmaz; boyalı alüminyum"
+    ]
+   ],
+   "notes": [
+    "Korkuluk yüksekliği ve yük koşulları yönetmeliğe uygun olmalıdır; hesap ve cam kalınlığı projeye göre belirlenir.",
+    "Bağlantı yapılacak zemin veya kenarın taşıyıcı olması gerekir; keşifte kontrol edilir.",
+    "Deniz kenarı gibi nemli ve tuzlu ortamlarda paslanmaz çelik kalitesi ayrıca seçilmelidir."
+   ],
+   "faq": [
+    [
+     "Cam korkuluk kırılırsa ne olur?",
+     "Lamine camda iki cam arasındaki folyo, kırılsa bile parçaları yerinde tutar. Bu nedenle korkuluklarda lamine temperli cam tercih edilir."
+    ],
+    [
+     "Bakımı zor mu?",
+     "Su ve cam temizleyici yeterlidir. Paslanmaz parçaları ara sıra nemli bezle silmek ömrünü uzatır."
+    ],
+    [
+     "Küpeşte şart mı?",
+     "Kullanım yerine ve yönetmeliklere göre değişir. Küpeşte hem güvenlik hem tutunma konforu sağlar; keşifte birlikte karar veririz."
+    ]
+   ],
+   "related": [
+    "katlanir-cam",
+    "ruzgarlik",
+    "cam-kombinasyonlari"
+   ],
+   "slug": "cam-korkuluk"
+  },
+  "ruzgarlik": {
+   "group": "teras",
+   "title": "Rüzgârlık Cam Sistemleri",
+   "nav": "Rüzgârlık",
+   "short": "Kafe, restoran ve havuz çevresinde rüzgârı kesen cam paneller.",
+   "lead": "Açık alanda manzarayı koruyup rüzgârı kesen şeffaf bir bariyer.",
+   "meta": "Tekirdağ’da kafe, restoran ve havuz çevresi için temperli rüzgârlık cam sistemleri. Ücretsiz keşif: {{tel}}",
+   "what": [
+    "Rüzgârlık sistemleri; temperli cam panellerin zemine veya duvara sabitlenmesiyle oluşan, çoğunlukla çerçevesiz bir koruma hattıdır. Açık hava oturma alanlarında rüzgârı, tozu ve ses yayılımını azaltırken görüntüyü kesmez.",
+    "Sabit paneller, sürme veya katlanır uygulamalar ve taşınabilir (hareketli) çözümler mevcuttur. Mekânın kullanımına ve zemin yapısına göre seçilir."
+   ],
+   "features": [
+    "Çerçevesiz, şeffaf görünüm",
+    "Temperli cam ile güvenli kullanım",
+    "Paslanmaz çelik ayak veya profil bağlantısı",
+    "Sabit, sürme veya katlanır uygulama",
+    "Mevcut zemine uyarlanabilen hızlı montaj",
+    "Kafe ve restoranlarda dış alanın kullanım süresini uzatır"
+   ],
+   "uses": [
+    "Kafe ve restoran terasları",
+    "Havuz ve bahçe çevresi",
+    "Otel ve plaj tesisleri",
+    "Balkon ve çatı terasları",
+    "Bekleme ve açık hava alanları"
+   ],
+   "options": [
+    [
+     "Bağlantı",
+     "Zemine bağlı ayak, gömme profil veya duvara bağlantı"
+    ],
+    [
+     "Cam",
+     "Temperli; şeffaf, füme veya buzlu bantlı"
+    ],
+    [
+     "Hareket",
+     "Sabit, sürme veya katlanır"
+    ],
+    [
+     "Yüzey",
+     "Fırçalı veya parlak paslanmaz çelik bağlantı elemanları"
+    ]
+   ],
+   "notes": [
+    "Rüzgâr yükü yüksek bölgelerde cam kalınlığı ve bağlantı detayı projeye göre belirlenir.",
+    "Zeminin yapısı (beton, deck, karo) bağlantı tipini etkiler; keşifte kontrol edilir.",
+    "Kafe ve restoranlarda yürüme yolları, acil çıkış ve ruhsat koşulları ayrıca kontrol edilmelidir."
+   ],
+   "faq": [
+    [
+     "Rüzgârlık cam ne kadar yüksek olur?",
+     "Genellikle oturan kişinin korunacağı seviyeyi aşacak şekilde seçilir. Kesin yükseklik rüzgâr yönüne ve mekâna göre belirlenir."
+    ],
+    [
+     "Kışın kullanılabilir mi?",
+     "Rüzgârı keser ama tam kapalı bir alan oluşturmaz. Dört mevsim kullanım için giyotin cam veya kış bahçesi sistemleri daha uygundur."
+    ],
+    [
+     "Cam kırılma riski var mı?",
+     "Temperli cam normal camdan çok daha dayanıklıdır ve kırılırsa keskin olmayan küçük parçalara ayrılır."
+    ]
+   ],
+   "related": [
+    "giyotin-cam",
+    "katlanir-cam",
+    "cam-korkuluk"
+   ],
+   "slug": "ruzgarlik"
+  },
+  "bioklimatik-pergola": {
+   "group": "pergola",
+   "title": "Bioklimatik Pergola Sistemleri",
+   "nav": "Bioklimatik Pergola",
+   "short": "Motorlu, açılıp kapanan alüminyum lamel çatılı pergola.",
+   "lead": "Güneşi, gölgeyi ve havalandırmayı tek kumandayla ayarlayın.",
+   "meta": "Tekirdağ’da motorlu bioklimatik pergola: açılıp kapanan alüminyum lamel çatı, sensör ve LED aydınlatma seçenekleri. Ücretsiz keşif: {{tel}}",
+   "what": [
+    "Bioklimatik pergolanın çatısı, dönebilen alüminyum lamellerden oluşur. Lameller açıldığında gölgeli ve havadar bir ortam, kapatıldığında yağmura karşı korunaklı bir alan elde edilir. Çatıdaki su gizli oluklardan, kolonların içinden tahliye edilir.",
+    "Teras, bahçe ve işletme dış alanlarında yılın büyük bölümünde kullanım sağlar. Yağmur ve rüzgâr sensörü, LED aydınlatma, yan ekranlar ve ısıtıcı gibi eklentilerle genişletilebilir."
+   ],
+   "features": [
+    "Motorlu, ayarlanabilir lamel açısı",
+    "Kapalıyken yağmura karşı korunaklı çatı",
+    "Gizli olukla su tahliyesi",
+    "Yağmur ve rüzgâr sensörü, uzaktan kumanda seçeneği",
+    "LED aydınlatma ve ısıtıcı eklentileri",
+    "Yan cam, zip perde veya giyotin cam ile kapatılabilme"
+   ],
+   "uses": [
+    "Villa ve bahçe terasları",
+    "Kafe, restoran ve barlar",
+    "Otel ve havuz başı",
+    "İşyeri avluları",
+    "Çatı terasları"
+   ],
+   "options": [
+    [
+     "Yapı",
+     "Duvara bitişik veya bağımsız (dört kolonlu)"
+    ],
+    [
+     "Çatı",
+     "Motorlu, açılıp kapanan alüminyum lamel"
+    ],
+    [
+     "Renk",
+     "Statik toz boya; renk kartelasından seçim"
+    ],
+    [
+     "Eklenti",
+     "Sensör, LED, ısıtıcı, yan perde veya cam, akıllı kumanda"
+    ]
+   ],
+   "notes": [
+    "Kolon ve temel bağlantısı zeminin taşıma durumuna göre planlanır.",
+    "Kar yükünün yüksek olduğu yerlerde statik hesap ve lamel tipi buna göre seçilir.",
+    "Elektrik altyapısı (motor, sensör, aydınlatma) için montaj öncesinde noktalar belirlenmelidir.",
+    "Apartman ve sitelerde yönetim kararı ve belediye kuralları kontrol edilmelidir."
+   ],
+   "faq": [
+    [
+     "Lameller tamamen kapandığında su geçirir mi?",
+     "Doğru ölçü ve montajla kapalı konumda lameller birbirine kenetlenir; su gizli olukla tahliye edilir."
+    ],
+    [
+     "Elektrik kesilirse ne olur?",
+     "Modele göre manuel açma-kapama veya akülü seçenekler uygulanabilir; keşifte konuşuruz."
+    ],
+    [
+     "Pergola kışın kullanılır mı?",
+     "Kapalı konumda yağmurdan korur; ısıtıcı ve yan kapatma seçenekleriyle kullanım sezonu uzar. Tam yalıtımlı kapalı alan için kış bahçesi daha uygundur."
+    ]
+   ],
+   "related": [
+    "tenteli-sistemler",
+    "cam-tavan",
+    "giyotin-cam"
+   ],
+   "slug": "bioklimatik-pergola"
+  },
+  "cam-tavan": {
+   "group": "pergola",
+   "title": "Cam Tavan Sistemleri",
+   "nav": "Cam Tavan",
+   "short": "Sabit veya motorlu kayar cam çatı; gün ışığıyla dolu, korunaklı alan.",
+   "lead": "Teras, avlu ve işletme alanlarına gün ışığı alan, yağmurdan koruyan cam çatı.",
+   "meta": "Tekirdağ’da sabit ve motorlu kayar cam tavan sistemleri: lamine ve ısıcam seçenekleri. Ücretsiz keşif: {{tel}}",
+   "what": [
+    "Cam tavan sistemleri; alüminyum taşıyıcılar üzerine oturan lamine veya ısıcam panellerden oluşur. Sabit uygulamalarda alan tamamen kapalı bir çatıyla korunur; motorlu kayar uygulamalarda cam paneller hareket ederek tavanın bir bölümünü açar.",
+    "Güneş kontrollü cam ve stor veya perde seçenekleri sayesinde gün ışığı ve ısınma dengelenir. Çatı eğimi ve drenaj, su birikmeyecek şekilde proje aşamasında planlanır."
+   ],
+   "features": [
+    "Gün ışığıyla aydınlık, açık görünümlü alan",
+    "Sabit veya motorlu kayar uygulama",
+    "Lamine veya ısıcam seçenekleri",
+    "Güneş kontrollü cam ve perde ile ısınma kontrolü",
+    "Eğimli yapı ve drenaj ile su tahliyesi",
+    "Motorlu sistemlerde yağmur sensörü ve uzaktan kumanda seçeneği"
+   ],
+   "uses": [
+    "Teras ve avlular",
+    "Restoran ve kafe iç avluları",
+    "Mağaza ve alışveriş alanları",
+    "Otel lobi ve atriyumları",
+    "Konut ek alanları"
+   ],
+   "options": [
+    [
+     "Cam",
+     "Lamine temperli veya ısıcam; güneş kontrollü, tonlu seçenekler"
+    ],
+    [
+     "Hareket",
+     "Sabit veya motorlu kayar paneller"
+    ],
+    [
+     "Taşıyıcı",
+     "Alüminyum kiriş ve kolon; gerekirse çelik destek"
+    ],
+    [
+     "Eklenti",
+     "Stor veya perde, yağmur sensörü, aydınlatma"
+    ]
+   ],
+   "notes": [
+    "Tepede kullanılan camda güvenlik açısından lamine cam tercih edilir; seçim projede netleşir.",
+    "Çatı eğimi, kar yükü ve taşıyıcı sistem proje ile belirlenir.",
+    "Yaz aylarında ısınmayı azaltmak için güneş kontrollü cam ve gölgelik önerilir."
+   ],
+   "faq": [
+    [
+     "Cam tavan yazın çok ısınır mı?",
+     "Güneş kontrollü cam, stor veya perde ve açılabilir bölümlerle ısınma belirgin biçimde azaltılır."
+    ],
+    [
+     "Yağmurda ses yapar mı?",
+     "Cam çatılarda yağmur sesi hissedilebilir. Çift cam veya akustik folyolu lamine cam seçenekleri sesi azaltır."
+    ],
+    [
+     "Bakımı nasıl yapılır?",
+     "Yılda birkaç kez su ve cam temizleyiciyle yıkamak yeterlidir. Motorlu sistemlerde ray ve motor kontrolü için periyodik bakım önerilir."
+    ]
+   ],
+   "related": [
+    "acilir-kapanir-cam-cati",
+    "kis-bahcesi",
+    "cam-kombinasyonlari"
+   ],
+   "slug": "cam-tavan"
+  },
+  "acilir-kapanir-cam-cati": {
+   "group": "pergola",
+   "title": "Açılır Kapanır Kavisli Cam Çatı (Teleskopik)",
+   "nav": "Açılır Kapanır Cam Çatı",
+   "short": "Raylar üzerinde kayan kemerli cam modüller: açıkken teras, kapalıyken kapalı salon.",
+   "lead": "Restoran terasını ve avluyu, ray üzerinde kayan kemerli cam modüllerle istediğiniz an açık, istediğiniz an kapalı kullanın.",
+   "meta": "Tekirdağ’da açılır kapanır (teleskopik) kavisli cam çatı sistemleri: raylı, birbirinin içine kayan alüminyum kemerli cam modüller; elle ya da motorlu çalışma; restoran, teras ve havuz uygulamaları. Ücretsiz keşif: {{tel}}",
+   "what": [
+    "Açılır kapanır (teleskopik) kavisli cam çatı; farklı genişlikte üretilmiş kemerli cam modüllerden oluşur. Modüller zemindeki raylar üzerinde kayar: açılırken birbirinin içine geçerek bir uca toplanır, kapanırken ileri doğru uzanıp mekânı baştan sona örter. Böylece sistem tamamen kapalı, kısmen açık ya da tamamen açık kullanılabilir. Modüller alüminyum profil ve camdan oluşur; uçtaki modülde camlı cephe ve kapı bulunur.",
+    "Yazın terası açık hava mekânı, kışın ise rüzgârdan ve yağmurdan korunan kapalı bir salon olarak kullanmak isteyen restoran, kafe, otel ve villa sahipleri için uygundur. Sabit bir kavisli cam çatıdan farkı, mekânı mevsime ve havaya göre değiştirebilmenizdir; karşılığında ray altyapısı, bakım gerektiren hareketli parçalar ve daha özel bir proje gerekir."
+   ],
+   "states_h": "Kapalı ve açık konum",
+   "states": [
+    [
+     "kapali",
+     "Kapalı konum"
+    ],
+    [
+     "acik",
+     "Açık konum"
+    ]
+   ],
+   "features": [
+    "Tamamen kapalı, kısmen açık ya da tamamen açık kullanım; mekân hava durumuna göre değişir",
+    "Ray üzerinde kayan, birbirinin içine geçen kemerli cam modüller",
+    "Elle itilebilen ya da motorlu (uzaktan kumandalı) çalışma seçenekleri",
+    "Kapalıyken rüzgârdan ve yağmurdan korunan salon, açıkken tam açık hava",
+    "Alüminyum profil; statik toz boya ile renk seçimi",
+    "Uçtaki modülde camlı cephe ve çift kanatlı cam kapı"
+   ],
+   "uses": [
+    "Restoran ve kafe terasları",
+    "Otel ve tesis avluları",
+    "Havuz ve spa çevresi",
+    "Villa ve konut terasları",
+    "Çatı terasları"
+   ],
+   "options": [
+    [
+     "Modül sayısı",
+     "Alana ve açıklığa göre iki, üç ya da daha fazla modül; modüller farklı genişlikte üretilir"
+    ],
+    [
+     "Çalışma",
+     "Elle itilen ya da elektrik motorlu; motorlu uygulamada uzaktan kumanda, isteğe bağlı rüzgâr ve yağmur sensörü"
+    ],
+    [
+     "Raylar",
+     "Zemin üstü ya da zemine gömme ray; ray hattı ve su tahliyesi zemin yapısına göre planlanır"
+    ],
+    [
+     "Cam",
+     "Lamine temperli veya ısıcam; düz parçalı (kesitli) cam; güneş kontrollü, tonlu seçenekler"
+    ],
+    [
+     "Ön cephe ve kapı",
+     "Uçtaki modülde sabit cam cephe ve menteşeli ya da sürme cam kapı"
+    ]
+   ],
+   "notes": [
+    "Kar, buz ya da kuvvetli rüzgâr varken sistem hareket ettirilmez; bu dönemlerde kapalı ve kilitli bırakılır.",
+    "Sistemin açılıp kapandığı hat boyunca engel bulunmamalıdır; ray hattı, zemin eğimi ve su tahliyesi keşifte kontrol edilir.",
+    "Kar ve rüzgâr yükü, ray ve zemin bağlantıları proje aşamasında hesaplanır; bina üzerindeki uygulamalarda döşemenin ek yükü taşıyıp taşımadığı da kontrol edilir.",
+    "Geniş cam hacimleri kapalıyken yazın ısınabilir; güneş kontrollü cam ve açılabilir bölümler baştan planlanmalıdır."
+   ],
+   "faq": [
+    [
+     "Açılır kapanır cam çatı nasıl çalışır?",
+     "Farklı genişlikte üretilen kemerli modüller zemindeki raylar üzerinde kayar. Açarken birbirinin içine geçerek bir uca toplanır, kapatırken ileri doğru uzanıp mekânı örter. Elle itilen ya da motorlu uygulama seçilebilir."
+    ],
+    [
+     "Sabit kavisli cam çatıdan farkı nedir?",
+     "Sabit çatı mekânı her zaman kapalı tutar; açılır kapanır sistem ise aynı alanı yazın açık, kışın kapalı kullanmanıza izin verir. Karşılığında ray altyapısı, hareketli parçaların bakımı ve daha özel bir proje gerekir. Mekânın her zaman kapalı olması yeterliyse sabit uygulama da yapılabilir; ikisini keşifte birlikte değerlendiririz."
+    ],
+    [
+     "Yağmurda ve karda kullanılabilir mi?",
+     "Kapalı konumda yağmurdan ve soğuktan korur. Kar, buz ya da kuvvetli rüzgârda ise hareket ettirilmez; bu dönemlerde kapalı ve kilitli bırakılır. Taşıyıcılar ve camlar bölgenin kar ve rüzgâr yüküne göre projelendirilir."
+    ]
+   ],
+   "related": [
+    "bioklimatik-pergola",
+    "cam-tavan",
+    "kis-bahcesi"
+   ],
+   "slug": "acilir-kapanir-cam-cati"
+  },
+  "giyotin-cam": {
+   "group": "pergola",
+   "title": "Giyotin Cam Sistemleri",
+   "nav": "Giyotin Cam",
+   "short": "Dikey kayan motorlu cam paneller; tek tuşla açılan tam açıklık.",
+   "lead": "Restoran ve terasları rüzgârdan, yağmurdan ve soğuktan korurken manzarayı açık tutar.",
+   "meta": "Tekirdağ’da motorlu giyotin cam sistemleri: restoran, kafe ve teras kapatma. Ücretsiz keşif: {{tel}}",
+   "what": [
+    "Giyotin cam sistemlerinde cam paneller yan raylar içinde dikey olarak hareket eder. Motorla yukarı kaldırıldığında tam açıklık elde edilir, aşağı indirildiğinde alan kapanır.",
+    "Çerçeve ince ve düzenli göründüğü için özellikle restoran, kafe ve teras kapatmada tercih edilir. Güvenlik sensörleri ve acil durum manuel açma seçenekleri uygulamaya göre eklenebilir."
+   ],
+   "features": [
+    "Motorlu, tek tuşla açılıp kapanan paneller",
+    "Tam açıklık veya kısmi açma",
+    "İnce profil ve geniş cam yüzey",
+    "Rüzgâr, yağmur ve gürültüye karşı koruma",
+    "Engel algılama ve acil durum açma seçenekleri",
+    "Lamine veya ısıcam seçeneği"
+   ],
+   "uses": [
+    "Restoran, kafe ve bar terasları",
+    "Otel ve plaj tesisleri",
+    "Villa terasları",
+    "Balkon ve çatı terasları",
+    "İşyeri teras alanları"
+   ],
+   "options": [
+    [
+     "Cam",
+     "Lamine temperli veya ısıcam"
+    ],
+    [
+     "Panel düzeni",
+     "İki veya üç katlı dikey panel düzeni (açıklığa göre)"
+    ],
+    [
+     "Kumanda",
+     "Uzaktan kumanda, duvar anahtarı veya otomasyon"
+    ],
+    [
+     "Güvenlik",
+     "Engel algılama, acil durum manuel açma"
+    ]
+   ],
+   "notes": [
+    "Üst kasa ve yan raylar için yeterli yapı payı gerekir; keşifte yerleşim kontrol edilir.",
+    "Elektrik beslemesi ve kumanda noktaları montaj öncesinde planlanmalıdır.",
+    "Paneller büyüdükçe ağırlık artar; motor ve denge sistemi ölçüye göre seçilir."
+   ],
+   "faq": [
+    [
+     "Elektrik kesintisinde açılır mı?",
+     "Acil durum için manuel açma seçeneği uygulanabilir; bunu keşifte konuşuruz."
+    ],
+    [
+     "Isı yalıtımı sağlar mı?",
+     "Rüzgârı ve yağmuru keser; ısıcam ve sızdırmazlık detaylarıyla konforu artırır. Yine de tam yalıtımlı bir kış bahçesi kadar yalıtım beklenmemelidir."
+    ],
+    [
+     "Kaç panelli olur?",
+     "Açıklığa göre iki veya üç katlı panel düzeni önerilir; yükseklik arttıkça panel sayısı da artar."
+    ]
+   ],
+   "related": [
+    "ruzgarlik",
+    "bioklimatik-pergola",
+    "katlanir-cam"
+   ],
+   "slug": "giyotin-cam"
+  },
+  "tenteli-sistemler": {
+   "group": "pergola",
+   "title": "Tenteli Pergola ve Tente Sistemleri",
+   "nav": "Tenteli Sistemler",
+   "short": "Motorlu açılıp kapanan kumaş çatılı gölgelik ve pergola.",
+   "lead": "Güneşte gölge, hafif yağmurda korunak; ihtiyaç kalmayınca toplanan kumaş çatı.",
+   "meta": "Tekirdağ’da motorlu tenteli pergola ve tente sistemleri: teras, kafe ve bahçe gölgelikleri. Ücretsiz keşif: {{tel}}",
+   "what": [
+    "Tenteli sistemlerde alüminyum taşıyıcı üzerine gerilmiş kumaş çatı, ray boyunca ileri geri hareket ederek alanı gölgeler. Kumaş toplandığında açık hava, açıldığında gölge ve koruma sağlanır.",
+    "Pergola tipi yapılarda bağımsız kolonlarla, duvara bitişik tentelerde ise duvar bağlantısıyla uygulanır. Kumaş cinsi ve renk, kullanım amacına ve görünüme göre seçilir."
+   ],
+   "features": [
+    "Motorlu veya manuel açılıp kapanma",
+    "Güneşi ve ışığı kontrol eden kumaş seçenekleri",
+    "Hafif yağmura dayanıklı, su itici kumaşlar (kumaşa bağlı)",
+    "Aydınlatma, yan perde ve sensör eklentileri",
+    "Toplandığında açık gökyüzü",
+    "Hafif yapı ve hızlı montaj"
+   ],
+   "uses": [
+    "Teras ve bahçeler",
+    "Kafe ve restoran dış alanları",
+    "Otel ve havuz çevresi",
+    "İşyeri girişleri",
+    "Balkon ve çatı terasları"
+   ],
+   "options": [
+    [
+     "Yapı",
+     "Duvara bitişik tente veya bağımsız pergola"
+    ],
+    [
+     "Kumaş",
+     "Akrilik veya PVC kaplı; renk ve su itici özelliği modele göre"
+    ],
+    [
+     "Kumanda",
+     "Uzaktan kumanda, rüzgâr veya güneş sensörü, akıllı kontrol"
+    ],
+    [
+     "Eklenti",
+     "LED aydınlatma, yan zip perde, ısıtıcı"
+    ]
+   ],
+   "notes": [
+    "Güçlü rüzgâr ve yoğun kar öncesinde kumaşın toplanması gerekir; sensör bu konuda destek verir.",
+    "Kumaşın yağmura dayanımı modele göre değişir; sürekli yağmurdan korunma için sert çatılı sistemler (bioklimatik pergola, cam tavan) daha uygundur.",
+    "Kolon bağlantı noktaları ve elektrik hattı montaj öncesinde belirlenir."
+   ],
+   "faq": [
+    [
+     "Tente kışın kapalı kalabilir mi?",
+     "Toplanmış hâlde kumaş korunur; kar ve şiddetli rüzgârda açık bırakılmamalıdır."
+    ],
+    [
+     "Kumaş rengi solar mı?",
+     "Güneşe dayanıklı kumaşlar kullanılır; yine de yıllar içinde hafif renk değişimi olabilir. Kumaş özelliklerini teklifte belirtiriz."
+    ],
+    [
+     "Yağmurda açık bırakabilir miyim?",
+     "Hafif yağmurda koruma sağlar; yoğun ve sürekli yağmur için sert çatılı sistemleri öneririz."
+    ]
+   ],
+   "related": [
+    "bioklimatik-pergola",
+    "cam-tavan",
+    "ruzgarlik"
+   ],
+   "slug": "tenteli-sistemler"
+  },
+  "kapi-pencere": {
+   "group": "kapi",
+   "title": "Alüminyum Kapı ve Pencere Sistemleri",
+   "nav": "Kapı ve Pencere",
+   "short": "Isı yalıtımlı, dayanıklı ve sade görünümlü alüminyum doğrama.",
+   "lead": "Ev ve işyerleri için ölçüye özel, uzun ömürlü alüminyum kapı ve pencereler.",
+   "meta": "Tekirdağ’da ısı yalıtımlı alüminyum kapı ve pencere sistemleri: ölçüye özel üretim ve montaj. Ücretsiz keşif: {{tel}}",
+   "what": [
+    "Isı yalıtımlı alüminyum doğrama; iki alüminyum gövdeyi yalıtkan poliamid çıtalarla birleştiren profil yapısı ve ısıcamla çalışır. Böylece ince profil görünümü korunurken ısı kaybı azaltılır.",
+    "Açılır-devrilir (vasistas), sürme ve sabit pencere, tek veya çift kanatlı kapı gibi çok sayıda açılım seçeneği bulunur. Ölçüye özel üretim, ölçüleri standart olmayan eski yapılarda da düzgün sonuç verir."
+   ],
+   "features": [
+    "Isı yalıtımlı profil ve ısıcamla enerji tasarrufuna katkı",
+    "İnce profil, geniş cam alanı",
+    "Açılır-devrilir, sürme, sabit ve kapı seçenekleri",
+    "Fitil ve kilit sistemleriyle hava ve su sızdırmazlığı",
+    "Uzun ömürlü, paslanmayan ve kolay bakımlı alüminyum",
+    "Çok sayıda renk seçeneği"
+   ],
+   "uses": [
+    "Konut ve villalar",
+    "Ofis ve işyerleri",
+    "Ticari binalar",
+    "Balkon kapıları ve bahçe çıkışları",
+    "Yenileme ve tadilat projeleri"
+   ],
+   "options": [
+    [
+     "Profil",
+     "Isı yalıtımlı (poliamidli) seri; ihtiyaca göre yalıtımsız seri"
+    ],
+    [
+     "Cam",
+     "Çift cam (ısıcam); ısı kontrollü veya güvenlik amaçlı lamine seçenekleri"
+    ],
+    [
+     "Renk",
+     "Statik toz boya; seriye göre farklı yüzey seçenekleri"
+    ],
+    [
+     "Aksesuar",
+     "Çok noktalı kilit, sineklik, panjur uyumu"
+    ]
+   ],
+   "notes": [
+    "Doğru montaj, profilin kendisi kadar önemlidir: duvarla birleşim ve yalıtım detayları sonucu büyük ölçüde etkiler.",
+    "Isı yalıtım performansı profil, cam ve montaj birlikte değerlendirilerek elde edilir.",
+    "Tadilat işlerinde mevcut doğramanın sökümü ve duvar onarımının teklife dahil olup olmadığı baştan netleştirilmelidir."
+   ],
+   "faq": [
+    [
+     "Alüminyum doğrama PVC’ye göre nasıl?",
+     "Alüminyum daha ince profille daha geniş cam alanı, yüksek dayanım ve uzun ömür sunar; PVC ise genellikle daha ekonomik ve yalıtımda güçlüdür. Bütçe, görünüm ve açıklık ölçüsüne göre karar verilir."
+    ],
+    [
+     "Isıcam şart mı?",
+     "Dış cephede ısı yalıtımı bekleniyorsa çift cam önerilir. Yalıtımın gerekmediği iç mekân uygulamalarında tek cam yeterli olabilir."
+    ],
+    [
+     "Sineklik takılır mı?",
+     "Seriye bağlı olarak açılır pencerelere sabit veya sürme sineklik uygulanır."
+    ]
+   ],
+   "related": [
+    "surme-cam",
+    "panjur",
+    "cam-kombinasyonlari"
+   ],
+   "slug": "kapi-pencere"
+  },
+  "otomatik-kapi": {
+   "group": "kapi",
+   "title": "Otomatik Kapı Sistemleri",
+   "nav": "Otomatik Kapı",
+   "short": "Sensörlü, sessiz çalışan otomatik sürgülü cam kapılar.",
+   "lead": "Mağaza, ofis ve ortak alan girişleri için temassız, rahat geçiş.",
+   "meta": "Tekirdağ’da sensörlü otomatik sürgülü cam kapı sistemleri: mağaza, ofis ve ortak alan girişleri. Ücretsiz keşif: {{tel}}",
+   "what": [
+    "Otomatik sürgülü kapılar; hareket veya radar sensörüyle kanatları kendiliğinden açıp kapatır. Giriş çıkışın yoğun olduğu yerlerde konfor, hijyen ve erişilebilirlik sağlar.",
+    "Alüminyum çerçeveli cam kanatlar, operatör motoru ve sensörlerden oluşur. Acil durumda manuel açılma veya kaçış paneli seçenekleri kullanım yerine göre eklenebilir."
+   ],
+   "features": [
+    "Sensörle temassız geçiş",
+    "Sessiz ve yumuşak hareket",
+    "Engel algılama ve güvenlik sensörleri",
+    "Acil durumda manuel açma veya kaçış panelli seçenek",
+    "Tek veya çift kanatlı sürgülü uygulama",
+    "Isıcam seçeneğiyle enerji kaybının azaltılması"
+   ],
+   "uses": [
+    "Mağaza ve marketler",
+    "Eczane ve klinikler",
+    "Otel ve ofis girişleri",
+    "Alışveriş merkezleri ve ortak alanlar",
+    "Okul ve kamu binaları"
+   ],
+   "options": [
+    [
+     "Kanat",
+     "Tek veya çift kanatlı sürgülü"
+    ],
+    [
+     "Sensör",
+     "Hareket veya radar sensörü, çıkış butonu, kartlı geçiş"
+    ],
+    [
+     "Cam",
+     "Temperli veya ısıcam; güvenlik için lamine"
+    ],
+    [
+     "Güvenlik",
+     "Kaçış panelli seçenek, akülü acil açılma"
+    ]
+   ],
+   "notes": [
+    "Kaçış yolu üzerinde kullanılan kapılarda yönetmelik şartlarına uygun açılma ve kaçış paneli gerekir.",
+    "Operatör kasası ve ray için kapı üstünde yeterli alan gerekir; keşifte kontrol edilir.",
+    "Elektrik beslemesi ve sensör konumları montajdan önce belirlenir."
+   ],
+   "faq": [
+    [
+     "Elektrik kesilirse kapı kilitli mi kalır?",
+     "Akülü acil açılma veya manuel açma seçenekleri uygulanabilir; kullanım yerine göre keşifte belirleriz."
+    ],
+    [
+     "Kapı kimleri algılar?",
+     "Sensör kapıya yaklaşan kişiyi algılar; hassasiyet ve alan ayarlanabilir. Çocuk ve engelli kullanımı için güvenlik sensörleri eklenebilir."
+    ],
+    [
+     "Sessiz çalışır mı?",
+     "Operatörler yumuşak kalkış ve duruşla çalışır; ses seviyesi model ve montaj kalitesine bağlıdır."
+    ]
+   ],
+   "related": [
+    "geleneksel-sistemler",
+    "kapi-pencere",
+    "giydirme-cephe"
+   ],
+   "slug": "otomatik-kapi"
+  },
+  "panjur": {
+   "group": "kapi",
+   "title": "Alüminyum Panjur Sistemleri",
+   "nav": "Panjur",
+   "short": "Güneşten, gürültüden ve dış etkenlerden koruyan motorlu panjurlar.",
+   "lead": "Pencere ve kapılarınız için ısı yalıtımlı, estetik ve dayanıklı panjur çözümleri.",
+   "meta": "Tekirdağ’da alüminyum panjur sistemleri: poliüretan dolgulu lamel, motorlu ve kumandalı seçenekler. Ücretsiz keşif: {{tel}}",
+   "what": [
+    "Alüminyum panjur; poliüretan köpük dolgulu hafif lamellerin dış cephede sarılıp açılması prensibiyle çalışır. Güneş ışığını ve ısıyı keser, dış gürültüyü azaltır ve cama ek koruma katmanı sağlar.",
+    "Manuel, kumandalı veya motorlu seçenekler bulunur. Pencerenin üstüne kasayla (monoblok) ya da sıva altı veya sıva üstü kasayla uygulanabilir. Kasa tasarımı mevcut cephe düzenine göre seçilir."
+   ],
+   "features": [
+    "Poliüretan dolgulu alüminyum lameller",
+    "Güneş ve gürültü kontrolüne katkı",
+    "Motorlu, kumandalı veya manuel kullanım",
+    "Gün ışığı ve havalandırma için aralık ayarı",
+    "Yeni ve mevcut yapılara uygun kasa seçenekleri",
+    "Cephe uyumu için çok sayıda renk"
+   ],
+   "uses": [
+    "Konut ve villa pencereleri",
+    "Balkon ve teras kapıları",
+    "Dükkân ve işyerleri",
+    "Ofis ve ticari binalar",
+    "Mevcut binalarda yenileme"
+   ],
+   "options": [
+    [
+     "Lamel",
+     "Dolgulu alüminyum; aralıklı veya tam kapalı tip"
+    ],
+    [
+     "Kasa",
+     "Monoblok, sıva altı veya sıva üstü"
+    ],
+    [
+     "Kumanda",
+     "Manuel, kumandalı motor, güneş sensörü, akıllı bina entegrasyonu"
+    ],
+    [
+     "Renk",
+     "Statik toz boya ile geniş renk yelpazesi"
+    ]
+   ],
+   "notes": [
+    "Kasa yüksekliği pencere üstündeki yapı paylarına bağlıdır; ölçü alınmadan seçilmemelidir.",
+    "Panjur kasasının yalıtımı, binada ısı köprüsü oluşmaması için önemlidir.",
+    "Elektrik altyapısı ve kumanda tipi montajdan önce planlanır."
+   ],
+   "faq": [
+    [
+     "Panjur havalandırmayı engeller mi?",
+     "Lamel aralığını ayarlayarak ya da kısmen açarak hem gölge hem havalandırma sağlanır."
+    ],
+    [
+     "Hırsızlığa karşı koruma sağlar mı?",
+     "Ek bir bariyer oluşturur; ancak güvenlik amaçlı kullanım için özel kilitlemeli ve takviyeli modeller tercih edilmelidir."
+    ],
+    [
+     "Motorlu panjurun bakımı nasıl?",
+     "Düzenli kontrol ve ray temizliği yeterlidir; motor arızasında bizimle iletişime geçebilirsiniz."
+    ]
+   ],
+   "related": [
+    "kapi-pencere",
+    "surme-cam",
+    "geleneksel-sistemler"
+   ],
+   "slug": "panjur"
+  },
+  "giydirme-cephe": {
+   "group": "kapi",
+   "title": "Giydirme Cephe Sistemleri",
+   "nav": "Giydirme Cephe",
+   "short": "Alüminyum taşıyıcı çerçeve ve camla binaya modern dış görünüm.",
+   "lead": "Ticari ve konut binalarında geniş cam yüzeylerle ışık dolu, modern cepheler.",
+   "meta": "Tekirdağ’da alüminyum giydirme cephe sistemleri: kapaklı ve strüktürel cam cephe çözümleri. Ücretsiz keşif: {{tel}}",
+   "what": [
+    "Giydirme cephe; binanın taşıyıcı yapısına bağlanan alüminyum dikme ve yatay profillerin, cam veya dolgu panellerle kaplanmasıyla oluşur. Dış cepheyi bir kabuk gibi sararak hem estetik hem de yalıtım ve koruma görevi görür.",
+    "Çubuk (stick) sistemlerle kapaklı veya strüktürel görünümlü cam uygulamaları yapılabilir. Cephe işleri statik, rüzgâr yükü ve ısı yalıtımı hesaplarıyla birlikte projelendirilir."
+   ],
+   "features": [
+    "Geniş cam yüzeyler ve doğal ışık",
+    "Kapaklı veya strüktürel görünüm seçenekleri",
+    "Isıcamla ısı ve ses yalıtımı",
+    "Dolgu panel ve kompozit kaplamayla farklı cephe dokuları",
+    "Açılır pencere bölmeleriyle havalandırma",
+    "Binanın dış görünümünü yenileyen modern mimari dil"
+   ],
+   "uses": [
+    "İş merkezleri ve ofis binaları",
+    "Showroom ve mağaza cepheleri",
+    "Konut ve rezidans projeleri",
+    "Okul, hastane ve kamu binaları",
+    "Mevcut binalarda cephe yenileme"
+   ],
+   "options": [
+    [
+     "Sistem",
+     "Kapaklı veya yarı strüktürel çubuk sistem"
+    ],
+    [
+     "Cam",
+     "Isıcam, güneş kontrollü ve lamine seçenekler"
+    ],
+    [
+     "Dolgu",
+     "Cam, kompozit panel ve alüminyum dolgu"
+    ],
+    [
+     "Aksesuar",
+     "Açılır pencere bölmeleri, havalandırma panelleri, gölgelik"
+    ]
+   ],
+   "notes": [
+    "Cephe projeleri statik hesap, rüzgâr yükü ve ısı geçirgenliği hesaplarıyla birlikte hazırlanır; keşifle başlayıp proje aşamasına geçilir.",
+    "Taşıyıcı yapıya bağlantı noktaları (ankraj) projeye göre planlanır; montaj öncesi taşıyıcı kontrolü gerekir.",
+    "Yüksek cephelerde iskele, platform ve iş güvenliği önlemleri ayrıca planlanır."
+   ],
+   "faq": [
+    [
+     "Giydirme cephe yangına dayanıklı mıdır?",
+     "Yangın yönetmeliği; binanın yüksekliğine ve kullanım tipine göre malzeme ve detay şartları getirir. Projede bu şartlar ilgili mühendisle birlikte değerlendirilir."
+    ],
+    [
+     "Bakımı nasıl yapılır?",
+     "Yıllık cam temizliği ve fitil, derz kontrolü genellikle yeterlidir; yüksek cephelerde sepet veya platform gerekebilir."
+    ],
+    [
+     "Eski bir binaya uygulanabilir mi?",
+     "Evet. Mevcut yapının taşıyıcı durumu kontrol edilerek cephe yenileme olarak uygulanabilir."
+    ]
+   ],
+   "related": [
+    "kapi-pencere",
+    "cam-kombinasyonlari",
+    "mesh-panel"
+   ],
+   "slug": "giydirme-cephe"
+  },
+  "geleneksel-sistemler": {
+   "group": "kapi",
+   "title": "Yalıtımsız (Geleneksel) Alüminyum Sistemler",
+   "nav": "Geleneksel Sistemler",
+   "short": "Vitrin, bölme ve ısı yalıtımı gerekmeyen alanlar için ekonomik alüminyum doğrama.",
+   "lead": "Sade, sağlam ve uygun maliyetli alüminyum çözümler.",
+   "meta": "Tekirdağ’da yalıtımsız alüminyum doğrama: vitrin, iç bölme, kapı ve pencere. Ücretsiz keşif: {{tel}}",
+   "what": [
+    "Geleneksel (yalıtımsız) sistemlerde alüminyum profiller poliamid ısı bariyeri içermez. Isı yalıtımının öncelikli olmadığı vitrin, iç bölme, depo, atölye ve benzeri alanlarda ekonomik ve dayanıklı bir çözüm sunar.",
+    "Kapı, pencere, vitrin ve sabit cam uygulamaları aynı serilerle yapılabilir. İhtiyacınız yalıtım gerektiriyorsa ısı yalıtımlı kapı ve pencere sistemlerine geçişi birlikte değerlendiririz."
+   ],
+   "features": [
+    "Uygun maliyetli alüminyum doğrama",
+    "Hafif, korozyona dayanıklı malzeme",
+    "Vitrin ve iç bölmeler için sade görünüm",
+    "Tek cam uygulaması yaygındır; seriye göre ısıcam da mümkündür",
+    "Hızlı üretim ve montaj",
+    "Boyalı veya eloksal yüzey seçeneği"
+   ],
+   "uses": [
+    "Mağaza vitrinleri",
+    "İç mekân bölmeleri",
+    "Depo, atölye ve sanayi alanları",
+    "İşyeri girişleri",
+    "Mutfak, banyo ve servis alanları"
+   ],
+   "options": [
+    [
+     "Profil",
+     "Yalıtımsız alüminyum seriler"
+    ],
+    [
+     "Cam",
+     "Temperli, lamine veya tek cam (kullanım yerine göre)"
+    ],
+    [
+     "Yüzey",
+     "Statik toz boya veya eloksal"
+    ],
+    [
+     "Aksesuar",
+     "Kilit, kol ve kapı kapatıcı"
+    ]
+   ],
+   "notes": [
+    "Dış cephede ısı yalıtımı bekleniyorsa yalıtımlı sistem tercih edilmelidir.",
+    "Soğuk bölgelerde yalıtımsız profil yüzeyinde yoğuşma görülebilir.",
+    "Güvenlik beklentisi olan girişlerde cam ve kilit seçimi ayrıca belirlenmelidir."
+   ],
+   "faq": [
+    [
+     "Yalıtımsız sistemler yalnızca iç mekânda mı kullanılır?",
+     "İç bölmeler ve vitrinler için çok uygundur; dış cephede de kullanılabilir ancak ısı yalıtımı sağlamaz."
+    ],
+    [
+     "Sonradan yalıtımlı sisteme geçilebilir mi?",
+     "Profil serisi değiştiği için bu, doğrama değişimi anlamına gelir. Baştan doğru seçim için keşifte yönlendirme yaparız."
+    ],
+    [
+     "Fiyat farkı ne kadar?",
+     "Fark seri, cam ve ölçüye göre değişir. Net bilgi için keşif sonrası kalem kalem teklif hazırlıyoruz."
+    ]
+   ],
+   "related": [
+    "kapi-pencere",
+    "otomatik-kapi",
+    "ofis-bolme"
+   ],
+   "slug": "geleneksel-sistemler"
+  },
+  "ofis-bolme": {
+   "group": "ofis",
+   "title": "Ofis Bölme Sistemleri",
+   "nav": "Ofis Bölme",
+   "short": "Cam ve alüminyumla ışık geçiren, ses ve görüntüyü ayıran bölme duvarlar.",
+   "lead": "Ofis düzenini değiştiren, gün ışığını koruyan esnek bölme çözümleri.",
+   "meta": "Tekirdağ’da cam ofis bölme sistemleri: alüminyum çerçeveli ve çerçevesiz cam bölme, çift cam, stor ve jaluzi seçenekleri. Ücretsiz keşif: {{tel}}",
+   "what": [
+    "Cam ofis bölmeleri; alüminyum çerçeve veya çerçevesiz cam panellerle alanları ayırır. Işık iç mekâna yayılırken ses, koku ve görüntü ayrımı sağlanır.",
+    "Tek cam veya çift cam (aralarında stor ya da jaluzi bulunan) seçenekleri, kapı ve sürme kanat uygulamalarıyla birlikte planlanır. Demonte sistemlerde bölme yeniden konumlandırılabilir."
+   ],
+   "features": [
+    "Gün ışığını koruyan şeffaf alanlar",
+    "Tek veya çift cam seçenekleri",
+    "Çift cam uygulamalarında iki cam arasına stor veya jaluzi",
+    "Ses yalıtımına katkı sağlayan cam ve profil seçimi",
+    "Kapı ve sürme kanat entegrasyonu",
+    "Buzlu bant veya folyo ile gizlilik"
+   ],
+   "uses": [
+    "Ofisler ve toplantı odaları",
+    "Klinik ve muayenehaneler",
+    "Mağaza ve showroom içi bölümler",
+    "Fabrika ve atölye ofisleri",
+    "Çalışma ve eğitim merkezleri"
+   ],
+   "options": [
+    [
+     "Sistem",
+     "Alüminyum çerçeveli veya çerçevesiz cam bölme"
+    ],
+    [
+     "Cam",
+     "Temperli tek cam; çift cam (stor veya jaluzi ile)"
+    ],
+    [
+     "Gizlilik",
+     "Buzlu bant, folyo veya sandblast"
+    ],
+    [
+     "Kapı",
+     "Menteşeli veya sürme cam kapı; kilit seçenekleri"
+    ]
+   ],
+   "notes": [
+    "Ses yalıtımı beklentisi varsa çift cam ve sızdırmazlık detayları baştan planlanmalıdır.",
+    "Tavan, zemin ve duvar bağlantıları bölme sisteminin görünümünü ve performansını etkiler.",
+    "Kapı ve kaçış yolları yangın yönetmeliği açısından kontrol edilmelidir."
+   ],
+   "faq": [
+    [
+     "Bölme sonradan taşınabilir mi?",
+     "Demonte sistemlerde paneller yeniden konumlandırılabilir; kalıcı uygulamalarda tavan ve zemin bağlantısı sabittir."
+    ],
+    [
+     "Gizlilik nasıl sağlanır?",
+     "Buzlu bant, folyo, sandblast veya çift cam arası stor ile istediğiniz seviyede gizlilik elde edilir."
+    ],
+    [
+     "Ses yalıtımı ne kadar olur?",
+     "Cam kalınlığına, çift cam yapısına ve sızdırmazlık detayına bağlıdır. Hedef seviyeyi baştan söylerseniz uygun çözümü öneririz."
+    ]
+   ],
+   "related": [
+    "geleneksel-sistemler",
+    "cam-kombinasyonlari",
+    "otomatik-kapi"
+   ],
+   "slug": "ofis-bolme"
+  },
+  "cam-kombinasyonlari": {
+   "group": "ofis",
+   "title": "Cam Çeşitleri ve Kombinasyonları",
+   "nav": "Cam Kombinasyonları",
+   "short": "Temperli, lamine, ısıcam ve daha fazlası: doğru cam seçimi rehberi.",
+   "lead": "Kullanım yerine göre güvenlik, yalıtım ve görünüm için doğru camı seçin.",
+   "meta": "Temperli, lamine, ısıcam, güneş kontrollü ve buzlu cam çeşitleri; hangi sistemde hangi cam kullanılır? Ücretsiz keşif: {{tel}}",
+   "what": [
+    "Her sistemde aynı cam kullanılmaz. Balkon korkuluğunda güvenlik, cephede ısı kontrolü, ofis bölmesinde gizlilik ön plandadır. Cam kombinasyonları bu ihtiyaçları bir araya getirir; örneğin lamine ve ısıcam birleştirilerek hem güvenlik hem yalıtım sağlanabilir.",
+    "Aşağıdaki tablo en sık kullanılan cam türlerini ve tipik kullanım yerlerini özetler. Kesin seçim; bakı, yükseklik ve bütçeye göre keşifte yapılır."
+   ],
+   "table": [
+    [
+     "Temperli cam",
+     "Isıl işlemle normal camdan daha dayanıklıdır; kırılınca küçük parçalara ayrılır.",
+     "Cam balkon, rüzgârlık, kapı, bölme"
+    ],
+    [
+     "Lamine cam",
+     "İki cam arasında folyo bulunur; kırılsa da parçalar yerinde kalır.",
+     "Korkuluk, cam tavan, güvenlik gereken yerler"
+    ],
+    [
+     "Isıcam (çift cam)",
+     "İki cam arasında kapalı boşluk bırakılır; ısı kaybını azaltır.",
+     "Pencere, kış bahçesi, cephe"
+    ],
+    [
+     "Isı kontrollü (low-e)",
+     "Özel kaplama ısının geçişini azaltır.",
+     "Isıcamla birlikte; kış ve yaz konforu"
+    ],
+    [
+     "Güneş kontrollü",
+     "Güneş ısısının girişini sınırlar.",
+     "Güney ve batıya bakan geniş cam yüzeyler, cam tavan"
+    ],
+    [
+     "Buzlu / sandblast",
+     "Işığı geçirir, görüntüyü bulanıklaştırır.",
+     "Ofis bölme, banyo, mahremiyet alanları"
+    ],
+    [
+     "Renkli (füme, bronz)",
+     "Görünümü ve ışık geçirgenliğini değiştirir.",
+     "Cephe, korkuluk, cam balkon"
+    ]
+   ],
+   "features": [
+    "Güvenlik: temperli ve lamine camlar",
+    "Yalıtım: ısıcam ve ısı kontrollü kaplamalar",
+    "Konfor: güneş kontrollü cam",
+    "Mahremiyet: buzlu ve baskılı camlar",
+    "Görünüm: renkli ve yansıtıcı camlar",
+    "Kombinasyon: ihtiyaçlar birlikte karşılanır (ör. lamine + ısıcam)"
+   ],
+   "uses": [
+    "Cam balkon ve katlanır sistemler",
+    "Korkuluk ve rüzgârlık",
+    "Kış bahçesi ve cam tavan",
+    "Kapı, pencere ve cephe",
+    "Ofis bölme"
+   ],
+   "options": [
+    [
+     "Kalınlık",
+     "Kullanım yeri ve ölçüye göre hesaplanır"
+    ],
+    [
+     "Kaplama",
+     "Isı kontrollü, güneş kontrollü, yansıtıcı"
+    ],
+    [
+     "Kenar",
+     "Düz, pahlı; parlak veya mat işlem"
+    ],
+    [
+     "Ek işlem",
+     "Baskı, sandblast, folyo"
+    ]
+   ],
+   "notes": [
+    "Tepede ve korkulukta kullanılan camlarda güvenlik için lamine cam tercih edilir.",
+    "Cam kalınlığı yalnızca estetik değil, ölçü, rüzgâr yükü ve kullanım yeriyle ilgili bir hesaptır.",
+    "Cam ve profil birbirini tamamlar; yalıtım beklentisi varsa ikisi birlikte seçilmelidir."
+   ],
+   "faq": [
+    [
+     "Temperli ile lamine cam arasındaki fark nedir?",
+     "Temperli cam daha dayanıklıdır ve kırılınca küçük parçalara ayrılır. Lamine cam ise iki cam arasındaki folyo sayesinde kırılsa da parçalar yerinde kalır; güvenlik gereken yerlerde tercih edilir."
+    ],
+    [
+     "Her camı ısıcam yapmak gerekir mi?",
+     "Hayır. Isı yalıtımı beklenen dış cephe ve kapalı alanlarda ısıcam gerekir; cam balkon, rüzgârlık gibi açık alan uygulamalarında genellikle gerekmez."
+    ],
+    [
+     "Cam türünü kim seçer?",
+     "Kullanım yerini, bakıyı ve bütçenizi keşifte birlikte değerlendirir, size uygun kombinasyonu öneririz."
+    ]
+   ],
+   "related": [
+    "kis-bahcesi",
+    "cam-korkuluk",
+    "ofis-bolme"
+   ],
+   "slug": "cam-kombinasyonlari"
+  },
+  "mesh-panel": {
+   "group": "ofis",
+   "title": "Mesh (Tel Örgü) Panel Sistemleri",
+   "nav": "Mesh Panel",
+   "short": "Metal örgü paneller: havadar, dayanıklı ve dekoratif dolgu çözümleri.",
+   "lead": "Hem koruyan hem havalandıran metal örgü paneller.",
+   "meta": "Tekirdağ’da alüminyum çerçeveli mesh (tel örgü) paneller: cephe, korkuluk dolgusu, bölme ve çit uygulamaları. Ücretsiz keşif: {{tel}}",
+   "what": [
+    "Mesh paneller; metal tel ya da genişletilmiş sac yüzeylerin alüminyum çerçevelerle birleştirilmesiyle oluşur. Havanın ve ışığın geçişine izin verirken görüntüyü kısmen perdeler.",
+    "Cephe kaplaması, güneş kırıcı, balkon ve merdiven dolgusu, bölme ve çit uygulamalarında kullanılır. Tel kalınlığı, göz aralığı ve yüzey kaplaması amaca göre seçilir."
+   ],
+   "features": [
+    "Havalandıran ve ışık geçiren yapı",
+    "Dayanıklı metal yüzey",
+    "Farklı göz aralığı ve tel kalınlığı seçenekleri",
+    "Alüminyum çerçeveyle düzenli, çerçeveli görünüm",
+    "Boyalı veya paslanmaz yüzey",
+    "Cephe, korkuluk ve bölme uygulamaları"
+   ],
+   "uses": [
+    "Cephe kaplama ve güneş kırıcı",
+    "Balkon ve merdiven dolgusu",
+    "Bahçe ve teras bölmeleri",
+    "Çit ve koruma panelleri",
+    "İç mekân dekoratif bölmeleri"
+   ],
+   "options": [
+    [
+     "Malzeme",
+     "Alüminyum veya çelik tel; genişletilmiş sac"
+    ],
+    [
+     "Göz aralığı",
+     "Amaca göre (havalandırma, görünürlük, güvenlik)"
+    ],
+    [
+     "Yüzey",
+     "Statik toz boya veya paslanmaz"
+    ],
+    [
+     "Çerçeve",
+     "Alüminyum çerçeveli panel"
+    ]
+   ],
+   "notes": [
+    "Paneller ışığı ve görüşü kısmen geçirir; mahremiyet beklentisi varsa göz aralığı ve arka katman seçilmelidir.",
+    "Dış mekânda yüzey kaplaması, nemli ve tuzlu ortamlara uygun seçilmelidir.",
+    "Cephe uygulamalarında ağırlık ve bağlantı detayı projeye göre belirlenir."
+   ],
+   "faq": [
+    [
+     "Mesh panel ne işe yarar?",
+     "Güneş kırıcı, dekoratif cephe kaplaması, korkuluk dolgusu ve bölme olarak kullanılır."
+    ],
+    [
+     "Güvenlik için uygun mu?",
+     "Tel kalınlığı ve çerçeve yapısına göre koruyucu ve güvenlik amaçlı paneller yapılabilir."
+    ],
+    [
+     "Bakımı nasıl?",
+     "Su ve yumuşak fırça yeterlidir. Boyalı yüzeylerde çizilmeyi önlemek için sert aletlerden kaçınılmalıdır."
+    ]
+   ],
+   "related": [
+    "giydirme-cephe",
+    "cam-korkuluk",
+    "ofis-bolme"
+   ],
+   "slug": "mesh-panel"
+  }
+ }
+}

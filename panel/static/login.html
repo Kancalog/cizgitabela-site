@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Giriş | Çizgi Yapı Site Yönetimi</title>
+<link rel="icon" href="/yonetim/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/yonetim/static/panel.css?v=__V__">
+</head>
+<body class="auth">
+<main class="box">
+  <div class="logo"><img src="/yonetim/static/favicon.svg" alt="" width="36" height="36"> Çizgi Yapı</div>
+  <h1>Site yönetimine giriş</h1>
+  <p class="muted sub">Sitenin yazılarını, görsellerini ve iletişim bilgilerini buradan düzenlersiniz.</p>
+  <div class="callout bad" id="setupMsg" hidden>Yönetici hesabı henüz oluşturulmamış. Kurulum bağlantısıyla hesabınızı oluşturun.</div>
+  <form class="form" id="f" autocomplete="on" novalidate>
+    <div><label for="u">Kullanıcı adı</label><input id="u" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required></div>
+    <div><label for="p">Parola</label><input id="p" name="password" type="password" autocomplete="current-password" required></div>
+    <div class="fe" id="err" role="alert" hidden></div>
+    <button class="btn pri" id="go" type="submit">Giriş yap</button>
+  </form>
+  <p class="muted foot">Parolanızı unuttuysanız siteyi kuran kişiden yardım isteyin.</p>
+</main>
+<script src="/yonetim/static/login.js?v=__V__"></script>
+</body>
+</html>

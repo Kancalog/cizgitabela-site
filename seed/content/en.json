@@ -1,0 +1,2082 @@
+{
+ "UI": {
+  "brand_a": "ÇİZGİ",
+  "brand_b": "YAPI",
+  "site_name": "Çizgi Yapı",
+  "skip": "Skip to content",
+  "nav": {
+   "home": "Home",
+   "about": "About Us",
+   "products": "Products",
+   "projects": "Projects",
+   "docs": "Documents",
+   "guide": "Guides",
+   "contact": "Contact"
+  },
+  "quote": "Get a Quote",
+  "free_survey": "Request a Free Site Survey",
+  "call": "Call",
+  "menu": "Menu",
+  "close": "Close",
+  "all": "All",
+  "view_system": "View System",
+  "explore_products": "Browse Products",
+  "open_page": "Open",
+  "view_all_products": "View all products",
+  "featured_kicker": "Featured systems",
+  "prev": "Previous",
+  "next": "Next",
+  "slide": "Slide",
+  "sample_tag": "Illustrative image",
+  "sample_note": "Images on this site are illustrative; actual installations vary by space and dimensions.",
+  "home_title": "Çizgi Yapı | Terrace, Balcony, Pergola, Door-Window and Façade Systems | Tekirdağ",
+  "home_desc": "Winter gardens, glass balconies, pergolas, doors and windows, curtain walls and office partitions in Süleymanpaşa, Tekirdağ. Free site survey: {{tel}}",
+  "products_kicker": "Products",
+  "products_h": "Glass and aluminium systems",
+  "products_sub": "From terraces and balconies to façades, from office partitions to pergolas: we choose the right system together, based on your needs.",
+  "areas_kicker": "Areas of use",
+  "areas_h": "Where do we provide solutions?",
+  "process_kicker": "Process",
+  "process_h": "How does the process work?",
+  "faq_kicker": "Frequently asked",
+  "faq_h": "Good to know",
+  "faq_side_h": "Is there something else on your mind?",
+  "faq_side_p": "Call us or message us on WhatsApp; let's talk through your space and your needs together.",
+  "quote_kicker": "Quote",
+  "quote_h": "Request a free site survey and quote",
+  "quote_sub": "Fill in the form and your message will be ready in WhatsApp. Just send it and we'll get back to you.",
+  "f_name": "Full name",
+  "f_phone": "Phone",
+  "f_system": "System of interest",
+  "f_msg": "Your message",
+  "f_msg_ph": "Type of space, approximate dimensions, or anything you'd like to ask",
+  "f_unsure": "I'm not sure, please help",
+  "f_send": "Send via WhatsApp",
+  "f_note": "WhatsApp opens when you press Send; you need to send the message there.",
+  "f_required": "Please fill in your name and phone number.",
+  "wa_intro": "Hello, I would like to get a quote from Çizgi Yapı.",
+  "wa_name": "Full name",
+  "wa_phone": "Phone",
+  "wa_system": "System",
+  "wa_msg": "Message",
+  "guide_kicker": "Guides",
+  "guide_h": "Short guides for the right decision",
+  "read_more": "Read the article",
+  "breadcrumb_home": "Home",
+  "what_h": "What is it?",
+  "features_h": "Key features",
+  "uses_h": "Areas of use",
+  "options_h": "Options",
+  "notes_h": "Points to consider",
+  "process_short_h": "How do we proceed?",
+  "faq_short_h": "Questions about this system",
+  "related_h": "Similar systems",
+  "cta_h": "Request a free site survey for this system",
+  "cta_h_generic": "Request a free site survey",
+  "cta_p": "We visit the space, take measurements and choose the right options together with you.",
+  "cta_wa": "Message us on WhatsApp",
+  "group_label": "System group",
+  "sheet_note": "Options vary by location, orientation and profile series; the final choice is made during the site survey.",
+  "footer_blurb": "Site survey, pricing, manufacturing and installation of glass and aluminium systems. Süleymanpaşa / Tekirdağ.",
+  "footer_products": "Products",
+  "footer_company": "About Us",
+  "footer_contact": "Contact",
+  "footer_copy": "© 2026 Çizgi Yapı",
+  "footer_note": "Images on this site are illustrative.",
+  "wa_label": "WhatsApp",
+  "address_label": "Address",
+  "phone_label": "Phone",
+  "open_map": "Open in map",
+  "not_found_h": "Page not found",
+  "not_found_p": "The page you are looking for may have been moved or may never have existed.",
+  "back_home": "Back to home",
+  "nav_label": "Main menu",
+  "crumb_label": "Breadcrumb",
+  "lang_label": "Language",
+  "glass_cols": [
+   "Glass type",
+   "Feature",
+   "Typical use"
+  ],
+  "contact_meta": "Çizgi Yapı contact",
+  "f_phone_ph": "+__ ___ ___ __ __"
+ },
+ "HOME": {
+  "h1": "Glass and aluminium systems for terraces, balconies and façades",
+  "sub": "Made-to-measure production and turnkey installation of winter gardens, pergolas, glass balconies, doors and windows, and façade systems. First a free site survey, then a written quote."
+ },
+ "HERO_SLIDES": [
+  "kis-bahcesi",
+  "bioklimatik-pergola",
+  "katlanir-cam",
+  "giyotin-cam",
+  "giydirme-cephe"
+ ],
+ "HERO_SUB": {
+  "kis-bahcesi": "Turn your terrace into a bright room you can use every day of the year.",
+  "bioklimatik-pergola": "Control sun, shade and ventilation with a single remote.",
+  "katlanir-cam": "Open, the whole view is yours; closed, wind and rain stay outside.",
+  "giyotin-cam": "Motorised glass panels that shelter restaurants and terraces from the wind while keeping the view open.",
+  "giydirme-cephe": "Modern building façades full of light, with large glass surfaces."
+ },
+ "VALUES": [
+  [
+   "Free Site Survey",
+   "We take measurements on site and choose the right system together with you."
+  ],
+  [
+   "Made-to-Measure Production",
+   "Every building is different; we prepare the system for the space."
+  ],
+  [
+   "Turnkey Installation",
+   "One team handles everything from measurement to handover."
+  ],
+  [
+   "Technical Support",
+   "A team you can still reach after installation."
+  ]
+ ],
+ "GROUPS": [
+  {
+   "key": "teras",
+   "title": "Glass Systems for Terraces and Balconies",
+   "short": "Terraces and Balconies",
+   "intro": "Glass systems that enclose balconies, terraces and garden entrances, or make them openable.",
+   "items": [
+    "kis-bahcesi",
+    "katlanir-cam",
+    "surme-cam",
+    "cam-korkuluk",
+    "ruzgarlik"
+   ]
+  },
+  {
+   "key": "pergola",
+   "title": "Pergola and Roof Systems",
+   "short": "Pergolas and Roofs",
+   "intro": "Roof solutions that provide shade, rain and wind protection.",
+   "items": [
+    "bioklimatik-pergola",
+    "cam-tavan",
+    "acilir-kapanir-cam-cati",
+    "giyotin-cam",
+    "tenteli-sistemler"
+   ]
+  },
+  {
+   "key": "kapi",
+   "title": "Doors, Windows and Façades",
+   "short": "Doors, Windows, Façades",
+   "intro": "Joinery, roller shutters and façade systems that form the building envelope.",
+   "items": [
+    "kapi-pencere",
+    "otomatik-kapi",
+    "panjur",
+    "giydirme-cephe",
+    "geleneksel-sistemler"
+   ]
+  },
+  {
+   "key": "ofis",
+   "title": "Office Partitions and Others",
+   "short": "Office and Others",
+   "intro": "Interior partitions, glass selection and metal mesh panels.",
+   "items": [
+    "ofis-bolme",
+    "cam-kombinasyonlari",
+    "mesh-panel"
+   ]
+  }
+ ],
+ "AREAS": [
+  {
+   "title": "Homes and Villas",
+   "text": "Make your terraces, balconies and garden entrances usable all year round.",
+   "links": [
+    "kis-bahcesi",
+    "katlanir-cam",
+    "kapi-pencere"
+   ]
+  },
+  {
+   "title": "Cafés and Restaurants",
+   "text": "Protect the outdoor area from wind and rain and extend the season.",
+   "links": [
+    "giyotin-cam",
+    "bioklimatik-pergola",
+    "acilir-kapanir-cam-cati",
+    "ruzgarlik"
+   ]
+  },
+  {
+   "title": "Hotels and Resorts",
+   "text": "Durable glass and roof solutions for terraces, poolsides and common areas.",
+   "links": [
+    "cam-tavan",
+    "acilir-kapanir-cam-cati",
+    "cam-korkuluk",
+    "tenteli-sistemler"
+   ]
+  },
+  {
+   "title": "Offices and Workplaces",
+   "text": "Partitions that preserve light, automatic entrances and modern façades.",
+   "links": [
+    "ofis-bolme",
+    "otomatik-kapi",
+    "giydirme-cephe"
+   ]
+  },
+  {
+   "title": "Shops and Storefronts",
+   "text": "Simple, economical joinery for shopfronts, entrances and interior partitions.",
+   "links": [
+    "geleneksel-sistemler",
+    "otomatik-kapi",
+    "cam-kombinasyonlari"
+   ]
+  }
+ ],
+ "PROCESS": [
+  [
+   "Free Site Survey",
+   "We visit the space, take measurements and listen to your needs."
+  ],
+  [
+   "Pricing",
+   "We prepare an itemised, written quote based on the selected system."
+  ],
+  [
+   "Manufacturing",
+   "We prepare the system to your measurements."
+  ],
+  [
+   "Installation",
+   "We install, hand over, and stay by your side afterwards."
+  ]
+ ],
+ "FAQ": [
+  [
+   "Is the site survey paid?",
+   "No, the site survey is free. We visit the space, take measurements and explain your options; afterwards we prepare the quote in writing."
+  ],
+  [
+   "How is the price determined?",
+   "The price depends on the type and size of the system, the profile series, the glass type and accessories. That's why, instead of a ready-made price list, we give an itemised quote after the site survey."
+  ],
+  [
+   "How long does delivery take?",
+   "Because systems are made to measure, the time depends on the type and size of the system and our workload. We share the estimated schedule in writing at the quote stage."
+  ],
+  [
+   "Is a permit required to enclose a balcony or terrace?",
+   "This depends on the building. In apartment blocks and housing complexes, a management or owners' decision may be required, and in some cases municipal and zoning rules apply. During the survey we assess the situation together and explain the steps to take. This information does not replace legal advice."
+  ],
+  [
+   "Do you offer turnkey service?",
+   "Yes. We handle the survey, pricing, manufacturing and installation as one team, so you have a single point of contact at every stage."
+  ],
+  [
+   "Do you offer a warranty?",
+   "Warranty terms vary by system and material and are stated in writing in the quote or contract. What is written is what applies."
+  ],
+  [
+   "How do I decide which system to choose?",
+   "Start with how you want to use the space: a winter garden for four-season use, a glass balcony or guillotine glass for protection from wind and rain, a pergola for shade, and a retractable glass roof for a large area that is open in summer and closed in winter. If you can't decide, we'll decide together from photos and measurements. You can also have a look at our short guides."
+  ],
+  [
+   "Which regions do you serve?",
+   "We are based in Süleymanpaşa / Tekirdağ. Call us for work in and around Tekirdağ; for other regions, let's talk by phone and decide together how to proceed."
+  ],
+  [
+   "Are escape routes and fire regulations taken into account?",
+   "Fire regulation requirements are assessed separately for doors, partitions and façade systems on escape routes. In commercial projects, these requirements are clarified with the relevant engineering discipline at the design stage."
+  ]
+ ],
+ "ABOUT": {
+  "title": "About Us | Çizgi Yapı",
+  "desc": "Çizgi Yapı is a newly established company based in Süleymanpaşa / Tekirdağ, providing site survey, pricing, manufacturing and installation of glass and aluminium systems.",
+  "h1": "About Us",
+  "lead": "Çizgi Yapı is a newly established company based in Süleymanpaşa / Tekirdağ, providing site survey, pricing, manufacturing and installation of glass and aluminium systems for terraces, balconies, façades and office spaces.",
+  "paras": [
+   "Enclosing a space properly is more than fitting glass. Orientation, wind, snow, the supporting structure, intended use and budget must be considered together, and only then should the system that fits them be chosen. That is why every job starts with an on-site survey.",
+   "As a newly established company, we will complete our first projects with care and publish them on this site. Until then, all we do is put what we say in writing: the quote clearly states what we will do, which materials we will use and when we will deliver."
+  ],
+  "principles_h": "How do we work?",
+  "principles": [
+   [
+    "We listen first",
+    "We recommend not the system we want to sell, but the one your space and intended use require."
+   ],
+   [
+    "Transparent quote",
+    "We prepare the quote item by item, in writing, so what is included is clear from the start."
+   ],
+   [
+    "One team",
+    "One team runs the process from survey to installation; the person you call is always the same."
+   ],
+   [
+    "We're there afterwards too",
+    "Our job doesn't end when installation does; we remain a team you can reach for technical support."
+   ]
+  ],
+  "areas_h": "Our areas of work",
+  "areas_p": "Glass systems for terraces and balconies, pergola and roof solutions, door-window and façade systems, and office partitions."
+ },
+ "PROJECTS": {
+  "title": "Projects | Çizgi Yapı",
+  "desc": "Çizgi Yapı projects: completed work will be published on this page as it is finished.",
+  "h1": "Projects",
+  "lead": "As a newly established company, we will publish our first projects here as we complete them.",
+  "empty_h": "Project photos coming soon",
+  "empty_p": "This page will only be filled with photos of work we have actually completed. The product images on this site are illustrative and are not presented as projects.",
+  "help_h": "What can you do in the meantime?",
+  "help_items": [
+   [
+    "Explore the systems",
+    "On the product pages you can find what each system is for, which options it comes with and what to watch out for."
+   ],
+   [
+    "Request a free site survey",
+    "We see your space on site and choose the right system together."
+   ],
+   [
+    "Read the guides",
+    "Glass balcony or winter garden? What is insulated glass? What to look for when choosing a pergola? We answered in short articles."
+   ]
+  ]
+ },
+ "DOCS": {
+  "title": "Documents | Çizgi Yapı",
+  "desc": "Colour chart, pre-survey checklist and guide articles.",
+  "h1": "Documents",
+  "lead": "Pages that will help you in your decision process.",
+  "cards": [
+   [
+    "renk-kartelasi.html",
+    "Colour Chart",
+    "A selection of RAL colours commonly chosen for aluminium profiles. Screen colours are approximate."
+   ],
+   [
+    "kesif-listesi.html",
+    "Pre-Survey Checklist",
+    "Information to gather when preparing for the survey. Printable."
+   ],
+   [
+    "rehber.html",
+    "Guide Articles",
+    "Short articles on choosing glass balconies, insulated glass and pergolas."
+   ]
+  ],
+  "soon_h": "Catalogues and documents",
+  "soon_p": "Technical catalogues and product documents from our suppliers will be published here when ready. If you need a document right now, message us and we'll work out the right one together."
+ },
+ "COLORS": {
+  "title": "Colour Chart | Çizgi Yapı",
+  "desc": "A selection of RAL colours commonly chosen for aluminium joinery.",
+  "h1": "Colour Chart",
+  "lead": "Aluminium profiles are coloured with electrostatic powder coating. Below is a selection of commonly chosen RAL colours.",
+  "note": "Screen colours are approximate and may look different depending on your device and display settings. Ask for a physical sample for a final choice. Available colours may vary by series and supplier.",
+  "swatches": [
+   [
+    "RAL 9016",
+    "Traffic White",
+    "#F1F0EA"
+   ],
+   [
+    "RAL 9010",
+    "Pure White",
+    "#F1ECE1"
+   ],
+   [
+    "RAL 1013",
+    "Pearl White",
+    "#EAE6CA"
+   ],
+   [
+    "RAL 7035",
+    "Light Grey",
+    "#C5C7C4"
+   ],
+   [
+    "RAL 9006",
+    "White Aluminium",
+    "#A5A8A6"
+   ],
+   [
+    "RAL 9007",
+    "Grey Aluminium",
+    "#8F8F8C"
+   ],
+   [
+    "RAL 7039",
+    "Quartz Grey",
+    "#6C6960"
+   ],
+   [
+    "RAL 7022",
+    "Umbra Grey",
+    "#4C4A44"
+   ],
+   [
+    "RAL 7016",
+    "Anthracite Grey",
+    "#293133"
+   ],
+   [
+    "RAL 7021",
+    "Black Grey",
+    "#23282B"
+   ],
+   [
+    "RAL 9005",
+    "Jet Black",
+    "#0E0E10"
+   ],
+   [
+    "RAL 8003",
+    "Clay Brown",
+    "#7E4B26"
+   ],
+   [
+    "RAL 8014",
+    "Sepia Brown",
+    "#49392D"
+   ],
+   [
+    "RAL 8017",
+    "Chocolate Brown",
+    "#45322E"
+   ],
+   [
+    "RAL 6005",
+    "Moss Green",
+    "#2F4538"
+   ],
+   [
+    "RAL 5010",
+    "Gentian Blue",
+    "#0E518D"
+   ]
+  ]
+ },
+ "SURVEY": {
+  "title": "Pre-Survey Checklist | Çizgi Yapı",
+  "desc": "Information to gather when preparing for the free site survey.",
+  "h1": "Pre-Survey Checklist",
+  "lead": "To speed up the survey, prepare the items below. Not all are required; whatever you have is enough.",
+  "sections": [
+   [
+    "About the space",
+    [
+     "Where it will be used: balcony, terrace, garden entrance, workplace, façade…",
+     "Building type: detached house, apartment block, housing complex, commercial building",
+     "Floor and orientation (which direction the sun comes from)",
+     "Condition of the existing floor and walls"
+    ]
+   ],
+   [
+    "Measurements and photos",
+    [
+     "Rough dimensions for width, height and depth",
+     "Photos of the space from different angles",
+     "Architectural project or plan, if available"
+    ]
+   ],
+   [
+    "Your expectations",
+    [
+     "Purpose: shade, wind protection, four-season use, security, appearance",
+     "Preferred colour and look",
+     "Rough budget range and desired timing"
+    ]
+   ],
+   [
+    "Infrastructure and permits",
+    [
+     "Electrical points (if a motor, lighting or sensor is needed)",
+     "Whether a management decision is needed in the building or complex",
+     "Any known municipal or zoning restriction"
+    ]
+   ]
+  ],
+  "notes_h": "Your notes",
+  "contact": "When you're ready, call {{tel}} or message us on WhatsApp.",
+  "print_btn": "Print"
+ },
+ "GUIDE_INDEX": {
+  "title": "Guides | Çizgi Yapı",
+  "desc": "Glass balcony or winter garden? What is insulated glass? What to look for when choosing a pergola? Short guide articles.",
+  "h1": "Guides",
+  "lead": "Short articles to help you choose the right system."
+ },
+ "GUIDES": [
+  {
+   "slug": "cam-balkon-mu-kis-bahcesi-mi",
+   "title": "Glass balcony or winter garden? How to decide",
+   "desc": "The differences between a glass balcony and a winter garden, who each one suits, and the questions to ask when deciding.",
+   "summary": "Both enclose an open area with glass, but they don't solve the same problem.",
+   "read": "4 min",
+   "blocks": [
+    [
+     "p",
+     "Both a glass balcony and a winter garden enclose an open area with glass. But one is designed to protect the area from wind and rain, the other to turn it into a room used all year round. To decide well, first be clear about what you want to solve."
+    ],
+    [
+     "h2",
+     "What is the main difference?"
+    ],
+    [
+     "p",
+     "A glass balcony usually consists of frameless or thin-profile tempered glass panels and generally does not provide thermal insulation. It blocks wind, rain, dust and outside noise; in summer you can open the panels and use the balcony as an open space again."
+    ],
+    [
+     "p",
+     "A winter garden, on the other hand, is built with thermally insulated profiles and insulated glass, and its roof is glass too. Because it is insulated it can be used in winter as well; with adequate heating and ventilation it works like a living room or a dining nook."
+    ],
+    [
+     "h2",
+     "Which one suits you?"
+    ],
+    [
+     "ul",
+     [
+      "If you only want protection from wind, rain and dust: a glass balcony (folding or sliding).",
+      "If you want to use the area like a room all year: an insulated winter garden.",
+      "If shade and an open-air feel come first: a pergola or a glass roof.",
+      "If you want to extend the season of a restaurant or café terrace: guillotine glass or windbreak panels."
+     ]
+    ],
+    [
+     "h2",
+     "Questions to ask when deciding"
+    ],
+    [
+     "ul",
+     [
+      "Which way does the area face? Large glass areas facing south and west can overheat in summer; they need solar-control glass and ventilation.",
+      "Can the floor and the supporting structure carry the system? This is checked during the survey, especially for roofed systems.",
+      "Is a management decision, or municipal or zoning approval, needed in the building or complex?",
+      "Do your budget and expectations match? Insulated systems are more comprehensive; if you only want protection, a simpler solution may be enough."
+     ]
+    ],
+    [
+     "h2",
+     "Common mistakes"
+    ],
+    [
+     "ul",
+     [
+      "Expecting four-season comfort from an uninsulated system.",
+      "Not planning enough ventilation for the enclosed area.",
+      "Choosing a ready-made product without measuring; every building is different."
+     ]
+    ],
+    [
+     "p",
+     "If you're undecided, photos and rough measurements are enough: we'll evaluate together during the survey and recommend the right system."
+    ]
+   ],
+   "related": [
+    "kis-bahcesi",
+    "katlanir-cam",
+    "surme-cam"
+   ]
+  },
+  {
+   "slug": "isicam-nedir",
+   "title": "What is insulated glass? Why does double glazing matter?",
+   "desc": "How insulated glass is built, how it insulates, low-e and solar-control coatings, and in which systems it is needed.",
+   "summary": "Insulated glass is a glass unit made by leaving a sealed gap between two panes, reducing heat loss.",
+   "read": "4 min",
+   "blocks": [
+    [
+     "p",
+     "Insulated glass is a glass unit formed by joining two (sometimes three) panes with a sealed gap between them. The gap is filled with air or a gas such as argon; the edges are closed with a spacer bar and sealant."
+    ],
+    [
+     "h2",
+     "How does it insulate?"
+    ],
+    [
+     "p",
+     "The sealed gap between the two panes slows the transfer of heat from one pane to the other. With single glass heat passes straight through, whereas in insulated glass this gap acts as a buffer. So in winter less heat is lost from inside, and in summer less heat from outside gets in."
+    ],
+    [
+     "h2",
+     "Low-e and solar-control coatings"
+    ],
+    [
+     "ul",
+     [
+      "Low-e (low-emissivity) coating: a very thin layer applied to the glass that reduces heat radiating outwards from the glass surface.",
+      "Solar-control coating: limits the heat from the sun entering the space. Preferred for summer comfort on large glass surfaces facing the sun."
+     ]
+    ],
+    [
+     "h2",
+     "How thickness is written"
+    ],
+    [
+     "p",
+     "Insulated glass sizes are written like “4+16+4”: 4 mm glass, a 16 mm gap and another 4 mm glass. Glass thicknesses and the gap are chosen according to the application, size and expected performance."
+    ],
+    [
+     "h2",
+     "What changes regarding condensation?"
+    ],
+    [
+     "p",
+     "The inner surface of insulated glass stays warmer than single glass. This reduces the risk of condensation (fogging) on the glass; however, ventilation and the humidity of the space still matter."
+    ],
+    [
+     "h2",
+     "In which systems is it needed?"
+    ],
+    [
+     "ul",
+     [
+      "In systems where thermal insulation is expected, such as winter gardens, windows and doors: necessary.",
+      "In façades and glass roofs: often chosen for heat control and comfort.",
+      "In open-area applications such as glass balconies and windbreaks: usually not needed; tempered glass is enough."
+     ]
+    ],
+    [
+     "p",
+     "Insulated glass is not just the glass: the quality of the profile and installation also determines the result. That's why glass and profile need to be chosen together."
+    ]
+   ],
+   "related": [
+    "kapi-pencere",
+    "kis-bahcesi",
+    "cam-kombinasyonlari"
+   ]
+  },
+  {
+   "slug": "pergola-secerken-7-soru",
+   "title": "7 questions to ask yourself when choosing a pergola",
+   "desc": "Questions to ask when choosing between a bioclimatic pergola, an awning system and a glass roof.",
+   "summary": "To choose the right pergola, first clarify your purpose of use and the local conditions.",
+   "read": "3 min",
+   "blocks": [
+    [
+     "p",
+     "Choosing a pergola often starts with the question “which one looks better”, but the right choice depends on the purpose of use and local conditions. The seven questions below make the decision easier."
+    ],
+    [
+     "h2",
+     "1. What do I want the pergola for?"
+    ],
+    [
+     "p",
+     "Do you want shade only, or protection from rain as well? An awning system may be enough for shade; if you want to use it in the rain too, you need a system with a rigid roof."
+    ],
+    [
+     "h2",
+     "2. Will I use it in the rain?"
+    ],
+    [
+     "p",
+     "Awning fabric protects against light rain but is not designed for continuous rain. A bioclimatic pergola with opening and closing aluminium louvres, or a glass roof, is a more reliable solution in the rain."
+    ],
+    [
+     "h2",
+     "3. What are the wind and snow conditions in the area?"
+    ],
+    [
+     "p",
+     "Wind and snow loads directly affect the columns, roof and connection details. These calculations should be made at the design stage and the system chosen accordingly."
+    ],
+    [
+     "h2",
+     "4. Will it be attached to a wall or freestanding?"
+    ],
+    [
+     "p",
+     "A wall-attached structure needs fewer columns; a freestanding one suits open areas such as gardens or courtyards. The load-bearing condition of the wall is checked during the survey."
+    ],
+    [
+     "h2",
+     "5. Will I need electricity and lighting?"
+    ],
+    [
+     "p",
+     "Add-ons such as a motor, sensor, LED lighting and heater need an electrical line. Deciding the points before installation gives a neater result."
+    ],
+    [
+     "h2",
+     "6. Will I want to enclose the sides?"
+    ],
+    [
+     "p",
+     "Guillotine glass, zip screens or fixed glass can be added to the sides against wind and cold. Thinking about this need from the start ensures the supporting system is chosen correctly."
+    ],
+    [
+     "h2",
+     "7. Have I thought about permits and maintenance?"
+    ],
+    [
+     "p",
+     "In an apartment block or housing complex, a management decision and municipal and zoning rules may be required. As for maintenance, periodic checks matter for motorised systems and fabric cleaning for awning systems."
+    ],
+    [
+     "h2",
+     "Quick comparison"
+    ],
+    [
+     "table",
+     [
+      [
+       "System",
+       "Strength",
+       "Point to note"
+      ],
+      [
+       "Bioclimatic pergola",
+       "Shade and rain protection through louvre angle",
+       "Needs electrical and column connections"
+      ],
+      [
+       "Awning system",
+       "Lightweight structure, quick installation",
+       "Not suitable for continuous rain and snow"
+      ],
+      [
+       "Glass roof",
+       "Daylight and full roof protection",
+       "Solar control and ventilation must be planned"
+      ],
+      [
+       "Retractable glass roof",
+       "Using the same area both open and closed; a wide, high volume",
+       "Requires rail infrastructure and a dedicated structural design"
+      ]
+     ]
+    ]
+   ],
+   "related": [
+    "bioklimatik-pergola",
+    "tenteli-sistemler",
+    "cam-tavan"
+   ]
+  }
+ ],
+ "PRODUCTS": {
+  "kis-bahcesi": {
+   "group": "teras",
+   "title": "Winter Garden Systems",
+   "nav": "Winter Garden",
+   "short": "A thermally insulated, glazed living space that can be used in all four seasons.",
+   "lead": "We turn your terrace, garden entrance or balcony into a bright room you can use every day of the year.",
+   "meta": "Winter garden systems with thermally insulated aluminium profiles and insulated glass in Süleymanpaşa, Tekirdağ. Free site survey: {{tel}}",
+   "what": [
+    "A winter garden is a living space enclosed with thermally insulated aluminium profiles and insulated glass, with both walls and roof made of glass. It lets natural light in while protecting from rain, wind and cold; it can be used as a living room, dining nook, workspace or plant room.",
+    "Every building differs in size, orientation and the wall it attaches to. So we don't force the system into a ready-made mould; based on the measurements we take during the survey, we plan the roof pitch, glass type, opening sashes and ventilation together."
+   ],
+   "features": [
+    "A space that can be used in winter too, thanks to thermally insulated aluminium profiles and insulated glass",
+    "Controlled drainage of rainwater through a sloped glass roof and drainage system",
+    "Natural ventilation through opening windows and roof sashes",
+    "Reducing summer overheating with solar-control glass, roller blinds or curtains",
+    "Connection to the garden and the house through door, sliding or folding sash options",
+    "Made-to-measure production; fits the existing façade and garden layout"
+   ],
+   "uses": [
+    "Residential terraces",
+    "Garden entrances",
+    "Café and restaurant extensions",
+    "Hotel and guesthouse lounge areas",
+    "Office and workplace break areas"
+   ],
+   "options": [
+    [
+     "Profile",
+     "Thermally insulated aluminium series (with polyamide thermal break)"
+    ],
+    [
+     "Glass",
+     "Double glazing (insulated glass); laminated or tempered on the roof, with heat- and solar-control options"
+    ],
+    [
+     "Colour",
+     "Electrostatic powder coating; choose from the colour chart"
+    ],
+    [
+     "Accessories",
+     "Motorised roof window, roller blind or curtain, rain sensor, lighting"
+    ]
+   ],
+   "notes": [
+    "Roof pitch, snow and wind loads are calculated at the design stage; the connection points to the building are checked during the survey.",
+    "On sun-facing façades, ventilation and solar control must be planned from the start; otherwise the interior can overheat in summer.",
+    "In apartment blocks and housing complexes, a management decision and municipal rules may determine the type of system; we clarify this together during the survey."
+   ],
+   "faq": [
+    [
+     "Is a winter garden the same as a glass balcony?",
+     "No. A glass balcony usually protects from wind and rain with frameless, uninsulated glass panels. A winter garden is built with insulated profiles and insulated glass, and its roof is glass too; it is intended for four-season use."
+    ],
+    [
+     "Can a winter garden be heated in winter?",
+     "A thermally insulated system reduces the heating load. Even so, the heating solution (underfloor heating, air conditioning, etc.) is planned separately according to the size and orientation of the space."
+    ],
+    [
+     "Does it get very hot in summer?",
+     "Overheating is reduced with solar-control glass, roller blinds and opening sashes. We decide these options together during the survey according to orientation."
+    ]
+   ],
+   "related": [
+    "cam-tavan",
+    "surme-cam",
+    "cam-kombinasyonlari"
+   ],
+   "slug": "kis-bahcesi"
+  },
+  "katlanir-cam": {
+   "group": "teras",
+   "title": "Folding Glass and Door Systems",
+   "nav": "Folding Glass",
+   "short": "Glass panels that fold side by side to open and close balconies and terraces.",
+   "lead": "Open, the whole view is yours; closed, wind and rain stay outside.",
+   "meta": "Folding glass (glass balcony) and folding door systems for balconies and terraces in Tekirdağ. Free site survey: {{tel}}",
+   "what": [
+    "In folding systems, the glass panels are attached to tracks at the top and bottom, joined to each other with hinges, and fold side by side as they open, stacking in one corner. In frameless glass balcony applications the view stays uninterrupted thanks to thin profiles; with a framed folding door option, a thermally insulated profile can be used.",
+    "It is a practical solution when you want to open and close a balcony, terrace, or a café or restaurant outdoor area according to the season. Frameless glass balcony systems generally do not provide thermal insulation; they protect against wind, rain, dust and noise."
+   ],
+   "features": [
+    "A wide, uninterrupted opening when open",
+    "When opened, the panels stack side by side and take up little space",
+    "Safe use with tempered glass (usually 8 or 10 mm in frameless systems)",
+    "Thin-profile, clean and elegant appearance",
+    "Reduced wind and dust leakage with seal and lock options",
+    "Clear, smoked or bronze glass options"
+   ],
+   "uses": [
+    "Residential balconies",
+    "Terraces and top floors",
+    "Café and restaurant outdoor areas",
+    "Hotel terraces and poolsides",
+    "Workplace terraces"
+   ],
+   "options": [
+    [
+     "System",
+     "Frameless glass balcony or aluminium-framed folding door"
+    ],
+    [
+     "Glass",
+     "Tempered glass (clear, smoked, bronze); insulated glass option in framed systems"
+    ],
+    [
+     "Colour",
+     "Electrostatic powder coating for aluminium profiles"
+    ],
+    [
+     "Accessories",
+     "Lock, handle, bottom threshold and seal options"
+    ]
+   ],
+   "notes": [
+    "Frameless systems do not provide thermal insulation; if insulation is your priority, let's talk about a framed solution with insulated glass.",
+    "In apartment blocks, a management decision and municipal rules may apply to glass balconies.",
+    "The area where the panels will stack and the layout of the space are planned together during the survey."
+   ],
+   "faq": [
+    [
+     "Does a glass balcony heat the balcony?",
+     "A frameless glass balcony does not provide thermal insulation; by blocking wind and rain it makes the space somewhat more comfortable. For higher insulation, a framed system with insulated glass is recommended."
+    ],
+    [
+     "Are the panels easy to open?",
+     "Yes. The panels move on tracks and are opened and folded by hand. For large sizes, weight and track type are chosen according to the project."
+    ],
+    [
+     "How is it cleaned?",
+     "The panels can be opened and folded so both faces can be cleaned. A dry brush and a damp cloth are enough for the track and seal area."
+    ]
+   ],
+   "related": [
+    "surme-cam",
+    "cam-korkuluk",
+    "ruzgarlik"
+   ],
+   "slug": "katlanir-cam"
+  },
+  "surme-cam": {
+   "group": "teras",
+   "title": "Sliding Glass Systems",
+   "nav": "Sliding Glass",
+   "short": "Space-saving glass sashes that slide sideways on a track.",
+   "lead": "A solution that is both simple and sturdy for balcony, terrace and façade openings.",
+   "meta": "Sliding glass systems in Tekirdağ: framed insulated-glass and frameless sliding glass solutions. Free site survey: {{tel}}",
+   "what": [
+    "In sliding systems the glass sashes slide sideways on bottom and top tracks; no extra space is needed for opening and closing. They are preferred on narrow balconies, at garden entrances and in wide façade openings.",
+    "In framed sliding systems, insulated glass and thermally insulated profiles can be used. Frameless sliding glass solutions are chosen mostly for enclosing balconies and terraces, to provide protection without interrupting the view."
+   ],
+   "features": [
+    "Takes up no space when opening; suitable for narrow areas",
+    "Two-, three- or multi-track options",
+    "Framed insulated glass or frameless tempered glass application",
+    "Large glass surfaces and a thin-profile look",
+    "Sealing with seal and lock options",
+    "Easy operation of large, heavy sashes with lift-and-slide systems"
+   ],
+   "uses": [
+    "Enclosing balconies and terraces",
+    "Entrance doors opening to the garden",
+    "Living room and kitchen openings",
+    "Café and restaurant façades",
+    "Office and workplace entrances"
+   ],
+   "options": [
+    [
+     "System",
+     "Thermally insulated or uninsulated profile; frameless sliding glass"
+    ],
+    [
+     "Glass",
+     "Tempered, laminated or insulated glass"
+    ],
+    [
+     "Sash layout",
+     "Two-, three- or multi-track; lift-and-slide option"
+    ],
+    [
+     "Accessories",
+     "Handle, lock, insect screen; colour choice with electrostatic powder coating"
+    ]
+   ],
+   "notes": [
+    "As sash weight increases, the track and roller type change; for large sizes we may recommend a lift-and-slide system.",
+    "Tracks collect dust over time; regular cleaning is enough for easy movement.",
+    "If insulation is your priority, glass and profile should be chosen according to orientation."
+   ],
+   "faq": [
+    [
+     "How do you choose between a sliding and a folding system?",
+     "If full opening and the view come first, a folding system; if simple operation and insulation come first, a sliding system is often more suitable. We decide together after seeing the space."
+    ],
+    [
+     "Can an insect screen be fitted?",
+     "In framed sliding systems, an insect screen can be fitted depending on the series."
+    ],
+    [
+     "How wide can the sashes be?",
+     "It depends on the glass and profile choice; we determine the limit together during the survey after seeing the size and the place of use."
+    ]
+   ],
+   "related": [
+    "katlanir-cam",
+    "kapi-pencere",
+    "cam-kombinasyonlari"
+   ],
+   "slug": "surme-cam"
+  },
+  "cam-korkuluk": {
+   "group": "teras",
+   "title": "Glass Railing Systems",
+   "nav": "Glass Railing",
+   "short": "Safe, transparent and timeless balcony, staircase and terrace railings.",
+   "lead": "Laminated glass railings that provide safety without blocking the view.",
+   "meta": "Laminated glass railing systems in Tekirdağ: balcony, terrace and staircase. Channel-mounted, clamp-fixed and point-fixed. Free site survey: {{tel}}",
+   "what": [
+    "A glass railing is formed by mounting laminated tempered glass panels with stainless steel or aluminium fixings attached to the floor or edge. The laminated structure keeps the fragments stuck to the interlayer even if the glass breaks.",
+    "It is used on balconies, terraces, staircases, mezzanine voids and around pools. Different architectural looks are achieved with channel, clamp or point-fixing options."
+   ],
+   "features": [
+    "Safety with laminated tempered glass",
+    "Uninterrupted view and an airy look",
+    "Recessed base channel, clamp or point-fixing options",
+    "Stainless steel or aluminium handrail option",
+    "Clear, frosted or tinted glass",
+    "Durable materials suitable for outdoor use"
+   ],
+   "uses": [
+    "Balconies and terraces",
+    "Interior staircases and mezzanine voids",
+    "Around pools and gardens",
+    "Café, hotel and office terraces",
+    "Roof terraces"
+   ],
+   "options": [
+    [
+     "Fixing",
+     "Base-channel (recessed), clamp-fixed or point-fixed"
+    ],
+    [
+     "Glass",
+     "Laminated tempered; thickness is determined by load and height; clear, frosted or smoked"
+    ],
+    [
+     "Handrail",
+     "Stainless steel or aluminium; with or without handrail"
+    ],
+    [
+     "Finish",
+     "Brushed or polished stainless steel; painted aluminium"
+    ]
+   ],
+   "notes": [
+    "Railing height and load conditions must comply with regulations; calculations and glass thickness are determined by the project.",
+    "The floor or edge to which it is fixed must be load-bearing; this is checked during the survey.",
+    "In humid and salty environments such as the seaside, the stainless steel grade must be chosen separately."
+   ],
+   "faq": [
+    [
+     "What happens if a glass railing breaks?",
+     "In laminated glass, the interlayer between the two panes holds the fragments in place even if it breaks. That is why laminated tempered glass is preferred for railings."
+    ],
+    [
+     "Is it hard to maintain?",
+     "Water and glass cleaner are enough. Wiping the stainless parts with a damp cloth now and then extends their life."
+    ],
+    [
+     "Is a handrail mandatory?",
+     "It depends on the place of use and the regulations. A handrail provides both safety and a comfortable grip; we decide together during the survey."
+    ]
+   ],
+   "related": [
+    "katlanir-cam",
+    "ruzgarlik",
+    "cam-kombinasyonlari"
+   ],
+   "slug": "cam-korkuluk"
+  },
+  "ruzgarlik": {
+   "group": "teras",
+   "title": "Windbreak Glass Systems",
+   "nav": "Windbreak",
+   "short": "Glass panels that block the wind at cafés, restaurants and poolsides.",
+   "lead": "A transparent barrier that keeps the view and cuts the wind in open areas.",
+   "meta": "Tempered glass windbreak systems for cafés, restaurants and poolsides in Tekirdağ. Free site survey: {{tel}}",
+   "what": [
+    "Windbreak systems are a mostly frameless protective line formed by fixing tempered glass panels to the floor or a wall. In outdoor seating areas they reduce wind, dust and the spread of noise without blocking the view.",
+    "Fixed panels, sliding or folding applications and portable (movable) solutions are available. They are chosen according to how the space is used and the floor construction."
+   ],
+   "features": [
+    "Frameless, transparent look",
+    "Safe use with tempered glass",
+    "Stainless steel foot or profile fixing",
+    "Fixed, sliding or folding application",
+    "Quick installation adaptable to the existing floor",
+    "Extends the usage period of the outdoor area in cafés and restaurants"
+   ],
+   "uses": [
+    "Café and restaurant terraces",
+    "Around pools and gardens",
+    "Hotel and beach facilities",
+    "Balconies and roof terraces",
+    "Waiting and open-air areas"
+   ],
+   "options": [
+    [
+     "Fixing",
+     "Floor-fixed foot, recessed profile or wall fixing"
+    ],
+    [
+     "Glass",
+     "Tempered; clear, smoked or with a frosted band"
+    ],
+    [
+     "Movement",
+     "Fixed, sliding or folding"
+    ],
+    [
+     "Finish",
+     "Brushed or polished stainless steel fittings"
+    ]
+   ],
+   "notes": [
+    "In areas with high wind loads, glass thickness and fixing details are determined by the project.",
+    "The floor construction (concrete, decking, tiles) affects the fixing type; it is checked during the survey.",
+    "In cafés and restaurants, walkways, emergency exits and licensing requirements must also be checked."
+   ],
+   "faq": [
+    [
+     "How tall can a windbreak glass be?",
+     "It is usually chosen to extend above the level at which seated people are protected. The exact height is determined by the wind direction and the space."
+    ],
+    [
+     "Can it be used in winter?",
+     "It blocks wind but does not create a fully enclosed space. For four-season use, guillotine glass or winter garden systems are more suitable."
+    ],
+    [
+     "Is there a risk of the glass breaking?",
+     "Tempered glass is much stronger than ordinary glass, and if it breaks it shatters into small, blunt pieces."
+    ]
+   ],
+   "related": [
+    "giyotin-cam",
+    "katlanir-cam",
+    "cam-korkuluk"
+   ],
+   "slug": "ruzgarlik"
+  },
+  "bioklimatik-pergola": {
+   "group": "pergola",
+   "title": "Bioclimatic Pergola Systems",
+   "nav": "Bioclimatic Pergola",
+   "short": "A pergola with a motorised roof of opening and closing aluminium louvres.",
+   "lead": "Control sun, shade and ventilation with a single remote.",
+   "meta": "Motorised bioclimatic pergolas in Tekirdağ: opening and closing aluminium louvre roof, sensor and LED lighting options. Free site survey: {{tel}}",
+   "what": [
+    "The roof of a bioclimatic pergola consists of rotating aluminium louvres. With the louvres open you get a shaded, airy environment; closed, a space sheltered from rain. Water on the roof is drained through concealed gutters, inside the columns.",
+    "It allows use of terraces, gardens and business outdoor areas for most of the year. It can be extended with add-ons such as a rain and wind sensor, LED lighting, side screens and a heater."
+   ],
+   "features": [
+    "Motorised, adjustable louvre angle",
+    "A roof sheltered from rain when closed",
+    "Water drainage through a concealed gutter",
+    "Rain and wind sensor, remote control option",
+    "LED lighting and heater add-ons",
+    "Sides can be closed with side glass, zip screens or guillotine glass"
+   ],
+   "uses": [
+    "Villa and garden terraces",
+    "Cafés, restaurants and bars",
+    "Hotels and poolsides",
+    "Workplace courtyards",
+    "Roof terraces"
+   ],
+   "options": [
+    [
+     "Structure",
+     "Wall-attached or freestanding (four columns)"
+    ],
+    [
+     "Roof",
+     "Motorised, opening and closing aluminium louvres"
+    ],
+    [
+     "Colour",
+     "Electrostatic powder coating; choose from the colour chart"
+    ],
+    [
+     "Add-ons",
+     "Sensor, LED, heater, side screen or glass, smart control"
+    ]
+   ],
+   "notes": [
+    "Column and foundation connections are planned according to the load-bearing condition of the ground.",
+    "Where snow loads are high, the structural calculation and louvre type are chosen accordingly.",
+    "For the electrical infrastructure (motor, sensor, lighting), the points should be determined before installation.",
+    "In apartment blocks and housing complexes, the management decision and municipal rules must be checked."
+   ],
+   "faq": [
+    [
+     "Do the louvres let water through when fully closed?",
+     "With correct measurement and installation, the louvres interlock in the closed position; the water is drained through the concealed gutter."
+    ],
+    [
+     "What happens if the power goes out?",
+     "Depending on the model, manual opening and closing or battery-backed options can be applied; we'll discuss this during the survey."
+    ],
+    [
+     "Can the pergola be used in winter?",
+     "In the closed position it protects from rain; with a heater and side enclosure options, the season of use is extended. For a fully insulated enclosed space, a winter garden is more suitable."
+    ]
+   ],
+   "related": [
+    "tenteli-sistemler",
+    "cam-tavan",
+    "giyotin-cam"
+   ],
+   "slug": "bioklimatik-pergola"
+  },
+  "cam-tavan": {
+   "group": "pergola",
+   "title": "Glass Roof Systems",
+   "nav": "Glass Roof",
+   "short": "A fixed or motorised sliding glass roof; a sheltered space full of daylight.",
+   "lead": "A glass roof that lets daylight into terraces, courtyards and business areas while protecting from rain.",
+   "meta": "Fixed and motorised sliding glass roof systems in Tekirdağ: laminated and insulated glass options. Free site survey: {{tel}}",
+   "what": [
+    "Glass roof systems consist of laminated or insulated glass panels resting on aluminium supports. In fixed applications the area is protected by a fully closed roof; in motorised sliding applications the glass panels move to open part of the ceiling.",
+    "With solar-control glass and roller blind or curtain options, daylight and heat gain are balanced. Roof pitch and drainage are planned at the design stage so that water does not accumulate."
+   ],
+   "features": [
+    "A space bright with daylight and an open look",
+    "Fixed or motorised sliding application",
+    "Laminated or insulated glass options",
+    "Heat control with solar-control glass and curtains",
+    "Water drainage through a sloped structure and drainage",
+    "Rain sensor and remote control option on motorised systems"
+   ],
+   "uses": [
+    "Terraces and courtyards",
+    "Restaurant and café courtyards",
+    "Shops and shopping areas",
+    "Hotel lobbies and atriums",
+    "Residential extensions"
+   ],
+   "options": [
+    [
+     "Glass",
+     "Laminated tempered or insulated glass; solar-control and tinted options"
+    ],
+    [
+     "Movement",
+     "Fixed or motorised sliding panels"
+    ],
+    [
+     "Supporting structure",
+     "Aluminium beams and columns; steel support if necessary"
+    ],
+    [
+     "Add-ons",
+     "Roller blind or curtain, rain sensor, lighting"
+    ]
+   ],
+   "notes": [
+    "For glass used overhead, laminated glass is preferred for safety; the choice is settled in the project.",
+    "Roof pitch, snow load and the supporting structure are determined by the project.",
+    "To reduce overheating in summer, solar-control glass and shading are recommended."
+   ],
+   "faq": [
+    [
+     "Does a glass roof get very hot in summer?",
+     "Overheating is noticeably reduced with solar-control glass, roller blinds or curtains and openable sections."
+    ],
+    [
+     "Is it noisy in the rain?",
+     "Rain noise can be noticeable on glass roofs. Double glazing or laminated glass with an acoustic interlayer reduces the noise."
+    ],
+    [
+     "How is it maintained?",
+     "Washing a few times a year with water and glass cleaner is enough. For motorised systems, periodic maintenance is recommended to check the track and motor."
+    ]
+   ],
+   "related": [
+    "acilir-kapanir-cam-cati",
+    "kis-bahcesi",
+    "cam-kombinasyonlari"
+   ],
+   "slug": "cam-tavan"
+  },
+  "acilir-kapanir-cam-cati": {
+   "group": "pergola",
+   "title": "Retractable Curved Glass Roof (Telescopic)",
+   "nav": "Retractable Glass Roof",
+   "short": "Arched glass modules sliding on rails: a terrace when open, an enclosed hall when closed.",
+   "lead": "Use your restaurant terrace and courtyard open or closed whenever you like, with arched glass modules sliding on rails.",
+   "meta": "Retractable (telescopic) curved glass roof systems in Tekirdağ: rail-mounted aluminium arched glass modules that slide into one another; manual or motorised operation; restaurant, terrace and pool applications. Free site survey: {{tel}}",
+   "what": [
+    "A retractable (telescopic) curved glass roof consists of arched glass modules made in different widths. The modules slide on rails in the floor: when opening they nest inside one another and gather at one end, and when closing they extend forward and cover the space from end to end. So the system can be used fully closed, partly open or fully open. The modules consist of aluminium profile and glass; the module at the end has a glazed front and a door.",
+    "It suits restaurant, café, hotel and villa owners who want to use the terrace as an open-air space in summer and as an enclosed hall sheltered from wind and rain in winter. Its difference from a fixed curved glass roof is that you can change the space according to the season and weather; in return it needs rail infrastructure, moving parts that require maintenance and a more specialised project."
+   ],
+   "states_h": "Closed and open positions",
+   "states": [
+    [
+     "kapali",
+     "Closed position"
+    ],
+    [
+     "acik",
+     "Open position"
+    ]
+   ],
+   "features": [
+    "Use fully closed, partly open or fully open; the space adapts to the weather",
+    "Arched glass modules that slide on rails and nest inside one another",
+    "Manually pushed or motorised (remote-controlled) operation options",
+    "A hall sheltered from wind and rain when closed, full open air when open",
+    "Aluminium profile; colour choice with electrostatic powder coating",
+    "Glazed front and double-leaf glass door in the end module"
+   ],
+   "uses": [
+    "Restaurant and café terraces",
+    "Hotel and resort courtyards",
+    "Pool and spa surroundings",
+    "Villa and residential terraces",
+    "Roof terraces"
+   ],
+   "options": [
+    [
+     "Number of modules",
+     "Two, three or more modules depending on the area and span; the modules are made in different widths"
+    ],
+    [
+     "Operation",
+     "Pushed by hand or electric-motor driven; in the motorised version, remote control and an optional wind and rain sensor"
+    ],
+    [
+     "Rails",
+     "Surface-mounted or floor-recessed rails; the rail line and water drainage are planned according to the floor construction"
+    ],
+    [
+     "Glass",
+     "Laminated tempered or insulated glass; flat-segment (faceted) glass; solar-control and tinted options"
+    ],
+    [
+     "Front façade and door",
+     "Fixed glass front and hinged or sliding glass door in the end module"
+    ]
+   ],
+   "notes": [
+    "The system is not operated when there is snow, ice or strong wind; during such periods it is left closed and locked.",
+    "There must be no obstacles along the line on which the system opens and closes; the rail line, floor slope and water drainage are checked during the survey.",
+    "Snow and wind loads, rail and floor connections are calculated at the design stage; for installations on a building, it is also checked whether the slab can carry the additional load.",
+    "Large glazed volumes can overheat in summer when closed; solar-control glass and openable sections must be planned from the start."
+   ],
+   "faq": [
+    [
+     "How does a retractable glass roof work?",
+     "Arched modules made in different widths slide on rails in the floor. When opening they nest inside one another and gather at one end; when closing they extend forward and cover the space. A manually pushed or motorised version can be chosen."
+    ],
+    [
+     "How does it differ from a fixed curved glass roof?",
+     "A fixed roof keeps the space closed all the time; a retractable system lets you use the same area open in summer and closed in winter. In return it needs rail infrastructure, maintenance of the moving parts and a more specialised project. If the space being always closed is enough, a fixed version can also be built; we evaluate both together during the survey."
+    ],
+    [
+     "Can it be used in rain and snow?",
+     "In the closed position it protects from rain and cold. In snow, ice or strong wind it is not moved; during such periods it is left closed and locked. The supports and glass are designed according to the snow and wind loads of the region."
+    ]
+   ],
+   "related": [
+    "bioklimatik-pergola",
+    "cam-tavan",
+    "kis-bahcesi"
+   ],
+   "slug": "acilir-kapanir-cam-cati"
+  },
+  "giyotin-cam": {
+   "group": "pergola",
+   "title": "Guillotine Glass Systems",
+   "nav": "Guillotine Glass",
+   "short": "Motorised glass panels sliding vertically; full opening at the touch of one button.",
+   "lead": "Protects restaurants and terraces from wind, rain and cold while keeping the view open.",
+   "meta": "Motorised guillotine glass systems in Tekirdağ: enclosing restaurants, cafés and terraces. Free site survey: {{tel}}",
+   "what": [
+    "In guillotine glass systems the glass panels move vertically within side tracks. When raised by the motor, a full opening is achieved; when lowered, the area is closed.",
+    "Because the frame looks slim and tidy, it is preferred especially for enclosing restaurants, cafés and terraces. Safety sensors and emergency manual-opening options can be added depending on the application."
+   ],
+   "features": [
+    "Motorised panels that open and close at the touch of a button",
+    "Full opening or partial opening",
+    "Slim profile and large glass surface",
+    "Protection against wind, rain and noise",
+    "Obstacle detection and emergency opening options",
+    "Laminated or insulated glass option"
+   ],
+   "uses": [
+    "Restaurant, café and bar terraces",
+    "Hotel and beach facilities",
+    "Villa terraces",
+    "Balconies and roof terraces",
+    "Workplace terrace areas"
+   ],
+   "options": [
+    [
+     "Glass",
+     "Laminated tempered or insulated glass"
+    ],
+    [
+     "Panel layout",
+     "Two- or three-tier vertical panel layout (depending on the opening)"
+    ],
+    [
+     "Control",
+     "Remote control, wall switch or automation"
+    ],
+    [
+     "Safety",
+     "Obstacle detection, emergency manual opening"
+    ]
+   ],
+   "notes": [
+    "Enough structural allowance is needed for the top housing and side tracks; the layout is checked during the survey.",
+    "The power supply and control points must be planned before installation.",
+    "As panels get larger, weight increases; the motor and counterbalance system are chosen according to size."
+   ],
+   "faq": [
+    [
+     "Can it be opened during a power cut?",
+     "A manual opening option can be fitted for emergencies; we'll discuss this during the survey."
+    ],
+    [
+     "Does it provide thermal insulation?",
+     "It blocks wind and rain, and with insulated glass and sealing details it increases comfort. Even so, you should not expect as much insulation as from a fully insulated winter garden."
+    ],
+    [
+     "How many panels will it have?",
+     "A two- or three-tier panel layout is recommended depending on the opening; as the height increases, so does the number of panels."
+    ]
+   ],
+   "related": [
+    "ruzgarlik",
+    "bioklimatik-pergola",
+    "katlanir-cam"
+   ],
+   "slug": "giyotin-cam"
+  },
+  "tenteli-sistemler": {
+   "group": "pergola",
+   "title": "Awning Pergola and Awning Systems",
+   "nav": "Awning Systems",
+   "short": "A shade structure and pergola with a motorised fabric roof that opens and closes.",
+   "lead": "Shade in the sun, shelter in light rain; a fabric roof that retracts when you no longer need it.",
+   "meta": "Motorised awning pergolas and awning systems in Tekirdağ: shades for terraces, cafés and gardens. Free site survey: {{tel}}",
+   "what": [
+    "In awning systems, a fabric roof stretched over an aluminium frame moves back and forth along a track to shade the area. With the fabric retracted you have open air; with it extended, shade and protection.",
+    "On pergola-type structures it is installed with freestanding columns, and on wall-attached awnings with a wall connection. The fabric type and colour are chosen according to the purpose of use and the look."
+   ],
+   "features": [
+    "Motorised or manual opening and closing",
+    "Fabric options that control sun and light",
+    "Water-repellent fabrics resistant to light rain (depending on the fabric)",
+    "Lighting, side screen and sensor add-ons",
+    "Open sky when retracted",
+    "Light structure and quick installation"
+   ],
+   "uses": [
+    "Terraces and gardens",
+    "Café and restaurant outdoor areas",
+    "Hotels and poolsides",
+    "Business entrances",
+    "Balconies and roof terraces"
+   ],
+   "options": [
+    [
+     "Structure",
+     "Wall-attached awning or freestanding pergola"
+    ],
+    [
+     "Fabric",
+     "Acrylic or PVC-coated; colour and water repellency depend on the model"
+    ],
+    [
+     "Control",
+     "Remote control, wind or sun sensor, smart control"
+    ],
+    [
+     "Add-ons",
+     "LED lighting, side zip screen, heater"
+    ]
+   ],
+   "notes": [
+    "The fabric must be retracted before strong wind and heavy snow; a sensor helps with this.",
+    "The fabric's resistance to rain varies by model; for continuous rain protection, systems with a rigid roof (bioclimatic pergola, glass roof) are more suitable.",
+    "Column connection points and the electrical line are determined before installation."
+   ],
+   "faq": [
+    [
+     "Can the awning stay closed in winter?",
+     "When retracted the fabric is protected; it should not be left extended in snow or strong wind."
+    ],
+    [
+     "Does the fabric colour fade?",
+     "Sun-resistant fabrics are used; even so, a slight colour change may occur over the years. We state the fabric properties in the quotation."
+    ],
+    [
+     "Can I leave it open in the rain?",
+     "It protects in light rain; for heavy and continuous rain we recommend systems with a rigid roof."
+    ]
+   ],
+   "related": [
+    "bioklimatik-pergola",
+    "cam-tavan",
+    "ruzgarlik"
+   ],
+   "slug": "tenteli-sistemler"
+  },
+  "kapi-pencere": {
+   "group": "kapi",
+   "title": "Aluminium Door and Window Systems",
+   "nav": "Doors and Windows",
+   "short": "Thermally insulated, durable aluminium joinery with a clean look.",
+   "lead": "Made-to-measure, long-lasting aluminium doors and windows for homes and businesses.",
+   "meta": "Thermally insulated aluminium door and window systems in Tekirdağ: made-to-measure production and installation. Free site survey: {{tel}}",
+   "what": [
+    "Thermally insulated aluminium joinery combines a profile in which two aluminium shells are joined by insulating polyamide strips with insulated glass. This keeps the slim-profile look while reducing heat loss.",
+    "There are many opening options, such as tilt-and-turn, sliding and fixed windows, and single- or double-leaf doors. Made-to-measure production also gives a neat result in older buildings with non-standard dimensions."
+   ],
+   "features": [
+    "Contribution to energy saving through a thermally insulated profile and insulated glass",
+    "Slim profile, large glass area",
+    "Tilt-and-turn, sliding, fixed and door options",
+    "Air and water tightness with gasket and lock systems",
+    "Long-lasting, rust-free, easy-to-maintain aluminium",
+    "Many colour options"
+   ],
+   "uses": [
+    "Homes and villas",
+    "Offices and workplaces",
+    "Commercial buildings",
+    "Balcony doors and garden exits",
+    "Renovation and refurbishment projects"
+   ],
+   "options": [
+    [
+     "Profile",
+     "Thermally insulated (polyamide) series; non-insulated series as needed"
+    ],
+    [
+     "Glass",
+     "Double glazing (insulated glass); heat-control or laminated safety options"
+    ],
+    [
+     "Colour",
+     "Electrostatic powder coating; different surface options depending on the series"
+    ],
+    [
+     "Accessories",
+     "Multi-point lock, insect screen, roller shutter compatibility"
+    ]
+   ],
+   "notes": [
+    "Correct installation matters as much as the profile itself: the joint with the wall and the insulation details largely determine the result.",
+    "Thermal insulation performance comes from evaluating the profile, glass and installation together.",
+    "In renovation work it should be clarified from the start whether removal of the existing joinery and wall repair are included in the quotation."
+   ],
+   "faq": [
+    [
+     "How does aluminium joinery compare with PVC?",
+     "Aluminium offers a larger glass area with a slimmer profile, high strength and long life; PVC is generally more economical and strong on insulation. The decision depends on budget, appearance and opening size."
+    ],
+    [
+     "Is insulated glass necessary?",
+     "If thermal insulation is expected on the exterior façade, double glazing is recommended. For interior applications where insulation isn't needed, single glazing may be enough."
+    ],
+    [
+     "Can an insect screen be fitted?",
+     "Depending on the series, fixed or sliding insect screens are fitted to openable windows."
+    ]
+   ],
+   "related": [
+    "surme-cam",
+    "panjur",
+    "cam-kombinasyonlari"
+   ],
+   "slug": "kapi-pencere"
+  },
+  "otomatik-kapi": {
+   "group": "kapi",
+   "title": "Automatic Door Systems",
+   "nav": "Automatic Door",
+   "short": "Automatic sliding glass doors with sensors and quiet operation.",
+   "lead": "Touch-free, comfortable passage for shop, office and common-area entrances.",
+   "meta": "Automatic sliding glass door systems with sensors in Tekirdağ: shop, office and common-area entrances. Free site survey: {{tel}}",
+   "what": [
+    "Automatic sliding doors open and close their leaves on their own using a motion or radar sensor. They provide comfort, hygiene and accessibility where there is heavy foot traffic.",
+    "They consist of glass leaves in an aluminium frame, an operator motor and sensors. Manual opening in an emergency or break-out panel options can be added depending on where they are used."
+   ],
+   "features": [
+    "Touch-free passage with a sensor",
+    "Quiet and smooth movement",
+    "Obstacle detection and safety sensors",
+    "Manual opening in an emergency, or an option with break-out panels",
+    "Single- or double-leaf sliding application",
+    "Reduced energy loss with the insulated-glass option"
+   ],
+   "uses": [
+    "Shops and supermarkets",
+    "Pharmacies and clinics",
+    "Hotel and office entrances",
+    "Shopping centres and common areas",
+    "Schools and public buildings"
+   ],
+   "options": [
+    [
+     "Leaf",
+     "Single- or double-leaf sliding"
+    ],
+    [
+     "Sensor",
+     "Motion or radar sensor, exit button, card access"
+    ],
+    [
+     "Glass",
+     "Tempered or insulated glass; laminated for safety"
+    ],
+    [
+     "Safety",
+     "Option with break-out panels, battery-backed emergency opening"
+    ]
+   ],
+   "notes": [
+    "Doors used along an escape route need opening and break-out panels that comply with regulations.",
+    "Enough space above the door is needed for the operator housing and track; this is checked during the survey.",
+    "The power supply and sensor positions are determined before installation."
+   ],
+   "faq": [
+    [
+     "If the power fails, does the door stay locked?",
+     "Battery-backed emergency opening or manual opening options can be applied; we determine this during the survey depending on where it is used."
+    ],
+    [
+     "Who does the door detect?",
+     "The sensor detects a person approaching the door; sensitivity and detection area can be adjusted. Safety sensors can be added for use by children and people with disabilities."
+    ],
+    [
+     "Does it run quietly?",
+     "The operators work with a soft start and stop; the sound level depends on the model and installation quality."
+    ]
+   ],
+   "related": [
+    "geleneksel-sistemler",
+    "kapi-pencere",
+    "giydirme-cephe"
+   ],
+   "slug": "otomatik-kapi"
+  },
+  "panjur": {
+   "group": "kapi",
+   "title": "Aluminium Roller Shutter Systems",
+   "nav": "Roller Shutters",
+   "short": "Motorised roller shutters that protect from the sun, noise and the elements.",
+   "lead": "Thermally insulated, attractive and durable roller shutter solutions for your windows and doors.",
+   "meta": "Aluminium roller shutter systems in Tekirdağ: polyurethane-filled slats, motorised and remote-controlled options. Free site survey: {{tel}}",
+   "what": [
+    "An aluminium roller shutter works on the principle of light slats filled with polyurethane foam being rolled up and unrolled on the exterior façade. It blocks sunlight and heat, reduces outside noise and adds a protective layer to the glass.",
+    "Manual, remote-controlled or motorised options are available. It can be installed above the window with a box (monobloc), or with a concealed (under-plaster) or surface-mounted box. The box design is chosen according to the layout of the existing façade."
+   ],
+   "features": [
+    "Aluminium slats with polyurethane filling",
+    "Contribution to sun and noise control",
+    "Motorised, remote-controlled or manual operation",
+    "Slat-gap adjustment for daylight and ventilation",
+    "Box options suitable for new and existing buildings",
+    "Many colours to match the façade"
+   ],
+   "uses": [
+    "Windows of homes and villas",
+    "Balcony and terrace doors",
+    "Shops and workplaces",
+    "Office and commercial buildings",
+    "Renovation of existing buildings"
+   ],
+   "options": [
+    [
+     "Slat",
+     "Filled aluminium; spaced (ventilating) or fully closed type"
+    ],
+    [
+     "Box",
+     "Monobloc, concealed (under-plaster) or surface-mounted"
+    ],
+    [
+     "Control",
+     "Manual, remote-controlled motor, sun sensor, smart-building integration"
+    ],
+    [
+     "Colour",
+     "A wide range of colours with electrostatic powder coating"
+    ]
+   ],
+   "notes": [
+    "The box height depends on the structural allowance above the window; it should not be chosen without taking measurements.",
+    "Insulating the shutter box is important to prevent thermal bridges in the building.",
+    "The electrical infrastructure and control type are planned before installation."
+   ],
+   "faq": [
+    [
+     "Do roller shutters block ventilation?",
+     "By adjusting the slat gap or opening them partly, you get both shade and ventilation."
+    ],
+    [
+     "Do they protect against break-ins?",
+     "They form an additional barrier; however, for security use, models with special locking and reinforcement should be preferred."
+    ],
+    [
+     "How is a motorised roller shutter maintained?",
+     "Regular checks and cleaning of the track are enough; if the motor fails, you can contact us."
+    ]
+   ],
+   "related": [
+    "kapi-pencere",
+    "surme-cam",
+    "geleneksel-sistemler"
+   ],
+   "slug": "panjur"
+  },
+  "giydirme-cephe": {
+   "group": "kapi",
+   "title": "Curtain Wall Systems",
+   "nav": "Curtain Wall",
+   "short": "A modern exterior look for the building with an aluminium load-bearing frame and glass.",
+   "lead": "Modern façades full of light, with large glass surfaces, for commercial and residential buildings.",
+   "meta": "Aluminium curtain wall systems in Tekirdağ: capped and structural glass façade solutions. Free site survey: {{tel}}",
+   "what": [
+    "A curtain wall is formed by covering aluminium mullions and horizontal profiles, which are connected to the building's load-bearing structure, with glass or infill panels. Wrapping the exterior like a shell, it serves aesthetic, insulation and protection purposes all at once.",
+    "With stick systems, capped (pressure-plate) or structural-look glazing can be built. Façade work is designed together with structural, wind-load and thermal-insulation calculations."
+   ],
+   "features": [
+    "Large glass surfaces and natural light",
+    "Capped or structural-look options",
+    "Heat and sound insulation with insulated glass",
+    "Different façade textures with infill panels and composite cladding",
+    "Ventilation through openable window sections",
+    "A modern architectural language that refreshes the building's exterior appearance"
+   ],
+   "uses": [
+    "Business centres and office buildings",
+    "Showroom and shop façades",
+    "Housing and residence projects",
+    "Schools, hospitals and public buildings",
+    "Façade renovation on existing buildings"
+   ],
+   "options": [
+    [
+     "System",
+     "Capped or semi-structural stick system"
+    ],
+    [
+     "Glass",
+     "Insulated glass, solar-control and laminated options"
+    ],
+    [
+     "Infill",
+     "Glass, composite panel and aluminium infill"
+    ],
+    [
+     "Accessories",
+     "Openable window sections, ventilation panels, sunshade"
+    ]
+   ],
+   "notes": [
+    "Façade projects are prepared together with structural calculations, wind-load and thermal-transmittance calculations; we start with a site survey and move on to the project stage.",
+    "Connection points to the supporting structure (anchors) are planned according to the project; the supporting structure must be checked before installation.",
+    "Scaffolding, platforms and occupational safety measures for tall façades are planned separately."
+   ],
+   "faq": [
+    [
+     "Is a curtain wall fire-resistant?",
+     "The fire regulations set material and detail requirements according to the building's height and type of use. In the project, these requirements are assessed together with the relevant engineer."
+    ],
+    [
+     "How is it maintained?",
+     "Annual glass cleaning and a check of the gaskets and joints are usually enough; on tall façades a basket lift or platform may be needed."
+    ],
+    [
+     "Can it be applied to an old building?",
+     "Yes. After the load-bearing condition of the existing structure has been checked, it can be applied as a façade renovation."
+    ]
+   ],
+   "related": [
+    "kapi-pencere",
+    "cam-kombinasyonlari",
+    "mesh-panel"
+   ],
+   "slug": "giydirme-cephe"
+  },
+  "geleneksel-sistemler": {
+   "group": "kapi",
+   "title": "Non-Insulated (Conventional) Aluminium Systems",
+   "nav": "Conventional Systems",
+   "short": "Economical aluminium joinery for shopfronts, partitions and areas where thermal insulation is not required.",
+   "lead": "Simple, sturdy and cost-effective aluminium solutions.",
+   "meta": "Non-insulated aluminium joinery in Tekirdağ: shopfronts, interior partitions, doors and windows. Free site survey: {{tel}}",
+   "what": [
+    "In conventional (non-insulated) systems, the aluminium profiles contain no polyamide thermal barrier. They offer an economical, durable solution for shopfronts, interior partitions, storerooms, workshops and similar areas where thermal insulation is not a priority.",
+    "Doors, windows, shopfronts and fixed glazing can be built with the same series. If your needs call for insulation, we assess together a move to thermally insulated door and window systems."
+   ],
+   "features": [
+    "Cost-effective aluminium joinery",
+    "Lightweight, corrosion-resistant material",
+    "Clean look for shopfronts and interior partitions",
+    "Single glazing is common; depending on the series, insulated glass is also possible",
+    "Quick production and installation",
+    "Painted or anodised surface option"
+   ],
+   "uses": [
+    "Store shopfronts",
+    "Interior partitions",
+    "Storerooms, workshops and industrial areas",
+    "Business entrances",
+    "Kitchens, bathrooms and service areas"
+   ],
+   "options": [
+    [
+     "Profile",
+     "Non-insulated aluminium series"
+    ],
+    [
+     "Glass",
+     "Tempered, laminated or single glass (depending on where it is used)"
+    ],
+    [
+     "Finish",
+     "Electrostatic powder coating or anodising"
+    ],
+    [
+     "Accessories",
+     "Lock, handle and door closer"
+    ]
+   ],
+   "notes": [
+    "If thermal insulation is expected on the exterior façade, an insulated system should be preferred.",
+    "In cold regions, condensation may appear on the surface of a non-insulated profile.",
+    "At entrances with security requirements, the choice of glass and lock must be determined separately."
+   ],
+   "faq": [
+    [
+     "Are non-insulated systems used only indoors?",
+     "They are very suitable for interior partitions and shopfronts; they can also be used on an exterior façade, but they do not provide thermal insulation."
+    ],
+    [
+     "Can you switch to an insulated system later?",
+     "Because the profile series changes, this means replacing the joinery. To get the choice right from the start, we give guidance during the survey."
+    ],
+    [
+     "How big is the price difference?",
+     "The difference varies by series, glass and size. For clear figures, we prepare an itemised quotation after the survey."
+    ]
+   ],
+   "related": [
+    "kapi-pencere",
+    "otomatik-kapi",
+    "ofis-bolme"
+   ],
+   "slug": "geleneksel-sistemler"
+  },
+  "ofis-bolme": {
+   "group": "ofis",
+   "title": "Office Partition Systems",
+   "nav": "Office Partitions",
+   "short": "Partition walls in glass and aluminium that let light through while separating sound and view.",
+   "lead": "Flexible partition solutions that reshape the office layout while preserving daylight.",
+   "meta": "Glass office partition systems in Tekirdağ: aluminium-framed and frameless glass partitions, double glazing, roller blind and venetian blind options. Free site survey: {{tel}}",
+   "what": [
+    "Glass office partitions divide spaces with aluminium-framed or frameless glass panels. Light spreads through the interior while sound, odour and view are separated.",
+    "Single- or double-glazed options (with a roller or venetian blind between the panes) are planned together with door and sliding-leaf applications. In demountable systems the partition can be repositioned."
+   ],
+   "features": [
+    "Transparent areas that preserve daylight",
+    "Single or double glazing options",
+    "In double-glazed applications, a roller or venetian blind between the two panes",
+    "Glass and profile choices that contribute to sound insulation",
+    "Door and sliding-leaf integration",
+    "Privacy with frosted bands or film"
+   ],
+   "uses": [
+    "Offices and meeting rooms",
+    "Clinics and consulting rooms",
+    "Partitions inside shops and showrooms",
+    "Factory and workshop offices",
+    "Work and training centres"
+   ],
+   "options": [
+    [
+     "System",
+     "Aluminium-framed or frameless glass partition"
+    ],
+    [
+     "Glass",
+     "Tempered single glass; double glazing (with roller or venetian blind)"
+    ],
+    [
+     "Privacy",
+     "Frosted band, film or sandblasting"
+    ],
+    [
+     "Door",
+     "Hinged or sliding glass door; lock options"
+    ]
+   ],
+   "notes": [
+    "If sound insulation is expected, double glazing and sealing details must be planned from the start.",
+    "Ceiling, floor and wall connections affect the look and performance of the partition system.",
+    "Doors and escape routes must be checked against the fire regulations."
+   ],
+   "faq": [
+    [
+     "Can the partition be moved later?",
+     "In demountable systems the panels can be repositioned; in permanent installations the ceiling and floor connections are fixed."
+    ],
+    [
+     "How is privacy achieved?",
+     "With frosted bands, film, sandblasting or a blind between double panes, you get the level of privacy you want."
+    ],
+    [
+     "How much sound insulation will there be?",
+     "It depends on the glass thickness, the double-glazing build and the sealing detail. If you tell us the target level from the start, we'll recommend a suitable solution."
+    ]
+   ],
+   "related": [
+    "geleneksel-sistemler",
+    "cam-kombinasyonlari",
+    "otomatik-kapi"
+   ],
+   "slug": "ofis-bolme"
+  },
+  "cam-kombinasyonlari": {
+   "group": "ofis",
+   "title": "Glass Types and Combinations",
+   "nav": "Glass Combinations",
+   "short": "Tempered, laminated, insulated glass and more: a guide to choosing the right glass.",
+   "lead": "Choose the right glass for safety, insulation and appearance according to where it will be used.",
+   "meta": "Tempered, laminated, insulated, solar-control and frosted glass types; which glass is used in which system? Free site survey: {{tel}}",
+   "what": [
+    "The same glass is not used in every system. On a balcony railing safety comes first, on a façade heat control, in an office partition privacy. Glass combinations bring these needs together; for example, laminated and insulated glass can be combined to provide both safety and insulation.",
+    "The table below summarises the most frequently used glass types and where they are typically used. The final choice is made during the survey according to orientation, height and budget."
+   ],
+   "table": [
+    [
+     "Tempered glass",
+     "Through heat treatment it is stronger than ordinary glass; when it breaks it shatters into small pieces.",
+     "Glass balconies, windbreaks, doors, partitions"
+    ],
+    [
+     "Laminated glass",
+     "There is an interlayer between two panes of glass; even if it breaks, the pieces stay in place.",
+     "Railings, glass roofs, places where safety is required"
+    ],
+    [
+     "Insulated glass (double glazing)",
+     "A sealed gap is left between two panes; it reduces heat loss.",
+     "Windows, winter gardens, façades"
+    ],
+    [
+     "Heat-control (low-e)",
+     "A special coating reduces heat transmission.",
+     "Together with insulated glass; winter and summer comfort"
+    ],
+    [
+     "Solar-control",
+     "Limits the entry of solar heat.",
+     "Large glass surfaces facing south and west, glass roofs"
+    ],
+    [
+     "Frosted / sandblasted",
+     "Lets light through, blurs the view.",
+     "Office partitions, bathrooms, privacy areas"
+    ],
+    [
+     "Tinted (smoked, bronze)",
+     "Changes the appearance and light transmission.",
+     "Façades, railings, glass balconies"
+    ]
+   ],
+   "features": [
+    "Safety: tempered and laminated glass",
+    "Insulation: insulated glass and heat-control coatings",
+    "Comfort: solar-control glass",
+    "Privacy: frosted and printed glass",
+    "Appearance: tinted and reflective glass",
+    "Combination: needs are met together (e.g. laminated + insulated glass)"
+   ],
+   "uses": [
+    "Glass balconies and folding systems",
+    "Railings and windbreaks",
+    "Winter gardens and glass roofs",
+    "Doors, windows and façades",
+    "Office partitions"
+   ],
+   "options": [
+    [
+     "Thickness",
+     "Calculated according to where it is used and its size"
+    ],
+    [
+     "Coating",
+     "Heat-control, solar-control, reflective"
+    ],
+    [
+     "Edge",
+     "Flat or bevelled; polished or matt finish"
+    ],
+    [
+     "Additional treatment",
+     "Printing, sandblasting, film"
+    ]
+   ],
+   "notes": [
+    "For glass used overhead and in railings, laminated glass is preferred for safety.",
+    "Glass thickness is not just a matter of aesthetics; it is a calculation involving size, wind load and place of use.",
+    "Glass and profile complement each other; if insulation is expected, the two must be chosen together."
+   ],
+   "faq": [
+    [
+     "What is the difference between tempered and laminated glass?",
+     "Tempered glass is stronger and shatters into small pieces when it breaks. Laminated glass, thanks to the interlayer between two panes, keeps its pieces in place even if it breaks; it is preferred where safety is required."
+    ],
+    [
+     "Does every glass need to be insulated glass?",
+     "No. Insulated glass is needed on exterior façades and in enclosed spaces where thermal insulation is expected; it is generally not needed in open-area applications such as glass balconies and windbreaks."
+    ],
+    [
+     "Who chooses the glass type?",
+     "We assess the place of use, the orientation and your budget together during the survey and recommend the combination that suits you."
+    ]
+   ],
+   "related": [
+    "kis-bahcesi",
+    "cam-korkuluk",
+    "ofis-bolme"
+   ],
+   "slug": "cam-kombinasyonlari"
+  },
+  "mesh-panel": {
+   "group": "ofis",
+   "title": "Mesh (Wire Mesh) Panel Systems",
+   "nav": "Mesh Panels",
+   "short": "Metal mesh panels: airy, durable and decorative infill solutions.",
+   "lead": "Metal mesh panels that both protect and ventilate.",
+   "meta": "Aluminium-framed mesh (wire mesh) panels in Tekirdağ: façade, railing infill, partition and fence applications. Free site survey: {{tel}}",
+   "what": [
+    "Mesh panels are made by combining metal wire or expanded-metal surfaces with aluminium frames. They let air and light through while partly screening the view.",
+    "They are used for façade cladding, sun breakers, balcony and stair infill, partitions and fences. Wire thickness, mesh opening and surface finish are chosen according to the purpose."
+   ],
+   "features": [
+    "Structure that ventilates and lets light through",
+    "Durable metal surface",
+    "Different mesh-opening and wire-thickness options",
+    "A neat, framed look with an aluminium frame",
+    "Painted or stainless surface",
+    "Façade, railing and partition applications"
+   ],
+   "uses": [
+    "Façade cladding and sun breaker",
+    "Balcony and stair infill",
+    "Garden and terrace partitions",
+    "Fence and protection panels",
+    "Decorative interior partitions"
+   ],
+   "options": [
+    [
+     "Material",
+     "Aluminium or steel wire; expanded metal"
+    ],
+    [
+     "Mesh opening",
+     "According to purpose (ventilation, visibility, security)"
+    ],
+    [
+     "Finish",
+     "Electrostatic powder coating or stainless"
+    ],
+    [
+     "Frame",
+     "Aluminium-framed panel"
+    ]
+   ],
+   "notes": [
+    "The panels let light and view through only partly; if privacy is expected, the mesh opening and a backing layer must be chosen.",
+    "Outdoors, the surface finish must be chosen to suit damp and salty environments.",
+    "In façade applications, the weight and the connection detail are determined by the project."
+   ],
+   "faq": [
+    [
+     "What is a mesh panel used for?",
+     "It is used as a sun breaker, decorative façade cladding, railing infill and partition."
+    ],
+    [
+     "Is it suitable for security?",
+     "Depending on the wire thickness and frame structure, protective and security panels can be made."
+    ],
+    [
+     "How is it maintained?",
+     "Water and a soft brush are enough. On painted surfaces, hard tools should be avoided to prevent scratching."
+    ]
+   ],
+   "related": [
+    "giydirme-cephe",
+    "cam-korkuluk",
+    "ofis-bolme"
+   ],
+   "slug": "mesh-panel"
+  }
+ }
+}

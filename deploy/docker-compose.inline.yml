@@ -1,0 +1,182 @@
+services:
+  panel:
+    image: python:3.12-slim
+    restart: unless-stopped
+    init: true
+    entrypoint: ["python3", "-c"]
+    command:
+      - |
+        import os, sys, time, shutil, tarfile, urllib.request
+        ref = os.environ['APP_REF']
+        repo = os.environ.get('APP_REPO', 'Kancalog/cizgitabela-site')
+        url = os.environ.get('APP_URL') or 'https://codeload.github.com/%s/tar.gz/%s' % (repo, ref)
+        data = os.environ.get('PANEL_DATA', '/data')
+        dest = os.environ.get('APP_ROOT', '/tmp/app')
+        cache = os.path.join(data, 'cache')
+        tgz = os.path.join(cache, 'app-%s.tgz' % ref)
+        fixed = len(ref) == 40 and all(c in '0123456789abcdef' for c in ref)
+        def say(*a):
+            print('[bootstrap]', *a, flush=True)
+        def fetch():
+            os.makedirs(cache, exist_ok=True)
+            for i in range(1, 7):
+                try:
+                    say('indiriliyor:', url, '(deneme %d)' % i)
+                    with urllib.request.urlopen(url, timeout=60) as r, open(tgz + '.part', 'wb') as f:
+                        shutil.copyfileobj(r, f)
+                    os.replace(tgz + '.part', tgz)
+                    return True
+                except Exception as e:
+                    say('indirilemedi:', repr(e))
+                    time.sleep(4 * i)
+            return False
+        def unpack():
+            shutil.rmtree(dest, ignore_errors=True)
+            os.makedirs(dest)
+            with tarfile.open(tgz, 'r:gz') as tf:
+                for m in tf:
+                    parts = m.name.split('/')[1:]
+                    if not parts or '..' in parts or not (m.isfile() or m.isdir()):
+                        continue
+                    m.name = '/'.join(parts)
+                    tf.extract(m, dest, filter='data')
+        if not (fixed and os.path.exists(tgz)):
+            fetch()
+        ok = False
+        for attempt in (1, 2):
+            try:
+                if not os.path.exists(tgz) and not fetch():
+                    break
+                unpack()
+                ok = os.path.isfile(os.path.join(dest, 'deploy', 'boot.py'))
+                if ok:
+                    break
+            except Exception as e:
+                say('açılamadı:', repr(e))
+                try:
+                    os.remove(tgz)
+                except OSError:
+                    pass
+        if not ok:
+            sys.exit('uygulama kodu alınamadı')
+        say('kod hazır:', ref)
+        os.execv(sys.executable, [sys.executable, os.path.join(dest, 'deploy', 'boot.py')])
+    environment:
+      APP_REF: ${APP_REF:?APP_REF gerekli}
+      APP_REPO: Kancalog/cizgitabela-site
+      PUBLIC_URL: https://cizgiyapisistemleri.com
+      PORT: "8000"
+      PANEL_RESET_ADMIN: ${PANEL_RESET_ADMIN:-0}
+      TZ: Europe/Istanbul
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONUNBUFFERED: "1"
+    volumes:
+      - /var/lib/cizgiyapi/data:/data
+      - /var/lib/cizgiyapi/site:/site
+    tmpfs:
+      - /tmp:size=160m,mode=1777
+    read_only: true
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER, SETUID, SETGID]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 1g
+    pids_limit: 256
+    expose: ["8000"]
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/yonetim/saglik', timeout=4)"]
+      interval: 20s
+      timeout: 6s
+      retries: 3
+      start_period: 180s
+    logging:
+      driver: json-file
+      options: {max-size: "5m", max-file: "3"}
+    labels:
+      - traefik.enable=true
+      - traefik.http.services.cizgiyapi-yonetim.loadbalancer.server.port=8000
+      - traefik.http.routers.cizgiyapi-yonetim.rule=Host(`cizgiyapisistemleri.com`) && PathPrefix(`/yonetim`)
+      - traefik.http.routers.cizgiyapi-yonetim.priority=3000
+      - traefik.http.routers.cizgiyapi-yonetim.entrypoints=websecure
+      - traefik.http.routers.cizgiyapi-yonetim.tls.certresolver=letsencrypt
+      - traefik.http.routers.cizgiyapi-yonetim.service=cizgiyapi-yonetim
+      - traefik.http.routers.cizgiyapi-yonetim.middlewares=cizgiyapi-yonetim-rl
+      - traefik.http.middlewares.cizgiyapi-yonetim-rl.ratelimit.average=30
+      - traefik.http.middlewares.cizgiyapi-yonetim-rl.ratelimit.burst=120
+
+  web:
+    image: nginx:alpine
+    restart: unless-stopped
+    depends_on:
+      panel:
+        condition: service_healthy
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        set -e
+        cat > /etc/nginx/conf.d/default.conf <<'EOF_NGINX'
+        server {
+            listen 80 default_server;
+            server_name _;
+            root /site/current;
+            index index.html;
+            charset utf-8;
+            server_tokens off;
+            client_max_body_size 8k;
+            gzip on;
+            gzip_vary on;
+            gzip_min_length 512;
+            gzip_types text/css application/javascript image/svg+xml text/plain application/json application/xml text/xml;
+            add_header X-Served-By "cizgiyapi-yonetim" always;
+            add_header X-Content-Type-Options "nosniff" always;
+            add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+            add_header X-Frame-Options "SAMEORIGIN" always;
+            if ($$request_method !~ ^(GET|HEAD)$$) { return 405; }
+            location / {
+                try_files $$uri $$uri.html $$uri/ =404;
+                expires -1;
+            }
+            location ~* \.(css|js|svg)$$ {
+                expires 1h;
+            }
+            location ^~ /img/ {
+                expires 1d;
+            }
+            error_page 404 /404.html;
+            location = /404.html { internal; }
+        }
+        EOF_NGINX
+        exec nginx -g 'daemon off;'
+    volumes:
+      - /var/lib/cizgiyapi/site:/site:ro
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_OVERRIDE, SETUID, SETGID, NET_BIND_SERVICE]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 128m
+    pids_limit: 100
+    expose: ["80"]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "-T", "4", "http://127.0.0.1/robots.txt"]
+      interval: 20s
+      timeout: 6s
+      retries: 3
+      start_period: 20s
+    logging:
+      driver: json-file
+      options: {max-size: "5m", max-file: "3"}
+    labels:
+      - traefik.enable=true
+      - traefik.http.services.cizgiyapi-yonetim-site.loadbalancer.server.port=80
+      - traefik.http.routers.cizgiyapi-yonetim-site.rule=Host(`cizgiyapisistemleri.com`)
+      - traefik.http.routers.cizgiyapi-yonetim-site.priority=2000
+      - traefik.http.routers.cizgiyapi-yonetim-site.entrypoints=websecure
+      - traefik.http.routers.cizgiyapi-yonetim-site.tls.certresolver=letsencrypt
+      - traefik.http.routers.cizgiyapi-yonetim-site.service=cizgiyapi-yonetim-site
+      - traefik.http.routers.cizgiyapi-yonetim-site-www.rule=Host(`www.cizgiyapisistemleri.com`)
+      - traefik.http.routers.cizgiyapi-yonetim-site-www.priority=2000
+      - traefik.http.routers.cizgiyapi-yonetim-site-www.entrypoints=websecure
+      - traefik.http.routers.cizgiyapi-yonetim-site-www.tls.certresolver=letsencrypt
+      - traefik.http.routers.cizgiyapi-yonetim-site-www.service=cizgiyapi-yonetim-site
+      - traefik.http.routers.cizgiyapi-yonetim-site-www.middlewares=cizgiyapi-yonetim-wwwredir
+      - 'traefik.http.middlewares.cizgiyapi-yonetim-wwwredir.redirectregex.regex=^https://www\.cizgiyapisistemleri\.com/(.*)'
+      - 'traefik.http.middlewares.cizgiyapi-yonetim-wwwredir.redirectregex.replacement=https://cizgiyapisistemleri.com/$${1}'
+      - traefik.http.middlewares.cizgiyapi-yonetim-wwwredir.redirectregex.permanent=true

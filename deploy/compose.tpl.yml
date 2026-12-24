@@ -1,0 +1,102 @@
+# Çizgi Yapı site + yönetim paneli (Hostinger Docker Manager / docker compose).
+# Bu dosya tools/make_compose.py ile deploy/docker-compose.yml olarak üretilir; elle düzenlemeyin.
+# .env içinde yalnızca APP_REF (panel kodunun commit kimliği) gerekir.
+services:
+  panel:
+    image: python:3.12-slim
+    restart: unless-stopped
+    init: true
+    entrypoint: ["python3", "-c"]
+    command:
+      - |
+@@BOOTSTRAP@@
+    environment:
+      APP_REF: ${APP_REF:?APP_REF gerekli}
+      APP_REPO: Kancalog/cizgitabela-site
+      PUBLIC_URL: https://cizgiyapisistemleri.com
+      PORT: "8000"
+      PANEL_RESET_ADMIN: ${PANEL_RESET_ADMIN:-0}
+      TZ: Europe/Istanbul
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONUNBUFFERED: "1"
+    volumes:
+      - /var/lib/cizgiyapi/data:/data
+      - /var/lib/cizgiyapi/site:/site
+    tmpfs:
+      - /tmp:size=160m,mode=1777
+    read_only: true
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER, SETUID, SETGID]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 1g
+    pids_limit: 256
+    expose: ["8000"]
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/yonetim/saglik', timeout=4)"]
+      interval: 20s
+      timeout: 6s
+      retries: 3
+      start_period: 180s
+    logging:
+      driver: json-file
+      options: {max-size: "5m", max-file: "3"}
+    labels:
+      - traefik.enable=true
+      - traefik.http.services.cizgiyapi-yonetim.loadbalancer.server.port=8000
+      - traefik.http.routers.cizgiyapi-yonetim.rule=Host(`cizgiyapisistemleri.com`) && PathPrefix(`/yonetim`)
+      - traefik.http.routers.cizgiyapi-yonetim.priority=3000
+      - traefik.http.routers.cizgiyapi-yonetim.entrypoints=websecure
+      - traefik.http.routers.cizgiyapi-yonetim.tls.certresolver=letsencrypt
+      - traefik.http.routers.cizgiyapi-yonetim.service=cizgiyapi-yonetim
+      - traefik.http.routers.cizgiyapi-yonetim.middlewares=cizgiyapi-yonetim-rl
+      - traefik.http.middlewares.cizgiyapi-yonetim-rl.ratelimit.average=30
+      - traefik.http.middlewares.cizgiyapi-yonetim-rl.ratelimit.burst=120
+
+  web:
+    image: nginx:alpine
+    restart: unless-stopped
+    depends_on:
+      panel:
+        condition: service_healthy
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        set -e
+        cat > /etc/nginx/conf.d/default.conf <<'EOF_NGINX'
+@@NGINX@@
+        EOF_NGINX
+        exec nginx -g 'daemon off;'
+    volumes:
+      - /var/lib/cizgiyapi/site:/site:ro
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_OVERRIDE, SETUID, SETGID, NET_BIND_SERVICE]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 128m
+    pids_limit: 100
+    expose: ["80"]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "-T", "4", "http://127.0.0.1/robots.txt"]
+      interval: 20s
+      timeout: 6s
+      retries: 3
+      start_period: 20s
+    logging:
+      driver: json-file
+      options: {max-size: "5m", max-file: "3"}
+    labels:
+      - traefik.enable=true
+      - traefik.http.services.cizgiyapi-yonetim-site.loadbalancer.server.port=80
+      - traefik.http.routers.cizgiyapi-yonetim-site.rule=Host(`cizgiyapisistemleri.com`)
+      - traefik.http.routers.cizgiyapi-yonetim-site.priority=2000
+      - traefik.http.routers.cizgiyapi-yonetim-site.entrypoints=websecure
+      - traefik.http.routers.cizgiyapi-yonetim-site.tls.certresolver=letsencrypt
+      - traefik.http.routers.cizgiyapi-yonetim-site.service=cizgiyapi-yonetim-site
+      - traefik.http.routers.cizgiyapi-yonetim-site-www.rule=Host(`www.cizgiyapisistemleri.com`)
+      - traefik.http.routers.cizgiyapi-yonetim-site-www.priority=2000
+      - traefik.http.routers.cizgiyapi-yonetim-site-www.entrypoints=websecure
+      - traefik.http.routers.cizgiyapi-yonetim-site-www.tls.certresolver=letsencrypt
+      - traefik.http.routers.cizgiyapi-yonetim-site-www.service=cizgiyapi-yonetim-site
+      - traefik.http.routers.cizgiyapi-yonetim-site-www.middlewares=cizgiyapi-yonetim-wwwredir
+      - 'traefik.http.middlewares.cizgiyapi-yonetim-wwwredir.redirectregex.regex=^https://www\.cizgiyapisistemleri\.com/(.*)'
+      - 'traefik.http.middlewares.cizgiyapi-yonetim-wwwredir.redirectregex.replacement=https://cizgiyapisistemleri.com/$${1}'
+      - traefik.http.middlewares.cizgiyapi-yonetim-wwwredir.redirectregex.permanent=true

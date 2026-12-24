@@ -1,0 +1,2082 @@
+{
+ "UI": {
+  "brand_a": "ÇİZGİ",
+  "brand_b": "YAPI",
+  "site_name": "Çizgi Yapı",
+  "skip": "Zum Inhalt springen",
+  "nav": {
+   "home": "Startseite",
+   "about": "Über uns",
+   "products": "Produkte",
+   "projects": "Projekte",
+   "docs": "Dokumente",
+   "guide": "Ratgeber",
+   "contact": "Kontakt"
+  },
+  "quote": "Angebot anfordern",
+  "free_survey": "Kostenlose Besichtigung anfragen",
+  "call": "Anrufen",
+  "menu": "Menü",
+  "close": "Schließen",
+  "all": "Alle",
+  "view_system": "System ansehen",
+  "explore_products": "Produkte ansehen",
+  "open_page": "Öffnen",
+  "view_all_products": "Alle Produkte ansehen",
+  "featured_kicker": "Ausgewählte Systeme",
+  "prev": "Zurück",
+  "next": "Weiter",
+  "slide": "Folie",
+  "sample_tag": "Beispielbild",
+  "sample_note": "Die Bilder auf dieser Website sind Beispielbilder; tatsächliche Ausführungen richten sich nach Raum und Maßen.",
+  "home_title": "Çizgi Yapı | Terrassen-, Balkon-, Pergola-, Tür-, Fenster- und Fassadensysteme | Tekirdağ",
+  "home_desc": "Wintergärten, Glasbalkone, Pergolen, Türen und Fenster, Vorhangfassaden und Büro-Trennwände in Süleymanpaşa, Tekirdağ. Kostenlose Besichtigung: {{tel}}",
+  "products_kicker": "Produkte",
+  "products_h": "Glas- und Aluminiumsysteme",
+  "products_sub": "Von Terrasse und Balkon bis zur Fassade, von der Bürotrennwand bis zur Pergola: Wir wählen gemeinsam mit Ihnen das passende System.",
+  "areas_kicker": "Einsatzbereiche",
+  "areas_h": "Wo bieten wir Lösungen an?",
+  "process_kicker": "Ablauf",
+  "process_h": "Wie läuft es ab?",
+  "faq_kicker": "Häufige Fragen",
+  "faq_h": "Was Sie vielleicht wissen möchten",
+  "faq_side_h": "Haben Sie noch eine andere Frage?",
+  "faq_side_p": "Rufen Sie uns an oder schreiben Sie uns bei WhatsApp; wir besprechen Ihren Raum und Ihren Bedarf gemeinsam.",
+  "quote_kicker": "Angebot",
+  "quote_h": "Kostenlose Besichtigung und Angebot anfordern",
+  "quote_sub": "Füllen Sie das Formular aus; Ihre Nachricht steht dann in WhatsApp bereit. Sie müssen sie nur absenden, wir melden uns bei Ihnen.",
+  "f_name": "Vor- und Nachname",
+  "f_phone": "Telefon",
+  "f_system": "Gewünschtes System",
+  "f_msg": "Ihre Nachricht",
+  "f_msg_ph": "Art des Raums, ungefähre Maße oder Ihre Fragen",
+  "f_unsure": "Ich bin unsicher, bitte helfen Sie mir",
+  "f_send": "Per WhatsApp senden",
+  "f_note": "Mit „Senden“ öffnet sich WhatsApp; die Nachricht müssen Sie dort absenden.",
+  "f_required": "Bitte füllen Sie die Felder Name und Telefon aus.",
+  "wa_intro": "Guten Tag, ich möchte ein Angebot von Çizgi Yapı anfordern.",
+  "wa_name": "Vor- und Nachname",
+  "wa_phone": "Telefon",
+  "wa_system": "System",
+  "wa_msg": "Nachricht",
+  "guide_kicker": "Ratgeber",
+  "guide_h": "Kurze Ratgeber für die richtige Entscheidung",
+  "read_more": "Artikel lesen",
+  "breadcrumb_home": "Startseite",
+  "what_h": "Was ist das?",
+  "features_h": "Wichtige Merkmale",
+  "uses_h": "Einsatzbereiche",
+  "options_h": "Optionen",
+  "notes_h": "Wichtige Hinweise",
+  "process_short_h": "Wie gehen wir vor?",
+  "faq_short_h": "Fragen zu diesem System",
+  "related_h": "Ähnliche Systeme",
+  "cta_h": "Kostenlose Besichtigung für dieses System anfragen",
+  "cta_h_generic": "Kostenlose Besichtigung anfragen",
+  "cta_p": "Wir sehen uns den Raum vor Ort an, nehmen Maß und legen gemeinsam mit Ihnen die passenden Optionen fest.",
+  "cta_wa": "Schreiben Sie uns bei WhatsApp",
+  "group_label": "Systemgruppe",
+  "sheet_note": "Die Optionen hängen von Einsatzort, Ausrichtung und Profilserie ab; die endgültige Auswahl erfolgt bei der Besichtigung.",
+  "footer_blurb": "Besichtigung, Preisermittlung, Fertigung und Montage von Glas- und Aluminiumsystemen. Süleymanpaşa / Tekirdağ.",
+  "footer_products": "Produkte",
+  "footer_company": "Über uns",
+  "footer_contact": "Kontakt",
+  "footer_copy": "© 2026 Çizgi Yapı",
+  "footer_note": "Die Bilder auf der Website sind Beispielbilder.",
+  "wa_label": "WhatsApp",
+  "address_label": "Adresse",
+  "phone_label": "Telefon",
+  "open_map": "In Karte öffnen",
+  "not_found_h": "Seite nicht gefunden",
+  "not_found_p": "Die gesuchte Seite wurde möglicherweise verschoben oder hat nie existiert.",
+  "back_home": "Zurück zur Startseite",
+  "nav_label": "Hauptmenü",
+  "crumb_label": "Brotkrumennavigation",
+  "lang_label": "Sprachauswahl",
+  "glass_cols": [
+   "Glasart",
+   "Eigenschaft",
+   "Typische Verwendung"
+  ],
+  "contact_meta": "Çizgi Yapı Kontakt",
+  "f_phone_ph": "+__ ___ ___ __ __"
+ },
+ "HOME": {
+  "h1": "Glas- und Aluminiumsysteme für Terrasse, Balkon und Fassade",
+  "sub": "Maßanfertigung und schlüsselfertige Montage von Wintergärten, Pergolen, Glasbalkonen, Türen, Fenstern und Fassadensystemen. Zuerst eine kostenlose Besichtigung, dann ein schriftliches Angebot."
+ },
+ "HERO_SLIDES": [
+  "kis-bahcesi",
+  "bioklimatik-pergola",
+  "katlanir-cam",
+  "giyotin-cam",
+  "giydirme-cephe"
+ ],
+ "HERO_SUB": {
+  "kis-bahcesi": "Machen Sie Ihre Terrasse zu einem hellen Raum, den Sie an jedem Tag des Jahres nutzen können.",
+  "bioklimatik-pergola": "Regulieren Sie Sonne, Schatten und Belüftung mit einer einzigen Fernbedienung.",
+  "katlanir-cam": "Geöffnet gehört Ihnen die ganze Aussicht, geschlossen bleiben Wind und Regen draußen.",
+  "giyotin-cam": "Motorisierte Glaspaneele, die Restaurants und Terrassen vor Wind schützen und die Aussicht frei lassen.",
+  "giydirme-cephe": "Moderne Gebäudefassaden voller Licht mit großen Glasflächen."
+ },
+ "VALUES": [
+  [
+   "Kostenlose Besichtigung",
+   "Wir nehmen vor Ort Maß und wählen gemeinsam mit Ihnen das passende System."
+  ],
+  [
+   "Maßanfertigung",
+   "Jedes Gebäude ist anders; wir bereiten das System passend zum Raum vor."
+  ],
+  [
+   "Schlüsselfertige Montage",
+   "Ein Team begleitet Sie vom Aufmaß bis zur Übergabe."
+  ],
+  [
+   "Technischer Support",
+   "Ein Team, das auch nach der Montage für Sie erreichbar ist."
+  ]
+ ],
+ "GROUPS": [
+  {
+   "key": "teras",
+   "title": "Glassysteme für Terrasse und Balkon",
+   "short": "Terrasse und Balkon",
+   "intro": "Glassysteme, die Balkone, Terrassen und Gartenzugänge schließen oder öffnbar machen.",
+   "items": [
+    "kis-bahcesi",
+    "katlanir-cam",
+    "surme-cam",
+    "cam-korkuluk",
+    "ruzgarlik"
+   ]
+  },
+  {
+   "key": "pergola",
+   "title": "Pergola- und Dachsysteme",
+   "short": "Pergola und Dach",
+   "intro": "Dachlösungen für Schatten sowie Regen- und Windschutz.",
+   "items": [
+    "bioklimatik-pergola",
+    "cam-tavan",
+    "acilir-kapanir-cam-cati",
+    "giyotin-cam",
+    "tenteli-sistemler"
+   ]
+  },
+  {
+   "key": "kapi",
+   "title": "Türen, Fenster und Fassade",
+   "short": "Türen, Fenster, Fassade",
+   "intro": "Fenster- und Türsysteme, Rollläden und Fassadensysteme, die die Gebäudehülle bilden.",
+   "items": [
+    "kapi-pencere",
+    "otomatik-kapi",
+    "panjur",
+    "giydirme-cephe",
+    "geleneksel-sistemler"
+   ]
+  },
+  {
+   "key": "ofis",
+   "title": "Bürotrennwände und Weiteres",
+   "short": "Büro und Weiteres",
+   "intro": "Innenraumtrennwände, Glasauswahl und Metallgewebe-Paneele.",
+   "items": [
+    "ofis-bolme",
+    "cam-kombinasyonlari",
+    "mesh-panel"
+   ]
+  }
+ ],
+ "AREAS": [
+  {
+   "title": "Wohnhaus und Villa",
+   "text": "Machen Sie Terrassen, Balkone und Gartenzugänge ganzjährig nutzbar.",
+   "links": [
+    "kis-bahcesi",
+    "katlanir-cam",
+    "kapi-pencere"
+   ]
+  },
+  {
+   "title": "Café und Restaurant",
+   "text": "Schützen Sie den Außenbereich vor Wind und Regen und verlängern Sie die Saison.",
+   "links": [
+    "giyotin-cam",
+    "bioklimatik-pergola",
+    "acilir-kapanir-cam-cati",
+    "ruzgarlik"
+   ]
+  },
+  {
+   "title": "Hotel und Anlagen",
+   "text": "Langlebige Glas- und Dachlösungen für Terrassen, Poolbereiche und Gemeinschaftsflächen.",
+   "links": [
+    "cam-tavan",
+    "acilir-kapanir-cam-cati",
+    "cam-korkuluk",
+    "tenteli-sistemler"
+   ]
+  },
+  {
+   "title": "Büro und Gewerbe",
+   "text": "Trennwände, die das Licht erhalten, automatische Eingänge und moderne Fassaden.",
+   "links": [
+    "ofis-bolme",
+    "otomatik-kapi",
+    "giydirme-cephe"
+   ]
+  },
+  {
+   "title": "Laden und Schaufenster",
+   "text": "Schlichte und wirtschaftliche Fenster- und Türsysteme für Schaufenster, Eingänge und Innenraumtrennungen.",
+   "links": [
+    "geleneksel-sistemler",
+    "otomatik-kapi",
+    "cam-kombinasyonlari"
+   ]
+  }
+ ],
+ "PROCESS": [
+  [
+   "Kostenlose Besichtigung",
+   "Wir sehen uns den Raum vor Ort an, nehmen Maß und hören uns Ihren Bedarf an."
+  ],
+  [
+   "Preisermittlung",
+   "Wir erstellen ein schriftliches Angebot mit Einzelpositionen für das gewählte System."
+  ],
+  [
+   "Fertigung",
+   "Wir fertigen das System nach Ihren Maßen."
+  ],
+  [
+   "Montage",
+   "Wir bauen ein, übergeben und stehen Ihnen auch danach zur Seite."
+  ]
+ ],
+ "FAQ": [
+  [
+   "Ist die Besichtigung kostenpflichtig?",
+   "Nein, die Besichtigung ist kostenlos. Wir sehen uns den Raum vor Ort an, nehmen Maß und erläutern die Optionen; anschließend erstellen wir das Angebot schriftlich."
+  ],
+  [
+   "Wie wird der Preis bestimmt?",
+   "Der Preis hängt von Art und Größe des Systems, der Profilserie, der Glasart und dem Zubehör ab. Deshalb gibt es bei uns keine fertige Preisliste, sondern nach der Besichtigung ein Angebot mit Einzelpositionen."
+  ],
+  [
+   "Wie lang ist die Lieferzeit?",
+   "Da die Systeme nach Maß gefertigt werden, hängt die Dauer von Art und Größe des Systems und von unserer Auslastung ab. Den voraussichtlichen Zeitplan teilen wir Ihnen bei der Angebotserstellung schriftlich mit."
+  ],
+  [
+   "Braucht man eine Genehmigung, um einen Balkon oder eine Terrasse zu schließen?",
+   "Das hängt vom Gebäude ab. In Mehrfamilienhäusern und Wohnanlagen kann ein Beschluss der Verwaltung oder der Eigentümer nötig sein; bei manchen Ausführungen greifen auch kommunale Bau- und Planungsvorschriften. Bei der Besichtigung bewerten wir die Lage gemeinsam und erläutern die nötigen Schritte. Diese Information ersetzt keine Rechtsberatung."
+  ],
+  [
+   "Bieten Sie schlüsselfertige Leistungen an?",
+   "Ja. Besichtigung, Preisermittlung, Fertigung und Montage führen wir als ein Team durch; so haben Sie in jeder Phase nur einen Ansprechpartner."
+  ],
+  [
+   "Geben Sie Garantie?",
+   "Die Garantiebedingungen hängen von System und Material ab und werden im Angebot oder im Vertrag schriftlich festgehalten. Maßgeblich ist, was schriftlich vereinbart ist."
+  ],
+  [
+   "Wie entscheide ich, welches System ich wählen soll?",
+   "Es genügt, den Nutzungszweck zu betrachten: Wintergarten für die Nutzung in allen vier Jahreszeiten, Glasbalkon oder Guillotine-Glas als Schutz vor Wind und Regen, Pergola für Schatten und ein einfahrbares Glasdach für eine große Fläche, die im Sommer offen und im Winter geschlossen genutzt wird. Wenn Sie sich nicht entscheiden können, entscheiden wir gemeinsam anhand von Fotos und Maßen. Auch unsere kurzen Ratgeber können helfen."
+  ],
+  [
+   "In welchen Regionen sind Sie tätig?",
+   "Unser Sitz ist Süleymanpaşa / Tekirdağ. Für Aufträge in und um Tekirdağ rufen Sie uns an; für andere Regionen besprechen wir am Telefon, wie wir vorgehen."
+  ],
+  [
+   "Werden Fluchtwege und Brandschutzvorschriften berücksichtigt?",
+   "Bei Türen, Trennwänden und Fassadensystemen im Verlauf von Fluchtwegen werden die Brandschutzvorschriften gesondert geprüft. Bei gewerblichen Projekten werden diese Anforderungen in der Planungsphase mit dem zuständigen Ingenieurbüro geklärt."
+  ]
+ ],
+ "ABOUT": {
+  "title": "Über uns | Çizgi Yapı",
+  "desc": "Çizgi Yapı ist ein neu gegründetes Unternehmen mit Sitz in Süleymanpaşa / Tekirdağ und bietet Besichtigung, Preisermittlung, Fertigung und Montage von Glas- und Aluminiumsystemen an.",
+  "h1": "Über uns",
+  "lead": "Çizgi Yapı ist ein neu gegründetes Unternehmen mit Sitz in Süleymanpaşa / Tekirdağ und bietet Besichtigung, Preisermittlung, Fertigung und Montage von Glas- und Aluminiumsystemen für Terrassen, Balkone, Fassaden und Büroflächen an.",
+  "paras": [
+   "Einen Raum richtig zu schließen heißt nicht nur, Glas einzubauen. Ausrichtung, Wind, Schnee, tragende Konstruktion, Nutzungszweck und Budget müssen zusammen betrachtet werden; erst dann wird das passende System gewählt. Deshalb beginnen wir jeden Auftrag mit einer Besichtigung vor Ort.",
+   "Als neu gegründetes Unternehmen schließen wir unsere ersten Projekte sorgfältig ab und veröffentlichen sie auf dieser Website. Bis dahin tun wir nur eines: Wir halten schriftlich fest, was wir sagen. Im Angebot steht klar, was wir tun, welche Materialien wir verwenden und wann wir liefern."
+  ],
+  "principles_h": "Wie arbeiten wir?",
+  "principles": [
+   [
+    "Zuerst hören wir zu",
+    "Wir empfehlen nicht das System, das wir verkaufen wollen, sondern das, was Ihr Raum und Ihr Nutzungszweck erfordern."
+   ],
+   [
+    "Transparentes Angebot",
+    "Wir erstellen das Angebot schriftlich und mit Einzelpositionen; was enthalten ist, sehen Sie von Anfang an."
+   ],
+   [
+    "Ein Team",
+    "Ein Team führt den Prozess von der Besichtigung bis zur Montage; Ihr Ansprechpartner bleibt derselbe."
+   ],
+   [
+    "Auch danach für Sie da",
+    "Mit der Montage ist unsere Arbeit nicht beendet; wir bleiben ein Team, das Sie für technischen Support erreichen können."
+   ]
+  ],
+  "areas_h": "Unsere Arbeitsbereiche",
+  "areas_p": "Glassysteme für Terrasse und Balkon, Pergola- und Dachlösungen, Tür-, Fenster- und Fassadensysteme sowie Bürotrennwände."
+ },
+ "PROJECTS": {
+  "title": "Projekte | Çizgi Yapı",
+  "desc": "Projekte von Çizgi Yapı: Abgeschlossene Arbeiten werden hier veröffentlicht, sobald sie fertig sind.",
+  "h1": "Projekte",
+  "lead": "Als neu gegründetes Unternehmen veröffentlichen wir unsere ersten Projekte hier, sobald sie abgeschlossen sind.",
+  "empty_h": "Projektfotos folgen in Kürze",
+  "empty_p": "Diese Seite wird nur mit Fotos von tatsächlich abgeschlossenen Arbeiten gefüllt. Die Produktbilder auf der Website sind Beispielbilder und werden nicht als Projekte dargestellt.",
+  "help_h": "Was können Sie in der Zwischenzeit tun?",
+  "help_items": [
+   [
+    "Systeme ansehen",
+    "Auf den Produktseiten finden Sie, wofür jedes System gedacht ist, welche Optionen es gibt und worauf zu achten ist."
+   ],
+   [
+    "Kostenlose Besichtigung anfragen",
+    "Wir sehen uns Ihren Raum vor Ort an und wählen gemeinsam das passende System."
+   ],
+   [
+    "Ratgeber lesen",
+    "Glasbalkon oder Wintergarten? Was ist Isolierglas? Worauf ist bei der Wahl einer Pergola zu achten? Wir haben es in kurzen Artikeln beantwortet."
+   ]
+  ]
+ },
+ "DOCS": {
+  "title": "Dokumente | Çizgi Yapı",
+  "desc": "Farbkarte, Checkliste für die Besichtigung und Ratgeberartikel.",
+  "h1": "Dokumente",
+  "lead": "Seiten, die Ihnen bei der Entscheidung helfen.",
+  "cards": [
+   [
+    "renk-kartelasi.html",
+    "Farbkarte",
+    "Eine Auswahl häufig gewählter RAL-Farben für Aluminiumprofile. Bildschirmfarben sind nur annähernd."
+   ],
+   [
+    "kesif-listesi.html",
+    "Checkliste vor der Besichtigung",
+    "Informationen, die Sie für die Besichtigung zusammentragen sollten. Zum Ausdrucken."
+   ],
+   [
+    "rehber.html",
+    "Ratgeberartikel",
+    "Kurze Artikel zur Wahl von Glasbalkon, Isolierglas und Pergola."
+   ]
+  ],
+  "soon_h": "Kataloge und Unterlagen",
+  "soon_p": "Technische Kataloge und Produktunterlagen unserer Lieferanten werden hier veröffentlicht, sobald sie vorliegen. Wenn Sie schon jetzt eine Unterlage benötigen, schreiben Sie uns, dann klären wir gemeinsam, welche."
+ },
+ "COLORS": {
+  "title": "Farbkarte | Çizgi Yapı",
+  "desc": "Eine Auswahl häufig gewählter RAL-Farben für Aluminiumfenster und -türen.",
+  "h1": "Farbkarte",
+  "lead": "Aluminiumprofile werden mittels elektrostatischer Pulverbeschichtung eingefärbt. Unten finden Sie eine Auswahl häufig gewählter RAL-Farben.",
+  "note": "Bildschirmfarben sind nur annähernd und können je nach Gerät und Bildschirmeinstellungen abweichen. Für die endgültige Wahl fordern Sie ein physisches Muster an. Die verfügbaren Farben können je nach Serie und Lieferant variieren.",
+  "swatches": [
+   [
+    "RAL 9016",
+    "Verkehrsweiß",
+    "#F1F0EA"
+   ],
+   [
+    "RAL 9010",
+    "Reinweiß",
+    "#F1ECE1"
+   ],
+   [
+    "RAL 1013",
+    "Perlweiß",
+    "#EAE6CA"
+   ],
+   [
+    "RAL 7035",
+    "Lichtgrau",
+    "#C5C7C4"
+   ],
+   [
+    "RAL 9006",
+    "Weißaluminium",
+    "#A5A8A6"
+   ],
+   [
+    "RAL 9007",
+    "Graualuminium",
+    "#8F8F8C"
+   ],
+   [
+    "RAL 7039",
+    "Quarzgrau",
+    "#6C6960"
+   ],
+   [
+    "RAL 7022",
+    "Umbragrau",
+    "#4C4A44"
+   ],
+   [
+    "RAL 7016",
+    "Anthrazitgrau",
+    "#293133"
+   ],
+   [
+    "RAL 7021",
+    "Schwarzgrau",
+    "#23282B"
+   ],
+   [
+    "RAL 9005",
+    "Tiefschwarz",
+    "#0E0E10"
+   ],
+   [
+    "RAL 8003",
+    "Lehmbraun",
+    "#7E4B26"
+   ],
+   [
+    "RAL 8014",
+    "Sepiabraun",
+    "#49392D"
+   ],
+   [
+    "RAL 8017",
+    "Schokoladenbraun",
+    "#45322E"
+   ],
+   [
+    "RAL 6005",
+    "Moosgrün",
+    "#2F4538"
+   ],
+   [
+    "RAL 5010",
+    "Enzianblau",
+    "#0E518D"
+   ]
+  ]
+ },
+ "SURVEY": {
+  "title": "Checkliste vor der Besichtigung | Çizgi Yapı",
+  "desc": "Informationen, die Sie für die kostenlose Besichtigung zusammentragen sollten.",
+  "h1": "Checkliste vor der Besichtigung",
+  "lead": "Um die Besichtigung zu beschleunigen, halten Sie die folgenden Punkte bereit. Nicht alles ist Pflicht; was Sie haben, genügt.",
+  "sections": [
+   [
+    "Zum Raum",
+    [
+     "Einsatzort: Balkon, Terrasse, Gartenzugang, Gewerbe, Fassade …",
+     "Gebäudeart: Einfamilienhaus, Mehrfamilienhaus, Wohnanlage, Gewerbegebäude",
+     "Stockwerk und Ausrichtung (aus welcher Richtung die Sonne kommt)",
+     "Zustand von Boden und Wänden"
+    ]
+   ],
+   [
+    "Maße und Fotos",
+    [
+     "Ungefähre Maße für Breite, Höhe und Tiefe",
+     "Fotos des Raums aus verschiedenen Blickwinkeln",
+     "Falls vorhanden: Architekturplan oder Grundriss"
+    ]
+   ],
+   [
+    "Ihre Erwartungen",
+    [
+     "Verwendungszweck: Schatten, Windschutz, Nutzung in allen vier Jahreszeiten, Sicherheit, Optik",
+     "Bevorzugte Farbe und Optik",
+     "Grober Budgetrahmen und gewünschter Zeitplan"
+    ]
+   ],
+   [
+    "Infrastruktur und Genehmigungen",
+    [
+     "Stromanschlüsse (falls Motor, Beleuchtung oder Sensor nötig)",
+     "Ob in Mehrfamilienhaus oder Wohnanlage ein Beschluss der Verwaltung nötig ist",
+     "Bekannte kommunale oder baurechtliche Einschränkungen"
+    ]
+   ]
+  ],
+  "notes_h": "Ihre Notizen",
+  "contact": "Wenn Sie bereit sind, rufen Sie {{tel}} an oder schreiben Sie uns bei WhatsApp.",
+  "print_btn": "Drucken"
+ },
+ "GUIDE_INDEX": {
+  "title": "Ratgeber | Çizgi Yapı",
+  "desc": "Glasbalkon oder Wintergarten? Was ist Isolierglas? Worauf ist bei der Wahl einer Pergola zu achten? Kurze Ratgeberartikel.",
+  "h1": "Ratgeber",
+  "lead": "Kurze Artikel, die bei der Wahl des richtigen Systems helfen."
+ },
+ "GUIDES": [
+  {
+   "slug": "cam-balkon-mu-kis-bahcesi-mi",
+   "title": "Glasbalkon oder Wintergarten? So treffen Sie die Entscheidung",
+   "desc": "Die Unterschiede zwischen Glasbalkon und Wintergarten, für wen sich welches eignet und welche Fragen man sich bei der Entscheidung stellen sollte.",
+   "summary": "Beide schließen einen offenen Bereich mit Glas, lösen aber nicht dasselbe Problem.",
+   "read": "4 Min.",
+   "blocks": [
+    [
+     "p",
+     "Sowohl Glasbalkon als auch Wintergarten schließen einen offenen Bereich mit Glas. Der eine soll den Bereich jedoch vor Wind und Regen schützen, der andere ihn in einen ganzjährig genutzten Raum verwandeln. Für die richtige Entscheidung sollten Sie zuerst klären, was Sie lösen möchten."
+    ],
+    [
+     "h2",
+     "Was ist der Hauptunterschied?"
+    ],
+    [
+     "p",
+     "Ein Glasbalkon besteht meist aus rahmenlosen oder schmal profilierten Paneelen aus gehärtetem Glas und bietet in der Regel keine Wärmedämmung. Er hält Wind, Regen, Staub und Außenlärm ab; im Sommer können Sie die Paneele öffnen und den Balkon wieder wie einen offenen Bereich nutzen."
+    ],
+    [
+     "p",
+     "Ein Wintergarten dagegen besteht aus wärmegedämmten Profilen und Isolierglas; auch das Dach ist aus Glas. Weil er gedämmt ist, lässt er sich auch im Winter nutzen; mit ausreichender Heizung und Belüftung funktioniert er wie ein Wohnzimmer oder eine Essecke."
+    ],
+    [
+     "h2",
+     "Was passt zu Ihnen?"
+    ],
+    [
+     "ul",
+     [
+      "Wenn Sie nur vor Wind, Regen und Staub geschützt sein möchten: Glasbalkon (Falt- oder Schiebesystem).",
+      "Wenn Sie den Bereich ganzjährig wie einen Raum nutzen möchten: gedämmter Wintergarten.",
+      "Wenn Schatten und Freiluftgefühl Vorrang haben: Pergola oder Glasdach.",
+      "Wenn Sie die Saison einer Restaurant- oder Caféterrasse verlängern möchten: Guillotine-Glas oder Windschutz."
+     ]
+    ],
+    [
+     "h2",
+     "Fragen für die Entscheidung"
+    ],
+    [
+     "ul",
+     [
+      "Wie ist der Bereich ausgerichtet? Große Glasflächen nach Süden und Westen können sich im Sommer stark aufheizen; hier sind Sonnenschutzglas und Belüftung nötig.",
+      "Können Boden und tragende Konstruktion das System tragen? Das wird bei der Besichtigung geprüft, besonders bei überdachten Systemen.",
+      "Ist im Gebäude oder in der Wohnanlage ein Beschluss der Verwaltung oder eine kommunale bzw. baurechtliche Genehmigung nötig?",
+      "Passen Budget und Erwartungen zusammen? Gedämmte Systeme sind aufwendiger; wenn es Ihnen nur um Schutz geht, kann eine schlichtere Lösung genügen."
+     ]
+    ],
+    [
+     "h2",
+     "Häufige Fehler"
+    ],
+    [
+     "ul",
+     [
+      "Von einem ungedämmten System Komfort in allen vier Jahreszeiten zu erwarten.",
+      "Für den geschlossenen Bereich keine ausreichende Belüftung zu planen.",
+      "Ein Fertigprodukt ohne Aufmaß zu wählen; jedes Gebäude ist anders."
+     ]
+    ],
+    [
+     "p",
+     "Wenn Sie unentschlossen sind, genügen Fotos und grobe Maße: Bei der Besichtigung bewerten wir gemeinsam und empfehlen Ihnen das passende System."
+    ]
+   ],
+   "related": [
+    "kis-bahcesi",
+    "katlanir-cam",
+    "surme-cam"
+   ]
+  },
+  {
+   "slug": "isicam-nedir",
+   "title": "Was ist Isolierglas? Warum ist Doppelverglasung wichtig?",
+   "desc": "Aufbau von Isolierglas, wie es dämmt, Low-E- und Sonnenschutzbeschichtungen und in welchen Systemen es erforderlich ist.",
+   "summary": "Isolierglas ist eine Glaseinheit mit einem abgeschlossenen Zwischenraum zwischen zwei Scheiben, die den Wärmeverlust verringert.",
+   "read": "4 Min.",
+   "blocks": [
+    [
+     "p",
+     "Isolierglas ist eine Glaseinheit aus zwei (manchmal drei) Scheiben, die mit einem abgeschlossenen Zwischenraum verbunden sind. Der Zwischenraum wird mit Luft oder einem Gas wie Argon gefüllt; die Ränder werden mit Abstandhalter und Dichtmasse verschlossen."
+    ],
+    [
+     "h2",
+     "Wie dämmt es?"
+    ],
+    [
+     "p",
+     "Der abgeschlossene Zwischenraum verlangsamt den Wärmeübergang von einer Scheibe zur anderen. Bei Einfachglas geht die Wärme direkt hindurch, bei Isolierglas wirkt dieser Zwischenraum als Puffer. So geht im Winter weniger Wärme von innen verloren und im Sommer dringt weniger Wärme von außen ein."
+    ],
+    [
+     "h2",
+     "Low-E- und Sonnenschutzbeschichtung"
+    ],
+    [
+     "ul",
+     [
+      "Wärmeschutzbeschichtung (Low-E): eine sehr dünne Schicht auf dem Glas, die die Abstrahlung von Wärme über die Glasoberfläche nach außen verringert.",
+      "Sonnenschutzbeschichtung: begrenzt den Eintrag von Sonnenwärme in den Raum. Wird für den Sommerkomfort bei großen sonnenzugewandten Glasflächen bevorzugt."
+     ]
+    ],
+    [
+     "h2",
+     "Angabe der Dicke"
+    ],
+    [
+     "p",
+     "Maße von Isolierglas werden z. B. als „4+16+4“ geschrieben: 4 mm Glas, 16 mm Zwischenraum und wieder 4 mm Glas. Glasdicken und Zwischenraum werden nach Anwendung, Größe und erwarteter Leistung gewählt."
+    ],
+    [
+     "h2",
+     "Was ändert sich beim Kondenswasser?"
+    ],
+    [
+     "p",
+     "Die Innenseite von Isolierglas bleibt wärmer als bei Einfachglas. Das verringert das Risiko von Kondenswasser (Beschlagen) auf dem Glas; Belüftung und Raumfeuchte spielen aber weiterhin eine Rolle."
+    ],
+    [
+     "h2",
+     "In welchen Systemen ist es erforderlich?"
+    ],
+    [
+     "ul",
+     [
+      "In Systemen, bei denen Wärmedämmung erwartet wird, etwa Wintergärten, Fenstern und Türen: erforderlich.",
+      "Bei Fassaden und Glasdächern: wird häufig für Wärmeregulierung und Komfort gewählt.",
+      "Bei Anwendungen im Außenbereich wie Glasbalkon und Windschutz: meist nicht nötig; gehärtetes Glas genügt."
+     ]
+    ],
+    [
+     "p",
+     "Isolierglas besteht nicht nur aus Glas: Auch die Qualität von Profil und Montage bestimmt das Ergebnis. Deshalb müssen Glas und Profil gemeinsam gewählt werden."
+    ]
+   ],
+   "related": [
+    "kapi-pencere",
+    "kis-bahcesi",
+    "cam-kombinasyonlari"
+   ]
+  },
+  {
+   "slug": "pergola-secerken-7-soru",
+   "title": "7 Fragen, die Sie sich bei der Wahl einer Pergola stellen sollten",
+   "desc": "Fragen, die bei der Wahl zwischen Bioklimatischer Pergola, Markisensystem und Glasdach zu stellen sind.",
+   "summary": "Um die richtige Pergola zu wählen, klären Sie zuerst Ihren Nutzungszweck und die örtlichen Bedingungen.",
+   "read": "3 Min.",
+   "blocks": [
+    [
+     "p",
+     "Die Wahl einer Pergola beginnt oft mit der Frage „Welche sieht schöner aus?“, doch die richtige Wahl hängt vom Nutzungszweck und von den örtlichen Bedingungen ab. Die folgenden sieben Fragen erleichtern die Entscheidung."
+    ],
+    [
+     "h2",
+     "1. Wofür möchte ich die Pergola?"
+    ],
+    [
+     "p",
+     "Möchten Sie nur Schatten oder auch Regenschutz? Für Schatten kann ein Markisensystem genügen; wenn Sie es auch bei Regen nutzen möchten, brauchen Sie ein System mit festem Dach."
+    ],
+    [
+     "h2",
+     "2. Werde ich sie bei Regen nutzen?"
+    ],
+    [
+     "p",
+     "Markisenstoff schützt vor leichtem Regen, ist aber nicht für Dauerregen ausgelegt. Eine Bioklimatische Pergola mit verstellbaren Aluminiumlamellen oder ein Glasdach ist bei Regen die sicherere Lösung."
+    ],
+    [
+     "h2",
+     "3. Wie sind die Wind- und Schneeverhältnisse in der Region?"
+    ],
+    [
+     "p",
+     "Wind- und Schneelasten wirken sich direkt auf Stützen, Dach und Anschlussdetails aus. Diese Berechnungen sollten in der Planungsphase erfolgen, und das System sollte entsprechend gewählt werden."
+    ],
+    [
+     "h2",
+     "4. Wird sie an die Wand angebaut oder freistehend?"
+    ],
+    [
+     "p",
+     "Ein an die Wand angebautes System benötigt weniger Stützen; ein freistehendes eignet sich für offene Bereiche wie Garten oder Innenhof. Die Tragfähigkeit der Wand wird bei der Besichtigung geprüft."
+    ],
+    [
+     "h2",
+     "5. Brauche ich Strom und Beleuchtung?"
+    ],
+    [
+     "p",
+     "Zusatzausstattungen wie Motor, Sensor, LED-Beleuchtung und Heizstrahler benötigen eine Stromleitung. Wenn die Anschlusspunkte vor der Montage festgelegt werden, wird das Ergebnis sauberer."
+    ],
+    [
+     "h2",
+     "6. Möchte ich die Seiten schließen?"
+    ],
+    [
+     "p",
+     "Gegen Wind und Kälte lassen sich an den Seiten Guillotine-Glas, ZIP-Screens oder Festverglasung ergänzen. Wer diesen Bedarf von Anfang an mitdenkt, wählt die tragende Konstruktion richtig."
+    ],
+    [
+     "h2",
+     "7. Habe ich an Genehmigung und Wartung gedacht?"
+    ],
+    [
+     "p",
+     "In Mehrfamilienhäusern oder Wohnanlagen können ein Beschluss der Verwaltung sowie kommunale und baurechtliche Vorschriften erforderlich sein. Bei der Wartung sind bei motorisierten Systemen regelmäßige Kontrollen und bei Markisensystemen die Reinigung des Stoffs wichtig."
+    ],
+    [
+     "h2",
+     "Kurzer Vergleich"
+    ],
+    [
+     "table",
+     [
+      [
+       "System",
+       "Stärke",
+       "Zu beachten"
+      ],
+      [
+       "Bioklimatische Pergola",
+       "Schatten- und Regenschutz durch verstellbare Lamellen",
+       "Erfordert Strom- und Stützenanschluss"
+      ],
+      [
+       "Markisensystem",
+       "Leichte Konstruktion, schnelle Montage",
+       "Nicht für Dauerregen und Schnee geeignet"
+      ],
+      [
+       "Glasdach",
+       "Tageslicht und vollständiger Dachschutz",
+       "Sonnenschutz und Belüftung müssen eingeplant werden"
+      ],
+      [
+       "Einfahrbares Glasdach",
+       "Dieselbe Fläche sowohl offen als auch geschlossen nutzen; großes, hohes Raumvolumen",
+       "Erfordert Schieneninfrastruktur und eine eigene statische Planung"
+      ]
+     ]
+    ]
+   ],
+   "related": [
+    "bioklimatik-pergola",
+    "tenteli-sistemler",
+    "cam-tavan"
+   ]
+  }
+ ],
+ "PRODUCTS": {
+  "kis-bahcesi": {
+   "group": "teras",
+   "title": "Wintergarten-Systeme",
+   "nav": "Wintergarten",
+   "short": "Wärmegedämmter, verglaster Wohnraum, der in allen vier Jahreszeiten nutzbar ist.",
+   "lead": "Wir verwandeln Ihre Terrasse, Ihren Gartenzugang oder Ihren Balkon in einen hellen Raum, den Sie an jedem Tag des Jahres nutzen können.",
+   "meta": "Wintergarten-Systeme mit wärmegedämmten Aluminiumprofilen und Isolierglas in Süleymanpaşa, Tekirdağ. Kostenlose Besichtigung: {{tel}}",
+   "what": [
+    "Ein Wintergarten ist ein Wohnraum, der mit wärmegedämmten Aluminiumprofilen und Isolierglas geschlossen ist und dessen Wände und Dach aus Glas bestehen. Er schützt vor Regen, Wind und Kälte und lässt zugleich natürliches Licht herein; er kann als Wohnzimmer, Essecke, Arbeitsbereich oder Pflanzenraum genutzt werden.",
+    "Jedes Gebäude unterscheidet sich in Maßen, Ausrichtung und der Wand, an die angebaut wird. Deshalb pressen wir das System nicht in eine Standardform; anhand der bei der Besichtigung aufgenommenen Maße planen wir Dachneigung, Glasart, Öffnungsflügel und Belüftung gemeinsam."
+   ],
+   "features": [
+    "Auch im Winter nutzbarer Raum dank wärmegedämmter Aluminiumprofile und Isolierglas",
+    "Geneigtes Glasdach mit Entwässerung für kontrollierte Ableitung des Regenwassers",
+    "Natürliche Belüftung durch Öffnungsfenster und Dachflügel",
+    "Weniger Aufheizung im Sommer durch Sonnenschutzglas, Rollo oder Vorhang",
+    "Anbindung an Garten und Haus über Tür-, Schiebe- oder Faltflügel",
+    "Maßanfertigung; passend zur vorhandenen Fassade und Gartengestaltung"
+   ],
+   "uses": [
+    "Terrassen von Wohnhäusern",
+    "Gartenzugänge",
+    "Erweiterungsflächen für Cafés und Restaurants",
+    "Aufenthaltsbereiche in Hotels und Pensionen",
+    "Pausenbereiche in Büros und Betrieben"
+   ],
+   "options": [
+    [
+     "Profil",
+     "Wärmegedämmte Aluminiumserien (mit Polyamid-Trennsteg)"
+    ],
+    [
+     "Glas",
+     "Zweifachverglasung (Isolierglas); auf dem Dach Verbund- oder gehärtetes Glas, mit Wärme- und Sonnenschutzoptionen"
+    ],
+    [
+     "Farbe",
+     "Elektrostatische Pulverbeschichtung; Auswahl aus der Farbkarte"
+    ],
+    [
+     "Zubehör",
+     "Motorisiertes Dachfenster, Rollo oder Vorhang, Regensensor, Beleuchtung"
+    ]
+   ],
+   "notes": [
+    "Dachneigung, Schnee- und Windlast werden in der Planungsphase berechnet; bei der Besichtigung werden die Anschlusspunkte am Gebäude geprüft.",
+    "An sonnenzugewandten Fassaden müssen Belüftung und Sonnenschutz von Anfang an eingeplant werden; sonst kann sich der Innenraum im Sommer aufheizen.",
+    "In Mehrfamilienhäusern und Wohnanlagen können ein Beschluss der Verwaltung und kommunale Vorschriften die Art des Systems bestimmen; das klären wir gemeinsam bei der Besichtigung."
+   ],
+   "faq": [
+    [
+     "Ist ein Wintergarten dasselbe wie ein Glasbalkon?",
+     "Nein. Ein Glasbalkon schützt meist mit rahmenlosen, ungedämmten Glasscheiben vor Wind und Regen. Ein Wintergarten dagegen wird mit gedämmten Profilen und Isolierglas gebaut, auch sein Dach ist aus Glas; er ist für die Nutzung in allen vier Jahreszeiten gedacht."
+    ],
+    [
+     "Kann man einen Wintergarten im Winter heizen?",
+     "Mit einem wärmegedämmten System sinkt der Heizbedarf. Die Heizlösung (Fußbodenheizung, Klimaanlage usw.) wird dennoch je nach Größe und Ausrichtung des Raums gesondert geplant."
+    ],
+    [
+     "Wird er im Sommer sehr heiß?",
+     "Sonnenschutzglas, Rollos und Öffnungsflügel verringern die Aufheizung. Diese Optionen legen wir bei der Besichtigung gemeinsam je nach Ausrichtung fest."
+    ]
+   ],
+   "related": [
+    "cam-tavan",
+    "surme-cam",
+    "cam-kombinasyonlari"
+   ],
+   "slug": "kis-bahcesi"
+  },
+  "katlanir-cam": {
+   "group": "teras",
+   "title": "Faltglas- und Falttür-Systeme",
+   "nav": "Faltglas",
+   "short": "Nebeneinander faltende Glaspaneele, die Balkon und Terrasse öffnen und schließen.",
+   "lead": "Geöffnet gehört Ihnen die ganze Aussicht, geschlossen bleiben Wind und Regen draußen.",
+   "meta": "Faltglas (Glasbalkon) und Falttür-Systeme für Balkon und Terrasse in Tekirdağ. Kostenlose Besichtigung: {{tel}}",
+   "what": [
+    "Bei Falt-Systemen sind die Glaspaneele oben und unten an Schienen geführt, durch Scharniere miteinander verbunden und falten sich beim Öffnen nebeneinander in einer Ecke zusammen. Bei rahmenlosen Glasbalkonen bleibt der Blick dank schmaler Profile ungestört; bei der gerahmten Falttür können wärmegedämmte Profile eingesetzt werden.",
+    "Es ist eine praktische Lösung, wenn Sie Balkon, Terrasse oder die Außenbereiche von Café und Restaurant je nach Jahreszeit öffnen und schließen möchten. Rahmenlose Glasbalkonsysteme bieten in der Regel keine Wärmedämmung; sie schützen vor Wind, Regen, Staub und Lärm."
+   ],
+   "features": [
+    "Im geöffneten Zustand eine breite, ununterbrochene Öffnung",
+    "Beim Öffnen werden die Paneele nebeneinander gestapelt und beanspruchen wenig Platz",
+    "Sichere Nutzung mit gehärtetem Glas (bei rahmenlosen Systemen meist 8 oder 10 mm)",
+    "Schmale Profile, schlichte und elegante Optik",
+    "Weniger Wind- und Staubdurchlass durch Dichtungs- und Schlossoptionen",
+    "Klares, rauchgraues oder bronzefarbenes Glas"
+   ],
+   "uses": [
+    "Balkone von Wohnhäusern",
+    "Terrassen und Dachgeschosse",
+    "Außenbereiche von Cafés und Restaurants",
+    "Hotelterrassen und Poolbereiche",
+    "Terrassen von Betrieben"
+   ],
+   "options": [
+    [
+     "System",
+     "Rahmenloser Glasbalkon oder Falttür mit Aluminiumrahmen"
+    ],
+    [
+     "Glas",
+     "Gehärtetes Glas (klar, rauchgrau, bronze); bei gerahmten Systemen auch Isolierglas"
+    ],
+    [
+     "Farbe",
+     "Elektrostatische Pulverbeschichtung für Aluminiumprofile"
+    ],
+    [
+     "Zubehör",
+     "Optionen für Schloss, Griff, Bodenschwelle und Dichtung"
+    ]
+   ],
+   "notes": [
+    "Rahmenlose Systeme bieten keine Wärmedämmung; wenn Dämmung für Sie Priorität hat, sprechen wir über eine gerahmte Lösung mit Isolierglas.",
+    "In Mehrfamilienhäusern können für Glasbalkone ein Beschluss der Verwaltung und kommunale Vorschriften greifen.",
+    "Der Stapelbereich der Paneele und die Nutzung des Raums werden bei der Besichtigung gemeinsam geplant."
+   ],
+   "faq": [
+    [
+     "Heizt ein Glasbalkon den Balkon auf?",
+     "Ein rahmenloser Glasbalkon bietet keine Wärmedämmung; er hält Wind und Regen ab und macht den Raum dadurch etwas komfortabler. Für höhere Dämmung wird ein gerahmtes System mit Isolierglas empfohlen."
+    ],
+    [
+     "Lassen sich die Paneele leicht öffnen?",
+     "Ja. Die Paneele laufen auf Schienen und werden von Hand geöffnet und gefaltet. Bei großen Maßen werden Gewicht und Schienentyp projektbezogen gewählt."
+    ],
+    [
+     "Wie wird er gereinigt?",
+     "Die Paneele lassen sich öffnen und falten, sodass beide Seiten gereinigt werden können. Für Schiene und Dichtung genügen eine trockene Bürste und ein feuchtes Tuch."
+    ]
+   ],
+   "related": [
+    "surme-cam",
+    "cam-korkuluk",
+    "ruzgarlik"
+   ],
+   "slug": "katlanir-cam"
+  },
+  "surme-cam": {
+   "group": "teras",
+   "title": "Schiebeglas-Systeme",
+   "nav": "Schiebeglas",
+   "short": "Platzsparende Glasflügel, die auf Schienen zur Seite gleiten.",
+   "lead": "Eine schlichte und zugleich robuste Lösung für Balkon-, Terrassen- und Fassadenöffnungen.",
+   "meta": "Schiebeglas-Systeme in Tekirdağ: gerahmte Lösungen mit Isolierglas und rahmenlose Schiebeglas-Lösungen. Kostenlose Besichtigung: {{tel}}",
+   "what": [
+    "Bei Schiebesystemen gleiten die Glasflügel auf unteren und oberen Schienen zur Seite; zum Öffnen und Schließen wird kein zusätzlicher Platz benötigt. Sie werden bei schmalen Balkonen, an Gartenzugängen und bei breiten Fassadenöffnungen bevorzugt.",
+    "Bei gerahmten Schiebesystemen können Isolierglas und wärmegedämmte Profile eingesetzt werden. Rahmenlose Schiebeglas-Lösungen werden eher zum Schließen von Balkonen und Terrassen gewählt, um Schutz ohne Beeinträchtigung der Sicht zu bieten."
+   ],
+   "features": [
+    "Beansprucht beim Öffnen keinen Platz; für schmale Bereiche geeignet",
+    "Optionen mit zwei, drei oder mehr Schienen",
+    "Ausführung mit gerahmtem Isolierglas oder rahmenlosem gehärtetem Glas",
+    "Große Glasflächen und schmale Profile",
+    "Dichtheit durch Dichtungs- und Schlossoptionen",
+    "Leichte Bedienung auch bei großen und schweren Flügeln durch Hebe-Schiebe-Systeme"
+   ],
+   "uses": [
+    "Schließen von Balkonen und Terrassen",
+    "Eingangstüren zum Garten",
+    "Wohnzimmer- und Küchenöffnungen",
+    "Fassaden von Cafés und Restaurants",
+    "Eingänge von Büros und Betrieben"
+   ],
+   "options": [
+    [
+     "System",
+     "Wärmegedämmtes oder ungedämmtes Profil; rahmenloses Schiebeglas"
+    ],
+    [
+     "Glas",
+     "Gehärtetes Glas, Verbundglas oder Isolierglas"
+    ],
+    [
+     "Flügelanordnung",
+     "Zwei, drei oder mehr Schienen; Hebe-Schiebe-Option"
+    ],
+    [
+     "Zubehör",
+     "Griff, Schloss, Insektenschutz; Farbwahl mit elektrostatischer Pulverbeschichtung"
+    ]
+   ],
+   "notes": [
+    "Mit steigendem Flügelgewicht ändern sich Schienen- und Rollentyp; bei großen Maßen können wir ein Hebe-Schiebe-System empfehlen.",
+    "Schienen sammeln mit der Zeit Staub; regelmäßiges Reinigen genügt für leichtgängige Bewegung.",
+    "Wenn Dämmung für Sie Priorität hat, müssen Glas und Profil je nach Ausrichtung gewählt werden."
+   ],
+   "faq": [
+    [
+     "Wie wählt man zwischen Schiebe- und Faltsystem?",
+     "Wenn eine vollständige Öffnung und der Ausblick Vorrang haben, ist meist ein Faltsystem geeigneter; bei einfacher Bedienung und Dämmung als Priorität eher ein Schiebesystem. Wir entscheiden gemeinsam, nachdem wir den Raum gesehen haben."
+    ],
+    [
+     "Kann ein Insektenschutz angebracht werden?",
+     "Bei gerahmten Schiebesystemen kann je nach Serie ein Insektenschutz angebracht werden."
+    ],
+    [
+     "Wie breit dürfen die Flügel sein?",
+     "Das hängt von der Wahl von Glas und Profil ab; bei der Besichtigung legen wir die Grenze gemeinsam fest, nachdem wir Maß und Einsatzort gesehen haben."
+    ]
+   ],
+   "related": [
+    "katlanir-cam",
+    "kapi-pencere",
+    "cam-kombinasyonlari"
+   ],
+   "slug": "surme-cam"
+  },
+  "cam-korkuluk": {
+   "group": "teras",
+   "title": "Glasgeländer-Systeme",
+   "nav": "Glasgeländer",
+   "short": "Sichere, transparente und zeitlose Geländer für Balkon, Treppe und Terrasse.",
+   "lead": "Geländer aus Verbundglas, die Sicherheit bieten, ohne die Aussicht zu verstellen.",
+   "meta": "Verbundglas-Geländersysteme in Tekirdağ: Balkon, Terrasse und Treppe. Mit Einbauprofil, Klemmhaltern und Punkthaltern. Kostenlose Besichtigung: {{tel}}",
+   "what": [
+    "Ein Glasgeländer entsteht durch die Montage von Paneelen aus gehärtetem Verbundglas mit Befestigungselementen aus Edelstahl oder Aluminium, die am Boden oder an der Kante befestigt sind. Der Verbundaufbau sorgt dafür, dass die Bruchstücke auch bei Glasbruch an der Folie haften bleiben.",
+    "Es wird auf Balkonen, Terrassen, Treppen, Galerieöffnungen und rund um Pools eingesetzt. Mit Einbauprofil, Klemmhaltern oder Punkthaltern lassen sich unterschiedliche architektonische Erscheinungsbilder erzielen."
+   ],
+   "features": [
+    "Sicherheit durch gehärtetes Verbundglas",
+    "Ungestörter Ausblick und luftige Optik",
+    "Optionen: eingelassenes Bodenprofil, Klemmhalter oder Punkthalter",
+    "Handlauf aus Edelstahl oder Aluminium wählbar",
+    "Klares, mattiertes oder getöntes Glas",
+    "Langlebige, für den Außenbereich geeignete Materialien"
+   ],
+   "uses": [
+    "Balkone und Terrassen",
+    "Innentreppen und Galerieöffnungen",
+    "Rund um Pool und Garten",
+    "Terrassen von Cafés, Hotels und Büros",
+    "Dachterrassen"
+   ],
+   "options": [
+    [
+     "Befestigung",
+     "Mit Bodenprofil (eingelassen), Klemmhaltern oder Punkthaltern"
+    ],
+    [
+     "Glas",
+     "Gehärtetes Verbundglas; Dicke nach Last und Höhe festgelegt; klar, mattiert oder rauchgrau"
+    ],
+    [
+     "Handlauf",
+     "Edelstahl oder Aluminium; mit oder ohne Handlauf"
+    ],
+    [
+     "Oberfläche",
+     "Gebürsteter oder polierter Edelstahl; lackiertes Aluminium"
+    ]
+   ],
+   "notes": [
+    "Geländerhöhe und Lastannahmen müssen den Vorschriften entsprechen; Berechnung und Glasdicke werden projektbezogen festgelegt.",
+    "Der Boden oder die Kante, an der befestigt wird, muss tragfähig sein; das wird bei der Besichtigung geprüft.",
+    "In feuchter, salzhaltiger Umgebung wie am Meer muss die Edelstahlgüte gesondert gewählt werden."
+   ],
+   "faq": [
+    [
+     "Was passiert, wenn ein Glasgeländer bricht?",
+     "Bei Verbundglas hält die Folie zwischen den beiden Scheiben die Bruchstücke auch bei Bruch an Ort und Stelle. Deshalb wird bei Geländern gehärtetes Verbundglas bevorzugt."
+    ],
+    [
+     "Ist die Pflege aufwendig?",
+     "Wasser und Glasreiniger genügen. Gelegentliches Abwischen der Edelstahlteile mit einem feuchten Tuch verlängert die Lebensdauer."
+    ],
+    [
+     "Ist ein Handlauf Pflicht?",
+     "Das hängt vom Einsatzort und von den Vorschriften ab. Ein Handlauf bietet Sicherheit und Griffkomfort; wir entscheiden gemeinsam bei der Besichtigung."
+    ]
+   ],
+   "related": [
+    "katlanir-cam",
+    "ruzgarlik",
+    "cam-kombinasyonlari"
+   ],
+   "slug": "cam-korkuluk"
+  },
+  "ruzgarlik": {
+   "group": "teras",
+   "title": "Windschutz-Glassysteme",
+   "nav": "Windschutz",
+   "short": "Glaspaneele, die den Wind an Cafés, Restaurants und Pools abhalten.",
+   "lead": "Eine transparente Barriere, die im Freien die Aussicht erhält und den Wind abhält.",
+   "meta": "Windschutz-Glassysteme aus gehärtetem Glas für Cafés, Restaurants und Poolbereiche in Tekirdağ. Kostenlose Besichtigung: {{tel}}",
+   "what": [
+    "Windschutzsysteme sind eine meist rahmenlose Schutzlinie, die entsteht, indem gehärtete Glaspaneele am Boden oder an der Wand befestigt werden. In Sitzbereichen im Freien verringern sie Wind, Staub und die Ausbreitung von Lärm, ohne die Sicht zu verstellen.",
+    "Es gibt feste Paneele, Schiebe- oder Faltausführungen und transportable (bewegliche) Lösungen. Die Auswahl richtet sich nach der Nutzung des Raums und dem Bodenaufbau."
+   ],
+   "features": [
+    "Rahmenlose, transparente Optik",
+    "Sichere Nutzung dank gehärtetem Glas",
+    "Edelstahlfuß oder Profilbefestigung",
+    "Feste, Schiebe- oder Faltausführung",
+    "Schnelle Montage, anpassbar an den vorhandenen Boden",
+    "Verlängert die Nutzungsdauer des Außenbereichs in Cafés und Restaurants"
+   ],
+   "uses": [
+    "Terrassen von Cafés und Restaurants",
+    "Rund um Pool und Garten",
+    "Hotel- und Strandanlagen",
+    "Balkone und Dachterrassen",
+    "Warte- und Freiluftbereiche"
+   ],
+   "options": [
+    [
+     "Befestigung",
+     "Bodenbefestigter Fuß, eingelassenes Profil oder Wandbefestigung"
+    ],
+    [
+     "Glas",
+     "Gehärtet; klar, rauchgrau oder mit mattiertem Streifen"
+    ],
+    [
+     "Bewegung",
+     "Feststehend, schiebend oder faltend"
+    ],
+    [
+     "Oberfläche",
+     "Befestigungselemente aus gebürstetem oder poliertem Edelstahl"
+    ]
+   ],
+   "notes": [
+    "In Regionen mit hoher Windlast werden Glasdicke und Befestigungsdetail projektbezogen festgelegt.",
+    "Der Bodenaufbau (Beton, Holzdeck, Fliesen) beeinflusst die Befestigungsart; das wird bei der Besichtigung geprüft.",
+    "In Cafés und Restaurants müssen Laufwege, Notausgänge und Genehmigungsvoraussetzungen zusätzlich geprüft werden."
+   ],
+   "faq": [
+    [
+     "Wie hoch darf ein Windschutzglas sein?",
+     "Es wird meist so gewählt, dass es über die Höhe hinausreicht, in der sitzende Personen geschützt werden. Die genaue Höhe richtet sich nach Windrichtung und Raum."
+    ],
+    [
+     "Kann es im Winter genutzt werden?",
+     "Es hält den Wind ab, schafft aber keinen vollständig geschlossenen Raum. Für die Nutzung in allen vier Jahreszeiten sind Guillotine-Glas oder Wintergarten-Systeme besser geeignet."
+    ],
+    [
+     "Besteht die Gefahr, dass das Glas bricht?",
+     "Gehärtetes Glas ist wesentlich widerstandsfähiger als normales Glas und zerfällt bei Bruch in kleine, nicht scharfkantige Stücke."
+    ]
+   ],
+   "related": [
+    "giyotin-cam",
+    "katlanir-cam",
+    "cam-korkuluk"
+   ],
+   "slug": "ruzgarlik"
+  },
+  "bioklimatik-pergola": {
+   "group": "pergola",
+   "title": "Bioklimatische Pergola-Systeme",
+   "nav": "Bioklimatische Pergola",
+   "short": "Pergola mit motorisiertem Dach aus öffnenden und schließenden Aluminiumlamellen.",
+   "lead": "Regulieren Sie Sonne, Schatten und Belüftung mit einer einzigen Fernbedienung.",
+   "meta": "Motorisierte bioklimatische Pergola in Tekirdağ: Dach aus öffnenden und schließenden Aluminiumlamellen, Optionen für Sensor und LED-Beleuchtung. Kostenlose Besichtigung: {{tel}}",
+   "what": [
+    "Das Dach einer bioklimatischen Pergola besteht aus drehbaren Aluminiumlamellen. Bei geöffneten Lamellen entsteht ein schattiger, luftiger Bereich, bei geschlossenen ein vor Regen geschützter Raum. Das Wasser auf dem Dach wird über verdeckte Rinnen durch das Innere der Stützen abgeleitet.",
+    "Sie ermöglicht die Nutzung von Terrassen, Gärten und Außenbereichen von Betrieben über den größten Teil des Jahres. Mit Zusatzausstattungen wie Regen- und Windsensor, LED-Beleuchtung, Seitenscreens und Heizstrahler lässt sie sich erweitern."
+   ],
+   "features": [
+    "Motorisch verstellbarer Lamellenwinkel",
+    "Im geschlossenen Zustand ein vor Regen geschütztes Dach",
+    "Wasserableitung über verdeckte Rinne",
+    "Regen- und Windsensor, Option mit Fernbedienung",
+    "LED-Beleuchtung und Heizstrahler als Zusatzausstattung",
+    "Seiten lassen sich mit Seitenglas, ZIP-Screens oder Guillotine-Glas schließen"
+   ],
+   "uses": [
+    "Terrassen von Villen und Gärten",
+    "Cafés, Restaurants und Bars",
+    "Hotels und Poolbereiche",
+    "Innenhöfe von Betrieben",
+    "Dachterrassen"
+   ],
+   "options": [
+    [
+     "Konstruktion",
+     "An die Wand angebaut oder freistehend (vier Stützen)"
+    ],
+    [
+     "Dach",
+     "Motorisierte, öffnende und schließende Aluminiumlamellen"
+    ],
+    [
+     "Farbe",
+     "Elektrostatische Pulverbeschichtung; Auswahl aus der Farbkarte"
+    ],
+    [
+     "Zusatzausstattung",
+     "Sensor, LED, Heizstrahler, Seitenscreen oder -glas, intelligente Steuerung"
+    ]
+   ],
+   "notes": [
+    "Anschlüsse von Stützen und Fundament werden je nach Tragfähigkeit des Bodens geplant.",
+    "Wo die Schneelast hoch ist, werden statische Berechnung und Lamellentyp entsprechend gewählt.",
+    "Für die elektrische Infrastruktur (Motor, Sensor, Beleuchtung) sollten die Anschlusspunkte vor der Montage festgelegt werden.",
+    "In Mehrfamilienhäusern und Wohnanlagen müssen Beschluss der Verwaltung und kommunale Vorschriften geprüft werden."
+   ],
+   "faq": [
+    [
+     "Lassen die Lamellen bei vollständigem Schließen Wasser durch?",
+     "Bei richtigem Aufmaß und richtiger Montage greifen die Lamellen in geschlossener Stellung ineinander; das Wasser wird über die verdeckte Rinne abgeleitet."
+    ],
+    [
+     "Was passiert bei Stromausfall?",
+     "Je nach Modell sind manuelles Öffnen und Schließen oder Optionen mit Akku möglich; wir besprechen das bei der Besichtigung."
+    ],
+    [
+     "Kann man die Pergola im Winter nutzen?",
+     "In geschlossener Stellung schützt sie vor Regen; mit Heizstrahler und seitlichem Verschluss verlängert sich die Nutzungssaison. Für einen voll gedämmten geschlossenen Raum ist ein Wintergarten besser geeignet."
+    ]
+   ],
+   "related": [
+    "tenteli-sistemler",
+    "cam-tavan",
+    "giyotin-cam"
+   ],
+   "slug": "bioklimatik-pergola"
+  },
+  "cam-tavan": {
+   "group": "pergola",
+   "title": "Glasdach-Systeme",
+   "nav": "Glasdach",
+   "short": "Feststehendes oder motorisch verschiebbares Glasdach; ein geschützter Bereich voller Tageslicht.",
+   "lead": "Ein Glasdach, das Terrassen, Innenhöfe und Betriebsflächen mit Tageslicht versorgt und vor Regen schützt.",
+   "meta": "Feststehende und motorisch verschiebbare Glasdach-Systeme in Tekirdağ: Optionen mit Verbund- und Isolierglas. Kostenlose Besichtigung: {{tel}}",
+   "what": [
+    "Glasdach-Systeme bestehen aus Verbund- oder Isolierglas-Paneelen, die auf Aluminium-Tragkonstruktionen aufliegen. Bei feststehenden Ausführungen wird der Bereich durch ein vollständig geschlossenes Dach geschützt; bei motorisch verschiebbaren Ausführungen bewegen sich die Glaspaneele und öffnen einen Teil des Daches.",
+    "Mit Sonnenschutzglas und Optionen für Rollo oder Vorhang werden Tageslicht und Aufheizung ausbalanciert. Dachneigung und Entwässerung werden in der Planungsphase so geplant, dass sich kein Wasser ansammelt."
+   ],
+   "features": [
+    "Von Tageslicht erhellter Bereich mit offener Optik",
+    "Feststehende oder motorisch verschiebbare Ausführung",
+    "Optionen mit Verbund- oder Isolierglas",
+    "Kontrolle der Aufheizung durch Sonnenschutzglas und Vorhang",
+    "Wasserableitung durch geneigte Konstruktion und Entwässerung",
+    "Regensensor und Fernbedienung bei motorisierten Systemen als Option"
+   ],
+   "uses": [
+    "Terrassen und Innenhöfe",
+    "Innenhöfe von Restaurants und Cafés",
+    "Läden und Einkaufsbereiche",
+    "Hotellobbys und Atrien",
+    "Erweiterungen von Wohnhäusern"
+   ],
+   "options": [
+    [
+     "Glas",
+     "Gehärtetes Verbundglas oder Isolierglas; Optionen mit Sonnenschutz und Tönung"
+    ],
+    [
+     "Bewegung",
+     "Feststehende oder motorisch verschiebbare Paneele"
+    ],
+    [
+     "Tragkonstruktion",
+     "Aluminiumträger und -stützen; bei Bedarf Stahlunterstützung"
+    ],
+    [
+     "Zusatzausstattung",
+     "Rollo oder Vorhang, Regensensor, Beleuchtung"
+    ]
+   ],
+   "notes": [
+    "Bei Glas, das über Kopf eingesetzt wird, wird aus Sicherheitsgründen Verbundglas bevorzugt; die Wahl wird im Projekt festgelegt.",
+    "Dachneigung, Schneelast und Tragsystem werden projektbezogen festgelegt.",
+    "Um die Aufheizung im Sommer zu verringern, werden Sonnenschutzglas und Beschattung empfohlen."
+   ],
+   "faq": [
+    [
+     "Wird ein Glasdach im Sommer sehr heiß?",
+     "Mit Sonnenschutzglas, Rollo oder Vorhang und öffnbaren Bereichen wird die Aufheizung deutlich verringert."
+    ],
+    [
+     "Ist es bei Regen laut?",
+     "Bei Glasdächern kann Regen hörbar sein. Zweifachverglasung oder Verbundglas mit Akustikfolie verringern das Geräusch."
+    ],
+    [
+     "Wie wird es gepflegt?",
+     "Es genügt, das Glas einige Male im Jahr mit Wasser und Glasreiniger zu waschen. Bei motorisierten Systemen wird eine regelmäßige Wartung zur Kontrolle von Schiene und Motor empfohlen."
+    ]
+   ],
+   "related": [
+    "acilir-kapanir-cam-cati",
+    "kis-bahcesi",
+    "cam-kombinasyonlari"
+   ],
+   "slug": "cam-tavan"
+  },
+  "acilir-kapanir-cam-cati": {
+   "group": "pergola",
+   "title": "Einfahrbares gebogenes Glasdach (teleskopisch)",
+   "nav": "Einfahrbares Glasdach",
+   "short": "Auf Schienen gleitende Glasmodule in Bogenform: offen eine Terrasse, geschlossen ein geschlossener Saal.",
+   "lead": "Nutzen Sie Restaurantterrasse und Innenhof mit auf Schienen gleitenden Glasmodulen in Bogenform, wann immer Sie möchten, offen oder geschlossen.",
+   "meta": "Einfahrbare (teleskopische) gebogene Glasdach-Systeme in Tekirdağ: auf Schienen laufende, ineinander gleitende Glasmodule aus Aluminium in Bogenform; Bedienung von Hand oder motorisch; Anwendungen für Restaurants, Terrassen und Pools. Kostenlose Besichtigung: {{tel}}",
+   "what": [
+    "Ein einfahrbares (teleskopisches) gebogenes Glasdach besteht aus bogenförmigen Glasmodulen unterschiedlicher Breite. Die Module gleiten auf Schienen im Boden: Beim Öffnen schieben sie sich ineinander und sammeln sich an einem Ende, beim Schließen fahren sie nach vorn aus und überdecken den Raum von Anfang bis Ende. So lässt sich das System vollständig geschlossen, teilweise geöffnet oder vollständig geöffnet nutzen. Die Module bestehen aus Aluminiumprofil und Glas; das Modul am Ende hat eine verglaste Front und eine Tür.",
+    "Es eignet sich für Betreiber von Restaurants, Cafés und Hotels sowie Villenbesitzer, die die Terrasse im Sommer als Freiluftbereich und im Winter als geschlossenen, vor Wind und Regen geschützten Saal nutzen möchten. Der Unterschied zu einem feststehenden gebogenen Glasdach ist, dass Sie den Raum je nach Jahreszeit und Wetter verändern können; dafür sind eine Schieneninfrastruktur, wartungsbedürftige bewegliche Teile und ein speziellerer Entwurf erforderlich."
+   ],
+   "states_h": "Geschlossene und offene Stellung",
+   "states": [
+    [
+     "kapali",
+     "Geschlossene Stellung"
+    ],
+    [
+     "acik",
+     "Offene Stellung"
+    ]
+   ],
+   "features": [
+    "Vollständig geschlossen, teilweise geöffnet oder vollständig offen nutzbar; der Raum passt sich dem Wetter an",
+    "Auf Schienen gleitende, ineinander greifende Glasmodule in Bogenform",
+    "Optionen für Bedienung von Hand oder motorisch (mit Fernbedienung)",
+    "Geschlossen ein vor Wind und Regen geschützter Saal, geöffnet vollständig im Freien",
+    "Aluminiumprofil; Farbwahl mit elektrostatischer Pulverbeschichtung",
+    "Verglaste Front und zweiflügelige Glastür im Modul am Ende"
+   ],
+   "uses": [
+    "Terrassen von Restaurants und Cafés",
+    "Innenhöfe von Hotels und Anlagen",
+    "Umgebung von Pool und Spa",
+    "Terrassen von Villen und Wohnhäusern",
+    "Dachterrassen"
+   ],
+   "options": [
+    [
+     "Anzahl der Module",
+     "Je nach Fläche und Spannweite zwei, drei oder mehr Module; die Module werden in unterschiedlichen Breiten gefertigt"
+    ],
+    [
+     "Bedienung",
+     "Von Hand geschoben oder mit Elektromotor; bei motorisierter Ausführung mit Fernbedienung und optionalem Wind- und Regensensor"
+    ],
+    [
+     "Schienen",
+     "Aufliegende oder im Boden eingelassene Schienen; Schienenverlauf und Wasserableitung werden je nach Bodenaufbau geplant"
+    ],
+    [
+     "Glas",
+     "Gehärtetes Verbundglas oder Isolierglas; Glas in ebenen Segmenten (facettiert); Optionen mit Sonnenschutz und Tönung"
+    ],
+    [
+     "Front und Tür",
+     "Feststehende Glasfront und Glastür mit Scharnieren oder als Schiebetür im Modul am Ende"
+    ]
+   ],
+   "notes": [
+    "Bei Schnee, Eis oder starkem Wind wird das System nicht bewegt; in diesen Zeiten bleibt es geschlossen und verriegelt.",
+    "Entlang der Linie, auf der sich das System öffnet und schließt, dürfen keine Hindernisse sein; Schienenverlauf, Bodengefälle und Wasserableitung werden bei der Besichtigung geprüft.",
+    "Schnee- und Windlast sowie Schienen- und Bodenanschlüsse werden in der Planungsphase berechnet; bei Anwendungen auf einem Gebäude wird zusätzlich geprüft, ob die Decke die zusätzliche Last tragen kann.",
+    "Große verglaste Volumen können sich im Sommer im geschlossenen Zustand aufheizen; Sonnenschutzglas und öffnbare Bereiche müssen von Anfang an eingeplant werden."
+   ],
+   "faq": [
+    [
+     "Wie funktioniert ein einfahrbares Glasdach?",
+     "Die in unterschiedlichen Breiten gefertigten Bogenmodule gleiten auf Schienen im Boden. Beim Öffnen schieben sie sich ineinander und sammeln sich an einem Ende, beim Schließen fahren sie nach vorn aus und überdecken den Raum. Es kann eine Ausführung zum Schieben von Hand oder eine motorisierte gewählt werden."
+    ],
+    [
+     "Wie unterscheidet es sich von einem feststehenden gebogenen Glasdach?",
+     "Ein festes Dach hält den Raum immer geschlossen; ein einfahrbares System erlaubt es, dieselbe Fläche im Sommer offen und im Winter geschlossen zu nutzen. Dafür sind eine Schieneninfrastruktur, die Wartung beweglicher Teile und ein speziellerer Entwurf nötig. Wenn ein stets geschlossener Raum genügt, kann auch eine feststehende Ausführung gebaut werden; beides bewerten wir bei der Besichtigung gemeinsam."
+    ],
+    [
+     "Kann es bei Regen und Schnee genutzt werden?",
+     "In geschlossener Stellung schützt es vor Regen und Kälte. Bei Schnee, Eis oder starkem Wind wird es nicht bewegt; in diesen Zeiten bleibt es geschlossen und verriegelt. Tragwerk und Glas werden nach den Schnee- und Windlasten der Region ausgelegt."
+    ]
+   ],
+   "related": [
+    "bioklimatik-pergola",
+    "cam-tavan",
+    "kis-bahcesi"
+   ],
+   "slug": "acilir-kapanir-cam-cati"
+  },
+  "giyotin-cam": {
+   "group": "pergola",
+   "title": "Guillotine-Glassysteme",
+   "nav": "Guillotine-Glas",
+   "short": "Vertikal gleitende, motorisierte Glaspaneele; volle Öffnung per Knopfdruck.",
+   "lead": "Schützt Restaurants und Terrassen vor Wind, Regen und Kälte und hält dabei die Aussicht offen.",
+   "meta": "Motorisierte Guillotine-Glassysteme in Tekirdağ: Schließen von Restaurants, Cafés und Terrassen. Kostenlose Besichtigung: {{tel}}",
+   "what": [
+    "Bei Guillotine-Glassystemen bewegen sich die Glaspaneele senkrecht in seitlichen Führungsschienen. Wird das Paneel mit dem Motor nach oben gefahren, ist die Öffnung vollständig frei; wird es nach unten gefahren, ist der Bereich geschlossen.",
+    "Da der Rahmen schmal und aufgeräumt wirkt, wird es besonders zum Schließen von Restaurants, Cafés und Terrassen bevorzugt. Sicherheitssensoren und Optionen zum manuellen Öffnen im Notfall können je nach Anwendung ergänzt werden."
+   ],
+   "features": [
+    "Motorisierte Paneele, die per Knopfdruck öffnen und schließen",
+    "Volle oder teilweise Öffnung",
+    "Schmales Profil und große Glasfläche",
+    "Schutz vor Wind, Regen und Lärm",
+    "Hinderniserkennung und Optionen zum Öffnen im Notfall",
+    "Option mit Verbund- oder Isolierglas"
+   ],
+   "uses": [
+    "Terrassen von Restaurants, Cafés und Bars",
+    "Hotel- und Strandanlagen",
+    "Villenterrassen",
+    "Balkone und Dachterrassen",
+    "Terrassenflächen von Betrieben"
+   ],
+   "options": [
+    [
+     "Glas",
+     "Gehärtetes Verbundglas oder Isolierglas"
+    ],
+    [
+     "Paneelanordnung",
+     "Zwei- oder dreifache vertikale Paneelanordnung (je nach Öffnung)"
+    ],
+    [
+     "Steuerung",
+     "Fernbedienung, Wandschalter oder Automation"
+    ],
+    [
+     "Sicherheit",
+     "Hinderniserkennung, manuelles Öffnen im Notfall"
+    ]
+   ],
+   "notes": [
+    "Für den oberen Kasten und die seitlichen Führungsschienen wird ausreichend Bautiefe benötigt; die Anordnung wird bei der Besichtigung geprüft.",
+    "Stromversorgung und Steuerungspunkte müssen vor der Montage geplant werden.",
+    "Mit größeren Paneelen steigt das Gewicht; Motor und Ausgleichssystem werden nach Maß gewählt."
+   ],
+   "faq": [
+    [
+     "Lässt es sich bei Stromausfall öffnen?",
+     "Für den Notfall kann eine Option zum manuellen Öffnen eingebaut werden; das besprechen wir bei der Besichtigung."
+    ],
+    [
+     "Bietet es Wärmedämmung?",
+     "Es hält Wind und Regen ab und erhöht mit Isolierglas und Dichtungsdetails den Komfort. Man sollte jedoch nicht dieselbe Dämmung erwarten wie bei einem voll gedämmten Wintergarten."
+    ],
+    [
+     "Wie viele Paneele hat es?",
+     "Je nach Öffnung wird eine zwei- oder dreifache Paneelanordnung empfohlen; mit zunehmender Höhe steigt auch die Zahl der Paneele."
+    ]
+   ],
+   "related": [
+    "ruzgarlik",
+    "bioklimatik-pergola",
+    "katlanir-cam"
+   ],
+   "slug": "giyotin-cam"
+  },
+  "tenteli-sistemler": {
+   "group": "pergola",
+   "title": "Markisen-Pergola und Markisensysteme",
+   "nav": "Markisensysteme",
+   "short": "Schattenspender und Pergola mit motorisch öffnendem und schließendem Stoffdach.",
+   "lead": "Schatten in der Sonne, Schutz bei leichtem Regen; ein Stoffdach, das sich einfahren lässt, wenn man es nicht mehr braucht.",
+   "meta": "Motorisierte Markisen-Pergolen und Markisensysteme in Tekirdağ: Schattenspender für Terrassen, Cafés und Gärten. Kostenlose Besichtigung: {{tel}}",
+   "what": [
+    "Bei Markisensystemen bewegt sich ein über einen Aluminiumrahmen gespanntes Stoffdach entlang einer Schiene vor und zurück und beschattet so den Bereich. Eingefahren hat man freien Himmel, ausgefahren Schatten und Schutz.",
+    "Bei Pergola-Konstruktionen wird sie mit freistehenden Stützen ausgeführt, bei an die Wand angebauten Markisen mit Wandanbindung. Stoffart und Farbe werden je nach Verwendungszweck und Optik gewählt."
+   ],
+   "features": [
+    "Motorisches oder manuelles Öffnen und Schließen",
+    "Stoffoptionen zur Kontrolle von Sonne und Licht",
+    "Wasserabweisende, gegen leichten Regen beständige Stoffe (je nach Stoff)",
+    "Zusatzausstattung mit Beleuchtung, Seitenscreen und Sensor",
+    "Offener Himmel im eingefahrenen Zustand",
+    "Leichte Konstruktion und schnelle Montage"
+   ],
+   "uses": [
+    "Terrassen und Gärten",
+    "Außenbereiche von Cafés und Restaurants",
+    "Hotels und Poolbereiche",
+    "Eingänge von Betrieben",
+    "Balkone und Dachterrassen"
+   ],
+   "options": [
+    [
+     "Konstruktion",
+     "An die Wand angebaute Markise oder freistehende Pergola"
+    ],
+    [
+     "Stoff",
+     "Acryl oder PVC-beschichtet; Farbe und wasserabweisende Eigenschaft je nach Modell"
+    ],
+    [
+     "Steuerung",
+     "Fernbedienung, Wind- oder Sonnensensor, intelligente Steuerung"
+    ],
+    [
+     "Zusatzausstattung",
+     "LED-Beleuchtung, seitlicher ZIP-Screen, Heizstrahler"
+    ]
+   ],
+   "notes": [
+    "Vor starkem Wind und starkem Schneefall muss der Stoff eingefahren werden; ein Sensor unterstützt dabei.",
+    "Die Regenbeständigkeit des Stoffes ist je nach Modell unterschiedlich; für dauerhaften Regenschutz sind Systeme mit festem Dach (Bioklimatische Pergola, Glasdach) besser geeignet.",
+    "Anschlusspunkte der Stützen und die Elektroleitung werden vor der Montage festgelegt."
+   ],
+   "faq": [
+    [
+     "Kann die Markise im Winter geschlossen bleiben?",
+     "Im eingefahrenen Zustand ist der Stoff geschützt; bei Schnee und starkem Wind sollte sie nicht ausgefahren bleiben."
+    ],
+    [
+     "Verblasst die Stofffarbe?",
+     "Es werden sonnenbeständige Stoffe verwendet; dennoch kann es im Laufe der Jahre zu einer leichten Farbveränderung kommen. Die Stoffeigenschaften nennen wir im Angebot."
+    ],
+    [
+     "Kann ich sie bei Regen ausgefahren lassen?",
+     "Bei leichtem Regen schützt sie; für starken und anhaltenden Regen empfehlen wir Systeme mit festem Dach."
+    ]
+   ],
+   "related": [
+    "bioklimatik-pergola",
+    "cam-tavan",
+    "ruzgarlik"
+   ],
+   "slug": "tenteli-sistemler"
+  },
+  "kapi-pencere": {
+   "group": "kapi",
+   "title": "Aluminium-Tür- und Fenstersysteme",
+   "nav": "Türen und Fenster",
+   "short": "Wärmegedämmte, langlebige Aluminiumfenster und -türen in schlichter Optik.",
+   "lead": "Maßgefertigte, langlebige Aluminiumtüren und -fenster für Wohnungen und Betriebe.",
+   "meta": "Wärmegedämmte Aluminium-Tür- und Fenstersysteme in Tekirdağ: maßgefertigte Herstellung und Montage. Kostenlose Besichtigung: {{tel}}",
+   "what": [
+    "Wärmegedämmte Aluminiumfenster und -türen bestehen aus einem Profil, in dem zwei Aluminiumschalen durch isolierende Polyamidstege verbunden sind, und aus Isolierglas. So bleibt die schlanke Profiloptik erhalten, während der Wärmeverlust sinkt.",
+    "Es gibt viele Öffnungsarten, etwa Dreh-Kipp-, Schiebe- und Festfenster sowie ein- oder zweiflügelige Türen. Die maßgefertigte Herstellung liefert auch in älteren Gebäuden mit nicht standardisierten Maßen ein sauberes Ergebnis."
+   ],
+   "features": [
+    "Beitrag zur Energieeinsparung durch wärmegedämmtes Profil und Isolierglas",
+    "Schlankes Profil, große Glasfläche",
+    "Dreh-Kipp-, Schiebe-, Fest- und Türoptionen",
+    "Luft- und Wasserdichtheit durch Dichtungs- und Verschlusssysteme",
+    "Langlebiges, rostfreies und pflegeleichtes Aluminium",
+    "Viele Farboptionen"
+   ],
+   "uses": [
+    "Wohnhäuser und Villen",
+    "Büros und Betriebe",
+    "Gewerbegebäude",
+    "Balkontüren und Gartenausgänge",
+    "Renovierungs- und Umbauprojekte"
+   ],
+   "options": [
+    [
+     "Profil",
+     "Wärmegedämmte (Polyamid-)Serie; bei Bedarf nicht wärmegedämmte Serie"
+    ],
+    [
+     "Glas",
+     "Zweifachverglasung (Isolierglas); Optionen mit Wärmeschutz oder als Verbundglas für Sicherheit"
+    ],
+    [
+     "Farbe",
+     "Elektrostatische Pulverbeschichtung; je nach Serie unterschiedliche Oberflächenoptionen"
+    ],
+    [
+     "Zubehör",
+     "Mehrpunktverriegelung, Fliegengitter, Kompatibilität mit Rollläden"
+    ]
+   ],
+   "notes": [
+    "Die richtige Montage ist ebenso wichtig wie das Profil selbst: Der Wandanschluss und die Dämmdetails beeinflussen das Ergebnis maßgeblich.",
+    "Die Wärmedämmleistung ergibt sich aus der gemeinsamen Betrachtung von Profil, Glas und Montage.",
+    "Bei Umbauarbeiten sollte von Anfang an geklärt werden, ob der Ausbau der vorhandenen Fenster und Türen und die Wandreparatur im Angebot enthalten sind."
+   ],
+   "faq": [
+    [
+     "Wie schneidet Aluminium im Vergleich zu PVC ab?",
+     "Aluminium bietet mit schlankerem Profil eine größere Glasfläche, hohe Festigkeit und lange Lebensdauer; PVC ist in der Regel wirtschaftlicher und bei der Dämmung stark. Die Entscheidung richtet sich nach Budget, Optik und Öffnungsmaß."
+    ],
+    [
+     "Ist Isolierglas zwingend?",
+     "Wenn an der Außenfassade Wärmedämmung erwartet wird, wird Zweifachverglasung empfohlen. Bei Anwendungen im Innenraum, wo keine Dämmung nötig ist, kann Einfachglas genügen."
+    ],
+    [
+     "Kann ein Fliegengitter montiert werden?",
+     "Je nach Serie werden bei öffnbaren Fenstern feste oder verschiebbare Fliegengitter angebracht."
+    ]
+   ],
+   "related": [
+    "surme-cam",
+    "panjur",
+    "cam-kombinasyonlari"
+   ],
+   "slug": "kapi-pencere"
+  },
+  "otomatik-kapi": {
+   "group": "kapi",
+   "title": "Automatische Türsysteme",
+   "nav": "Automatiktür",
+   "short": "Automatische Glasschiebetüren mit Sensor und leisem Lauf.",
+   "lead": "Berührungsloser, bequemer Durchgang für Eingänge von Geschäften, Büros und Gemeinschaftsbereichen.",
+   "meta": "Automatische Glasschiebetür-Systeme mit Sensor in Tekirdağ: Eingänge von Geschäften, Büros und Gemeinschaftsbereichen. Kostenlose Besichtigung: {{tel}}",
+   "what": [
+    "Automatische Schiebetüren öffnen und schließen ihre Flügel mit Bewegungs- oder Radarsensor von selbst. Wo viel Verkehr herrscht, sorgen sie für Komfort, Hygiene und Barrierefreiheit.",
+    "Sie bestehen aus Glasflügeln in Aluminiumrahmen, einem Antriebsmotor und Sensoren. Manuelles Öffnen im Notfall oder Fluchtflügel können je nach Einsatzort ergänzt werden."
+   ],
+   "features": [
+    "Berührungsloser Durchgang per Sensor",
+    "Leise und sanfte Bewegung",
+    "Hinderniserkennung und Sicherheitssensoren",
+    "Manuelles Öffnen im Notfall oder Option mit Fluchtflügeln",
+    "Ein- oder zweiflügelige Schiebeausführung",
+    "Geringerer Energieverlust mit der Option Isolierglas"
+   ],
+   "uses": [
+    "Geschäfte und Supermärkte",
+    "Apotheken und Kliniken",
+    "Eingänge von Hotels und Büros",
+    "Einkaufszentren und Gemeinschaftsbereiche",
+    "Schulen und öffentliche Gebäude"
+   ],
+   "options": [
+    [
+     "Flügel",
+     "Ein- oder zweiflügelig schiebend"
+    ],
+    [
+     "Sensor",
+     "Bewegungs- oder Radarsensor, Austrittstaster, Zutritt per Karte"
+    ],
+    [
+     "Glas",
+     "Gehärtetes Glas oder Isolierglas; Verbundglas für Sicherheit"
+    ],
+    [
+     "Sicherheit",
+     "Option mit Fluchtflügeln, akkubetriebenes Notöffnen"
+    ]
+   ],
+   "notes": [
+    "Bei Türen im Verlauf eines Fluchtwegs sind ein vorschriftsgemäßes Öffnen und Fluchtflügel erforderlich.",
+    "Für Antriebskasten und Schiene wird über der Tür ausreichend Platz benötigt; das wird bei der Besichtigung geprüft.",
+    "Stromversorgung und Sensorpositionen werden vor der Montage festgelegt."
+   ],
+   "faq": [
+    [
+     "Bleibt die Tür bei Stromausfall verschlossen?",
+     "Akkubetriebenes Notöffnen oder manuelles Öffnen lässt sich umsetzen; wir legen das bei der Besichtigung je nach Einsatzort fest."
+    ],
+    [
+     "Wen erkennt die Tür?",
+     "Der Sensor erkennt eine Person, die sich der Tür nähert; Empfindlichkeit und Erfassungsbereich sind einstellbar. Für die Nutzung durch Kinder und Menschen mit Behinderung können Sicherheitssensoren ergänzt werden."
+    ],
+    [
+     "Läuft sie leise?",
+     "Die Antriebe arbeiten mit sanftem Anlauf und Halt; die Lautstärke hängt vom Modell und der Montagequalität ab."
+    ]
+   ],
+   "related": [
+    "geleneksel-sistemler",
+    "kapi-pencere",
+    "giydirme-cephe"
+   ],
+   "slug": "otomatik-kapi"
+  },
+  "panjur": {
+   "group": "kapi",
+   "title": "Aluminium-Rollladensysteme",
+   "nav": "Rollläden",
+   "short": "Motorisierte Rollläden, die vor Sonne, Lärm und Witterungseinflüssen schützen.",
+   "lead": "Wärmegedämmte, ansprechende und langlebige Rollladenlösungen für Ihre Fenster und Türen.",
+   "meta": "Aluminium-Rollladensysteme in Tekirdağ: Lamellen mit Polyurethanfüllung, Optionen mit Motor und Fernbedienung. Kostenlose Besichtigung: {{tel}}",
+   "what": [
+    "Der Aluminiumrollladen funktioniert nach dem Prinzip, dass leichte, mit Polyurethanschaum gefüllte Lamellen an der Außenfassade auf- und abgerollt werden. Er hält Sonnenlicht und Wärme ab, verringert Außenlärm und bietet dem Glas eine zusätzliche Schutzschicht.",
+    "Es gibt manuelle, ferngesteuerte oder motorisierte Optionen. Er kann mit Kasten (Monoblock) über dem Fenster oder mit Unterputz- oder Aufputzkasten angebracht werden. Die Kastenausführung wird nach der vorhandenen Fassadengestaltung gewählt."
+   ],
+   "features": [
+    "Aluminiumlamellen mit Polyurethanfüllung",
+    "Beitrag zur Kontrolle von Sonne und Lärm",
+    "Motorisierte, ferngesteuerte oder manuelle Bedienung",
+    "Einstellbarer Lamellenspalt für Tageslicht und Belüftung",
+    "Kastenoptionen für Neubauten und Bestandsgebäude",
+    "Viele Farben zur Abstimmung auf die Fassade"
+   ],
+   "uses": [
+    "Fenster von Wohnhäusern und Villen",
+    "Balkon- und Terrassentüren",
+    "Läden und Betriebe",
+    "Büro- und Geschäftsgebäude",
+    "Renovierung bei Bestandsgebäuden"
+   ],
+   "options": [
+    [
+     "Lamelle",
+     "Aluminium mit Füllung; Typ mit Spalt oder vollständig geschlossen"
+    ],
+    [
+     "Kasten",
+     "Monoblock, Unterputz oder Aufputz"
+    ],
+    [
+     "Steuerung",
+     "Manuell, ferngesteuerter Motor, Sonnensensor, Integration in die Gebäudeautomation"
+    ],
+    [
+     "Farbe",
+     "Breites Farbspektrum durch elektrostatische Pulverbeschichtung"
+    ]
+   ],
+   "notes": [
+    "Die Kastenhöhe hängt vom Bauraum über dem Fenster ab; sie sollte nicht ohne Aufmaß gewählt werden.",
+    "Die Dämmung des Rollladenkastens ist wichtig, damit am Gebäude keine Wärmebrücke entsteht.",
+    "Elektrische Infrastruktur und Steuerungsart werden vor der Montage geplant."
+   ],
+   "faq": [
+    [
+     "Behindert der Rollladen die Belüftung?",
+     "Durch Einstellen des Lamellenspalts oder teilweises Öffnen werden sowohl Schatten als auch Belüftung erreicht."
+    ],
+    [
+     "Schützt er vor Einbruch?",
+     "Er bildet eine zusätzliche Barriere; für den Einsatz zu Sicherheitszwecken sollten jedoch Modelle mit spezieller Verriegelung und Verstärkung bevorzugt werden."
+    ],
+    [
+     "Wie wird ein motorisierter Rollladen gewartet?",
+     "Regelmäßige Kontrolle und Reinigung der Führungsschienen genügen; bei einem Motordefekt können Sie sich an uns wenden."
+    ]
+   ],
+   "related": [
+    "kapi-pencere",
+    "surme-cam",
+    "geleneksel-sistemler"
+   ],
+   "slug": "panjur"
+  },
+  "giydirme-cephe": {
+   "group": "kapi",
+   "title": "Vorhangfassaden-Systeme",
+   "nav": "Vorhangfassade",
+   "short": "Modernes Erscheinungsbild für das Gebäude mit tragendem Aluminiumrahmen und Glas.",
+   "lead": "Moderne, lichtdurchflutete Fassaden mit großen Glasflächen für Gewerbe- und Wohngebäude.",
+   "meta": "Aluminium-Vorhangfassaden-Systeme in Tekirdağ: Fassadenlösungen mit Deckleisten und Structural Glazing. Kostenlose Besichtigung: {{tel}}",
+   "what": [
+    "Eine Vorhangfassade entsteht, indem Aluminiumpfosten und horizontale Profile, die an der Tragstruktur des Gebäudes befestigt sind, mit Glas oder Füllungspaneelen verkleidet werden. Sie umhüllt die Außenfassade wie eine Haut und erfüllt zugleich ästhetische, dämmende und schützende Aufgaben.",
+    "Mit Pfosten-Riegel-Systemen (Stick) lassen sich Verglasungen mit Deckleisten oder in Structural-Glazing-Optik ausführen. Fassadenarbeiten werden gemeinsam mit statischen Berechnungen, Windlast und Wärmedämmberechnungen projektiert."
+   ],
+   "features": [
+    "Große Glasflächen und natürliches Licht",
+    "Optionen mit Deckleisten oder Structural-Glazing-Optik",
+    "Wärme- und Schalldämmung durch Isolierglas",
+    "Unterschiedliche Fassadenstrukturen durch Füllungspaneele und Kompositverkleidung",
+    "Belüftung durch öffnbare Fensterelemente",
+    "Moderne Architektursprache, die das äußere Erscheinungsbild des Gebäudes erneuert"
+   ],
+   "uses": [
+    "Businesscenter und Bürogebäude",
+    "Showrooms und Ladenfassaden",
+    "Wohn- und Residenzprojekte",
+    "Schulen, Krankenhäuser und öffentliche Gebäude",
+    "Fassadenerneuerung bei Bestandsgebäuden"
+   ],
+   "options": [
+    [
+     "System",
+     "Pfosten-Riegel-System mit Deckleisten oder halb-strukturell"
+    ],
+    [
+     "Glas",
+     "Isolierglas, Sonnenschutz- und Verbundglas-Optionen"
+    ],
+    [
+     "Füllung",
+     "Glas, Kompositpaneele und Aluminiumfüllung"
+    ],
+    [
+     "Zubehör",
+     "Öffnbare Fensterelemente, Lüftungspaneele, Sonnenschutz"
+    ]
+   ],
+   "notes": [
+    "Fassadenprojekte werden gemeinsam mit statischen Berechnungen, Windlast und Wärmedurchgang erarbeitet; wir beginnen mit der Besichtigung und gehen dann in die Projektphase über.",
+    "Die Anschlusspunkte an die Tragstruktur (Anker) werden projektbezogen geplant; vor der Montage ist eine Prüfung der Tragstruktur erforderlich.",
+    "Bei hohen Fassaden werden Gerüst, Plattform und Arbeitsschutzmaßnahmen gesondert geplant."
+   ],
+   "faq": [
+    [
+     "Ist eine Vorhangfassade feuerbeständig?",
+     "Die Brandschutzvorschriften stellen je nach Gebäudehöhe und Nutzungsart Anforderungen an Material und Details. Im Projekt werden diese Anforderungen gemeinsam mit dem zuständigen Ingenieur bewertet."
+    ],
+    [
+     "Wie wird es gepflegt?",
+     "Eine jährliche Glasreinigung sowie die Kontrolle von Dichtungen und Fugen genügen in der Regel; bei hohen Fassaden kann ein Korb oder eine Plattform nötig sein."
+    ],
+    [
+     "Kann sie an einem alten Gebäude angewendet werden?",
+     "Ja. Nach Prüfung der Tragfähigkeit des bestehenden Bauwerks kann sie als Fassadenerneuerung ausgeführt werden."
+    ]
+   ],
+   "related": [
+    "kapi-pencere",
+    "cam-kombinasyonlari",
+    "mesh-panel"
+   ],
+   "slug": "giydirme-cephe"
+  },
+  "geleneksel-sistemler": {
+   "group": "kapi",
+   "title": "Nicht wärmegedämmte (konventionelle) Aluminiumsysteme",
+   "nav": "Konventionelle Systeme",
+   "short": "Wirtschaftliche Aluminiumfenster und -türen für Schaufenster, Trennwände und Bereiche ohne Wärmedämmbedarf.",
+   "lead": "Schlichte, robuste und kostengünstige Aluminiumlösungen.",
+   "meta": "Nicht wärmegedämmte Aluminiumfenster und -türen in Tekirdağ: Schaufenster, Innentrennwände, Türen und Fenster. Kostenlose Besichtigung: {{tel}}",
+   "what": [
+    "Bei konventionellen (nicht wärmegedämmten) Systemen enthalten die Aluminiumprofile keine thermische Trennung aus Polyamid. Sie bieten eine wirtschaftliche und langlebige Lösung für Schaufenster, Innentrennwände, Lager, Werkstätten und ähnliche Bereiche, in denen die Wärmedämmung keine Priorität hat.",
+    "Türen, Fenster, Schaufenster und Festverglasungen lassen sich mit denselben Serien ausführen. Wenn Ihr Bedarf Wärmedämmung erfordert, prüfen wir gemeinsam den Wechsel zu wärmegedämmten Tür- und Fenstersystemen."
+   ],
+   "features": [
+    "Kostengünstige Aluminiumfenster und -türen",
+    "Leichtes, korrosionsbeständiges Material",
+    "Schlichte Optik für Schaufenster und Innentrennwände",
+    "Einfachverglasung ist üblich; je nach Serie ist auch Isolierglas möglich",
+    "Schnelle Herstellung und Montage",
+    "Lackierte oder eloxierte Oberfläche als Option"
+   ],
+   "uses": [
+    "Schaufenster von Geschäften",
+    "Trennwände im Innenraum",
+    "Lager, Werkstätten und Industrieflächen",
+    "Eingänge von Betrieben",
+    "Küchen, Bäder und Serviceräume"
+   ],
+   "options": [
+    [
+     "Profil",
+     "Nicht wärmegedämmte Aluminiumserien"
+    ],
+    [
+     "Glas",
+     "Gehärtetes Glas, Verbundglas oder Einfachglas (je nach Einsatzort)"
+    ],
+    [
+     "Oberfläche",
+     "Elektrostatische Pulverbeschichtung oder Eloxal"
+    ],
+    [
+     "Zubehör",
+     "Schloss, Griff und Türschließer"
+    ]
+   ],
+   "notes": [
+    "Wenn an der Außenfassade Wärmedämmung erwartet wird, sollte ein wärmegedämmtes System bevorzugt werden.",
+    "In kalten Regionen kann sich an der Oberfläche eines nicht wärmegedämmten Profils Kondenswasser bilden.",
+    "Bei Eingängen mit Sicherheitsanforderungen müssen Glas und Schloss gesondert festgelegt werden."
+   ],
+   "faq": [
+    [
+     "Werden nicht wärmegedämmte Systeme nur im Innenraum verwendet?",
+     "Sie eignen sich sehr gut für Innentrennwände und Schaufenster; an der Außenfassade sind sie ebenfalls einsetzbar, bieten aber keine Wärmedämmung."
+    ],
+    [
+     "Kann man später auf ein wärmegedämmtes System umsteigen?",
+     "Da sich die Profilserie ändert, bedeutet das einen Austausch der Fenster und Türen. Damit die Wahl von Anfang an stimmt, beraten wir bei der Besichtigung."
+    ],
+    [
+     "Wie groß ist der Preisunterschied?",
+     "Der Unterschied hängt von Serie, Glas und Maß ab. Für belastbare Angaben erstellen wir nach der Besichtigung ein Angebot mit einzelnen Positionen."
+    ]
+   ],
+   "related": [
+    "kapi-pencere",
+    "otomatik-kapi",
+    "ofis-bolme"
+   ],
+   "slug": "geleneksel-sistemler"
+  },
+  "ofis-bolme": {
+   "group": "ofis",
+   "title": "Büro-Trennwandsysteme",
+   "nav": "Bürotrennwände",
+   "short": "Trennwände aus Glas und Aluminium, die Licht durchlassen und Schall sowie Sicht trennen.",
+   "lead": "Flexible Trennwandlösungen, die die Büroaufteilung verändern und das Tageslicht erhalten.",
+   "meta": "Glas-Bürotrennwandsysteme in Tekirdağ: Glastrennwände mit Aluminiumrahmen und rahmenlos, Zweifachverglasung, Optionen mit Rollo und Jalousie. Kostenlose Besichtigung: {{tel}}",
+   "what": [
+    "Glas-Bürotrennwände teilen Bereiche mit Glaspaneelen in Aluminiumrahmen oder rahmenlos. Das Licht verteilt sich im Innenraum, während Schall, Geruch und Sicht getrennt werden.",
+    "Optionen mit Einfach- oder Zweifachverglasung (mit Rollo oder Jalousie zwischen den Scheiben) werden gemeinsam mit Tür- und Schiebeflügel-Anwendungen geplant. Bei demontierbaren Systemen kann die Trennwand neu positioniert werden."
+   ],
+   "features": [
+    "Transparente Bereiche, die das Tageslicht erhalten",
+    "Optionen mit Einfach- oder Zweifachverglasung",
+    "Bei Zweifachverglasung Rollo oder Jalousie zwischen den beiden Scheiben",
+    "Glas- und Profilauswahl, die zur Schalldämmung beiträgt",
+    "Integration von Tür und Schiebeflügel",
+    "Sichtschutz durch mattierte Streifen oder Folie"
+   ],
+   "uses": [
+    "Büros und Besprechungsräume",
+    "Kliniken und Praxen",
+    "Trennwände in Geschäften und Showrooms",
+    "Büros in Fabriken und Werkstätten",
+    "Arbeits- und Schulungszentren"
+   ],
+   "options": [
+    [
+     "System",
+     "Glastrennwand mit Aluminiumrahmen oder rahmenlos"
+    ],
+    [
+     "Glas",
+     "Gehärtetes Einfachglas; Zweifachverglasung (mit Rollo oder Jalousie)"
+    ],
+    [
+     "Sichtschutz",
+     "Mattierter Streifen, Folie oder Sandstrahlen"
+    ],
+    [
+     "Tür",
+     "Glastür mit Scharnieren oder als Schiebetür; Optionen für Schlösser"
+    ]
+   ],
+   "notes": [
+    "Wenn Schalldämmung erwartet wird, müssen Zweifachverglasung und Dichtungsdetails von Anfang an eingeplant werden.",
+    "Anschlüsse an Decke, Boden und Wand beeinflussen Optik und Leistung des Trennwandsystems.",
+    "Türen und Fluchtwege müssen im Hinblick auf die Brandschutzvorschriften geprüft werden."
+   ],
+   "faq": [
+    [
+     "Kann die Trennwand später versetzt werden?",
+     "Bei demontierbaren Systemen können die Paneele neu positioniert werden; bei festen Ausführungen sind die Anschlüsse an Decke und Boden fest."
+    ],
+    [
+     "Wie wird Sichtschutz erreicht?",
+     "Mit mattierten Streifen, Folie, Sandstrahlen oder einem Rollo zwischen den Scheiben erreichen Sie den gewünschten Grad an Sichtschutz."
+    ],
+    [
+     "Wie hoch ist die Schalldämmung?",
+     "Sie hängt von Glasdicke, Aufbau der Zweifachverglasung und Dichtungsdetail ab. Wenn Sie uns das Zielniveau von Anfang an nennen, empfehlen wir die passende Lösung."
+    ]
+   ],
+   "related": [
+    "geleneksel-sistemler",
+    "cam-kombinasyonlari",
+    "otomatik-kapi"
+   ],
+   "slug": "ofis-bolme"
+  },
+  "cam-kombinasyonlari": {
+   "group": "ofis",
+   "title": "Glasarten und Kombinationen",
+   "nav": "Glaskombinationen",
+   "short": "Gehärtetes Glas, Verbundglas, Isolierglas und mehr: ein Leitfaden zur Wahl des richtigen Glases.",
+   "lead": "Wählen Sie je nach Einsatzort das richtige Glas für Sicherheit, Dämmung und Optik.",
+   "meta": "Gehärtetes Glas, Verbundglas, Isolierglas, Sonnenschutzglas und mattiertes Glas; welches Glas wird in welchem System verwendet? Kostenlose Besichtigung: {{tel}}",
+   "what": [
+    "Nicht in jedem System wird dasselbe Glas verwendet. Beim Balkongeländer steht die Sicherheit im Vordergrund, an der Fassade die Wärmekontrolle, bei der Bürotrennwand der Sichtschutz. Glaskombinationen vereinen diese Anforderungen; so lassen sich etwa Verbundglas und Isolierglas kombinieren, um Sicherheit und Dämmung zugleich zu erreichen.",
+    "Die folgende Tabelle fasst die am häufigsten verwendeten Glasarten und ihre typischen Einsatzorte zusammen. Die endgültige Wahl erfolgt bei der Besichtigung nach Ausrichtung, Höhe und Budget."
+   ],
+   "table": [
+    [
+     "Gehärtetes Glas",
+     "Durch Wärmebehandlung widerstandsfähiger als normales Glas; bei Bruch zerfällt es in kleine Stücke.",
+     "Glasbalkon, Windschutz, Tür, Trennwand"
+    ],
+    [
+     "Verbundglas",
+     "Zwischen zwei Scheiben befindet sich eine Folie; auch bei Bruch bleiben die Teile an Ort und Stelle.",
+     "Geländer, Glasdach, Orte mit Sicherheitsanforderungen"
+    ],
+    [
+     "Isolierglas (Zweifachverglasung)",
+     "Zwischen zwei Scheiben bleibt ein abgeschlossener Zwischenraum; er verringert den Wärmeverlust.",
+     "Fenster, Wintergarten, Fassade"
+    ],
+    [
+     "Wärmeschutz (Low-E)",
+     "Eine Spezialbeschichtung verringert den Wärmedurchgang.",
+     "Zusammen mit Isolierglas; Komfort im Winter und im Sommer"
+    ],
+    [
+     "Sonnenschutz",
+     "Begrenzt den Eintritt von Sonnenwärme.",
+     "Große Glasflächen nach Süden und Westen, Glasdach"
+    ],
+    [
+     "Mattiert / sandgestrahlt",
+     "Lässt Licht durch, macht die Sicht unscharf.",
+     "Bürotrennwand, Bad, Bereiche mit Sichtschutzbedarf"
+    ],
+    [
+     "Getönt (rauchgrau, bronze)",
+     "Verändert Aussehen und Lichtdurchlässigkeit.",
+     "Fassade, Geländer, Glasbalkon"
+    ]
+   ],
+   "features": [
+    "Sicherheit: gehärtetes Glas und Verbundglas",
+    "Dämmung: Isolierglas und Wärmeschutzbeschichtungen",
+    "Komfort: Sonnenschutzglas",
+    "Privatsphäre: mattiertes und bedrucktes Glas",
+    "Optik: getöntes und reflektierendes Glas",
+    "Kombination: Anforderungen werden gemeinsam erfüllt (z. B. Verbundglas + Isolierglas)"
+   ],
+   "uses": [
+    "Glasbalkon und Faltsysteme",
+    "Geländer und Windschutz",
+    "Wintergarten und Glasdach",
+    "Tür, Fenster und Fassade",
+    "Bürotrennwand"
+   ],
+   "options": [
+    [
+     "Dicke",
+     "Wird nach Einsatzort und Maß berechnet"
+    ],
+    [
+     "Beschichtung",
+     "Wärmeschutz, Sonnenschutz, reflektierend"
+    ],
+    [
+     "Kante",
+     "Gerade oder facettiert; polierte oder matte Bearbeitung"
+    ],
+    [
+     "Zusatzbehandlung",
+     "Bedruckung, Sandstrahlen, Folie"
+    ]
+   ],
+   "notes": [
+    "Bei Glas, das über Kopf und in Geländern eingesetzt wird, wird aus Sicherheitsgründen Verbundglas bevorzugt.",
+    "Die Glasdicke ist nicht nur eine Frage der Ästhetik, sondern eine Berechnung, die Maß, Windlast und Einsatzort einbezieht.",
+    "Glas und Profil ergänzen sich; wenn Wärmedämmung erwartet wird, müssen beide gemeinsam gewählt werden."
+   ],
+   "faq": [
+    [
+     "Was ist der Unterschied zwischen gehärtetem Glas und Verbundglas?",
+     "Gehärtetes Glas ist widerstandsfähiger und zerfällt bei Bruch in kleine Stücke. Bei Verbundglas bleiben die Teile dank der Folie zwischen den beiden Scheiben auch bei Bruch an Ort und Stelle; es wird dort bevorzugt, wo Sicherheit gefordert ist."
+    ],
+    [
+     "Muss jedes Glas Isolierglas sein?",
+     "Nein. Isolierglas ist an Außenfassaden und in geschlossenen Bereichen nötig, wo Wärmedämmung erwartet wird; bei Anwendungen im Freien wie Glasbalkon oder Windschutz ist es in der Regel nicht erforderlich."
+    ],
+    [
+     "Wer wählt die Glasart aus?",
+     "Wir bewerten Einsatzort, Ausrichtung und Ihr Budget gemeinsam bei der Besichtigung und empfehlen Ihnen die passende Kombination."
+    ]
+   ],
+   "related": [
+    "kis-bahcesi",
+    "cam-korkuluk",
+    "ofis-bolme"
+   ],
+   "slug": "cam-kombinasyonlari"
+  },
+  "mesh-panel": {
+   "group": "ofis",
+   "title": "Mesh-Paneel-Systeme (Drahtgitter)",
+   "nav": "Mesh-Paneele",
+   "short": "Metallgitterpaneele: luftige, langlebige und dekorative Füllungslösungen.",
+   "lead": "Metallgitterpaneele, die schützen und zugleich belüften.",
+   "meta": "Mesh-Paneele (Drahtgitter) mit Aluminiumrahmen in Tekirdağ: Anwendungen für Fassaden, Geländerfüllungen, Trennwände und Zäune. Kostenlose Besichtigung: {{tel}}",
+   "what": [
+    "Mesh-Paneele entstehen, indem Flächen aus Metalldraht oder Streckmetall mit Aluminiumrahmen verbunden werden. Sie lassen Luft und Licht durch und schirmen die Sicht teilweise ab.",
+    "Sie werden für Fassadenverkleidungen, Sonnenschutz, Balkon- und Treppenfüllungen, Trennwände und Zäune eingesetzt. Drahtdicke, Maschenweite und Oberflächenbeschichtung werden nach dem Zweck gewählt."
+   ],
+   "features": [
+    "Luftdurchlässige und lichtdurchlässige Konstruktion",
+    "Widerstandsfähige Metalloberfläche",
+    "Optionen für unterschiedliche Maschenweiten und Drahtdicken",
+    "Gepflegte, gerahmte Optik durch den Aluminiumrahmen",
+    "Lackierte oder Edelstahl-Oberfläche",
+    "Anwendungen für Fassaden, Geländer und Trennwände"
+   ],
+   "uses": [
+    "Fassadenverkleidung und Sonnenschutz",
+    "Balkon- und Treppenfüllung",
+    "Garten- und Terrassenabtrennungen",
+    "Zaun- und Schutzpaneele",
+    "Dekorative Trennwände im Innenraum"
+   ],
+   "options": [
+    [
+     "Material",
+     "Aluminium- oder Stahldraht; Streckmetall"
+    ],
+    [
+     "Maschenweite",
+     "Nach Zweck (Belüftung, Sichtbarkeit, Sicherheit)"
+    ],
+    [
+     "Oberfläche",
+     "Elektrostatische Pulverbeschichtung oder Edelstahl"
+    ],
+    [
+     "Rahmen",
+     "Paneel mit Aluminiumrahmen"
+    ]
+   ],
+   "notes": [
+    "Die Paneele lassen Licht und Sicht nur teilweise durch; wenn Sichtschutz erwartet wird, müssen Maschenweite und eine rückseitige Schicht gewählt werden.",
+    "Im Freien muss die Oberflächenbeschichtung für feuchte und salzhaltige Umgebungen geeignet gewählt werden.",
+    "Bei Fassadenanwendungen werden Gewicht und Anschlussdetail projektbezogen festgelegt."
+   ],
+   "faq": [
+    [
+     "Wofür dient ein Mesh-Paneel?",
+     "Es wird als Sonnenschutz, dekorative Fassadenverkleidung, Geländerfüllung und Trennwand verwendet."
+    ],
+    [
+     "Ist es für Sicherheitszwecke geeignet?",
+     "Je nach Drahtdicke und Rahmenaufbau lassen sich Schutz- und Sicherheitspaneele fertigen."
+    ],
+    [
+     "Wie wird es gepflegt?",
+     "Wasser und eine weiche Bürste genügen. Bei lackierten Oberflächen sollten harte Werkzeuge vermieden werden, um Kratzer zu verhindern."
+    ]
+   ],
+   "related": [
+    "giydirme-cephe",
+    "cam-korkuluk",
+    "ofis-bolme"
+   ],
+   "slug": "mesh-panel"
+  }
+ }
+}

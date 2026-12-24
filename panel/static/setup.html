@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Kurulum | Çizgi Yapı Site Yönetimi</title>
+<link rel="icon" href="/yonetim/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/yonetim/static/panel.css?v=__V__">
+</head>
+<body class="auth">
+<main class="box">
+  <div class="logo"><img src="/yonetim/static/favicon.svg" alt="" width="36" height="36"> Çizgi Yapı</div>
+  <h1>Yönetici hesabını oluşturun</h1>
+  <p class="muted sub">Bu işlem yalnızca bir kez yapılır. Kullanıcı adı ve parolayı siz belirlersiniz; parolanızı başka hiç kimse görmez.</p>
+  <div class="callout bad" id="noTok" hidden>Kurulum bağlantısı eksik ya da hatalı. Size verilen bağlantının tamamını açın.</div>
+  <form class="form" id="f" autocomplete="on" novalidate>
+    <div><label for="u">Kullanıcı adı</label><input id="u" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+      <div class="help">3–32 karakter; küçük harf, rakam, nokta, tire ya da alt çizgi (örn. <b>mustafa</b>).</div></div>
+    <div><label for="p">Parola</label><input id="p" name="password" type="password" autocomplete="new-password" required>
+      <div class="meter" aria-hidden="true"><i id="mt"></i></div>
+      <div class="help">En az 10 karakter. Kolay tahmin edilen parolalar (1234567890, password…) kabul edilmez. Parola yöneticinizde saklamanız önerilir.</div></div>
+    <div><label for="p2">Parolayı tekrar yazın</label><input id="p2" name="password2" type="password" autocomplete="new-password" required></div>
+    <div class="fe" id="err" role="alert" hidden></div>
+    <button class="btn pri" id="go" type="submit">Hesabı oluştur ve gir</button>
+  </form>
+</main>
+<script src="/yonetim/static/setup.js?v=__V__"></script>
+</body>
+</html>

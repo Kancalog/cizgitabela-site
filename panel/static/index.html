@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Site Yönetimi | Çizgi Yapı</title>
+<link rel="icon" href="/yonetim/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/yonetim/static/panel.css?v=__V__">
+</head>
+<body>
+<header class="top">
+  <button class="btn menu-btn" id="menuBtn" type="button" aria-label="Menüyü aç" aria-controls="side" aria-expanded="false">☰</button>
+  <a class="brand" href="#/ozet"><img src="/yonetim/static/favicon.svg" alt="" width="30" height="30"><span>Çizgi Yapı <small>Site Yönetimi</small></span></a>
+  <span class="sp"></span>
+  <span class="chip" id="stateChip" aria-live="polite">…</span>
+  <button class="btn hide-s" id="previewBtn" type="button">Önizle</button>
+  <button class="btn pri" id="publishBtn" type="button">Yayınla</button>
+  <button class="btn hide-s" id="logoutBtn" type="button">Çıkış</button>
+</header>
+<nav class="side" id="side" aria-label="Panel menüsü">
+  <div class="search">
+    <label class="sr" for="q">Metinlerde ara</label>
+    <input id="q" type="search" placeholder="Metinlerde ara…" autocomplete="off">
+    <div class="results" id="results" hidden></div>
+  </div>
+  <div class="nav" id="nav"></div>
+  <div class="only-s side-actions">
+    <button class="btn" id="previewBtn2" type="button">Önizle</button>
+    <button class="btn" id="logoutBtn2" type="button">Çıkış</button>
+  </div>
+</nav>
+<div class="scrim" id="scrim"></div>
+<main class="main" id="view" tabindex="-1"></main>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script src="/yonetim/static/app.js?v=__V__"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+# Çizgi Yapı — site + yönetim paneli
+
+`cizgiyapisistemleri.com` sitesini (6 dil, 186 sayfa) üreten ve içeriği düzenlemeye yarayan yönetim paneli.
+Panel adresi: `https://cizgiyapisistemleri.com/yonetim`
+
+## Nasıl çalışır
+- `seed/` — sitenin başlangıç içeriği (metinler JSON, görseller). Panel ilk açılışta bunu taslak olarak kopyalar.
+- `gen/` — site üreticisi. Taslaktan 186 statik sayfa + `sitemap.xml` + `robots.txt` üretir.
+- `panel/` — Flask uygulaması (waitress ile çalışır). Giriş, metin/görsel düzenleme, önizleme, yayınlama, sürüm geçmişi, geri alma, yedek (ZIP).
+- Yayınlanan site `/site/releases/<kimlik>/` altına yazılır, `/site/current` bağlantısı tek hamlede yeni sürüme çevrilir (yarım yayın olmaz, geri alma anında).
+- Siteyi ziyaretçilere nginx verir (`/site/current`), panel yalnızca `/yonetim` yolunda çalışır.
+
+## Sunucu kurulumu (Hostinger Docker Manager)
+Proje adı: `cizgiyapi-yonetim`. İçerik: `deploy/docker-compose.inline.yml` (yorumsuz, 8192 karakter sınırına sığar).
+Ortam değişkeni (`.env`): yalnızca `APP_REF=<bu depodaki commit kimliği, 40 karakter>`.
+
+İki kap çalışır:
+- `panel` (python:3.12-slim) — açılışta `APP_REF` commit'inin kodunu GitHub'dan indirir (önbelleğe alır), bağımlılıkları `/data/pylib` içine kurar, yetkisiz kullanıcıya (uid 10001) geçer, paneli başlatır. Kök dosya sistemi salt okunur.
+- `web` (nginx:alpine) — `/site/current` klasörünü yayınlar. Panel sağlıklı olmadan başlamaz.
+
+Veri sunucuda `/var/lib/cizgiyapi/data` (hesaplar, taslak, sürümler, günlük) ve `/var/lib/cizgiyapi/site` (yayınlanan sürümler) klasörlerindedir; proje silinse de kalır.
+
+Traefik etiketleri: `/yonetim` → panel (öncelik 3000), site → nginx (öncelik 2000), `www` → ana adrese yönlendirme. Eski `cizgiyapi-canli` projesi dokunulmadan durur; yeni kaplar sağlıklı değilken Traefik onları dışarıda bıraktığı için eski site otomatik olarak devreye girer.
+
+Bileşenleri yeniden üretmek: `python3 tools/make_compose.py` (`deploy/compose.tpl.yml` + `deploy/bootstrap.py` + `deploy/nginx.conf` → compose dosyaları).
+Kurulum zincirini Docker olmadan denemek: `python3 tools/rehearse_deploy.py /opt/py312/bin/python3.12` (kök yetkisi ve herkesin okuyabildiği bir Python 3.12 gerekir).
+
+## İşletim
+- **İlk yönetici**: İlk açılışta kap günlüğüne tek kullanımlık bir kurulum bağlantısı yazılır (`…/yonetim/kurulum?token=…`, 7 gün geçerli). Bağlantıyı açan kişi kullanıcı adı ve parolayı (en az 10 karakter) kendisi seçer. Yönetici oluşunca bağlantı geçersiz olur.
+- **Panel kodunu güncellemek**: bu depoda yeni commit atın, `APP_REF` değerini yeni commit kimliğiyle değiştirip projeyi güncelleyin. Veri korunur.
+- **Parola unutulursa**: `.env` içine `PANEL_RESET_ADMIN=1` ekleyip projeyi yeniden başlatın; yönetici hesabı silinir ve günlükte yeni kurulum bağlantısı çıkar. Yeni hesabı oluşturduktan sonra bu satırı **mutlaka kaldırın**. Site ve içerik etkilenmez.
+- **Yedek**: panelde «Hesap ve yedek» sayfasından «Yedeği indir (ZIP)» + Hostinger VPS yedekleri. Veri klasörü: `/var/lib/cizgiyapi/data`.
+- **Eski siteye dönmek**: `cizgiyapi-yonetim` projesini durdurun; `cizgiyapi-canli` (statik kopya) otomatik olarak yeniden yayın yapar.
+- **Kaldırmak**: projeyi silin. İsterseniz `/var/lib/cizgiyapi` klasörünü de silin.
+
+## Testler
+- `pytest tests/test_panel.py` — arka uç (28 test).
+- `bash tests/run_ui.sh` — gerçek tarayıcıda (Playwright + Chrome) arayüz ve uçtan uca akış, ~60 kontrol.
+- `tools/rehearse_deploy.py` — kurulum zinciri provası (yukarıda).
+
+## Güvenlik notları
+- Parolalar scrypt ile özetlenir; oturum çerezi `HttpOnly`/`Secure`/`SameSite`; CSRF belirteci + Origin denetimi; giriş denemeleri sınırlı; katı CSP.
+- Depoda parola/anahtar yoktur; gizli anahtar `/data/secret_key` içinde sunucuda üretilir.
+- Depo herkese açıktır: panel kodunun gizli olmasına güvenilmez, koruma kimlik doğrulamasıdır.
