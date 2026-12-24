@@ -32,4 +32,6 @@ Not: çeviriler Claude tarafından yazılmıştır. Yayından önce her dili ana
 
 ## Yayına alma
 
-`out/` içeriğini `cizgiyapi-v2` dalına kopyalayın ve sunucudaki önizleme projesini yeniden başlatın.
+Önizleme: `out/` içeriğini `cizgiyapi-v2` dalına kopyalayın ve sunucudaki önizleme projesini yeniden başlatın (sayfalar `noindex` taşır).
+
+Canlı alan adı: `SITE_URL=https://alanadi.com OUT_DIR=out_prod python3 build.py` mutlak canonical/hreflang/og adreslerini, `sitemap.xml` ve `robots.txt` dosyalarını üretir ve `noindex` koymaz. Çıktıyı `cizgiyapi-canli` dalına kopyalayın ve sunucudaki canlı projeyi yeniden başlatın. Alan adı değişirse yalnızca `SITE_URL` değişir.

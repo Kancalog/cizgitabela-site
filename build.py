@@ -4,6 +4,11 @@
 Kullanım:  python3 build.py            tüm dilleri üretir (out/ temizlenir)
            python3 build.py en --keep  yalnızca bir dili üretir, diğer dosyalara dokunmaz
 Çıktı:     out/  (düz HTML dosyaları; Türkçe öneksiz, diğer diller en-, de-, ru-, ro-, ar- önekli)
+
+Canlı yayın: SITE_URL=https://alanadi.com python3 build.py
+           → mutlak canonical/hreflang/og adresleri, sitemap.xml ve robots.txt üretilir; noindex kalkar.
+           SITE_URL verilmezse önizleme üretilir (noindex, göreli adresler).
+           OUT_DIR=klasör verilirse çıktı out/ yerine o klasöre yazılır.
 """
 import os, sys, html, shutil, hashlib, importlib, re
 
@@ -15,7 +20,8 @@ from langs import LANGS, BY, MIN_DIGITS, NAME_TR
 import content_tr as TRC
 L = BY[LANG]
 UI, PRODUCTS, GROUPS = C.UI, C.PRODUCTS, C.GROUPS
-OUT = os.path.join(HERE, 'out')
+OUT = os.environ.get('OUT_DIR') or os.path.join(HERE, 'out')
+SITE_URL = os.environ.get('SITE_URL', '').strip().rstrip('/')     # boş: önizleme (noindex)
 PREFIX = '' if LANG == 'tr' else LANG + '-'
 
 
@@ -283,18 +289,37 @@ def footer():
          e(UI['footer_copy']), e(UI['footer_note']), wa_link(), ic('wa'))
 
 
-def shell(fname, title, desc, body, active=None, extra_head=''):
+def abs_url(fname):
+    """Canlı adres (SITE_URL ile). Türkçe ana sayfa kök adrese gider."""
+    return SITE_URL + '/' + ('' if fname == 'index.html' else fname)
+
+
+def shell(fname, title, desc, body, active=None, extra_head='', og_img=None, noindex=False):
     base = fname[len(PREFIX):]
-    alts = ''.join('<link rel="alternate" hreflang="%s" href="%s%s">\n' % (x['code'], x['prefix'], base) for x in LANGS)
-    alts += '<link rel="alternate" hreflang="x-default" href="%s">\n' % base
+    if SITE_URL:
+        seo = ''
+        if not noindex:                                # canlıda 404 sayfaları canonical/hreflang taşımaz
+            img = og_img or 'img/hero-%s.jpg' % C.HERO_SLIDES[0]
+            w, h = (2000, 1000) if os.path.basename(img).startswith('hero-') else (1200, 900)
+            seo = '<link rel="canonical" href="%s">\n' % abs_url(fname)
+            seo += ''.join('<link rel="alternate" hreflang="%s" href="%s">\n' % (x['code'], abs_url(x['prefix'] + base)) for x in LANGS)
+            seo += '<link rel="alternate" hreflang="x-default" href="%s">\n' % abs_url(base)
+            seo += ('<meta property="og:url" content="%s"><meta property="og:site_name" content="%s">\n'
+                    '<meta property="og:image" content="%s/%s"><meta property="og:image:width" content="%d">'
+                    '<meta property="og:image:height" content="%d"><meta name="twitter:card" content="summary_large_image">\n'
+                    ) % (abs_url(fname), e(UI['site_name']), SITE_URL, img, w, h)
+    else:                                              # önizleme: göreli adresler
+        seo = ''.join('<link rel="alternate" hreflang="%s" href="%s%s">\n' % (x['code'], x['prefix'], base) for x in LANGS)
+        seo += '<link rel="alternate" hreflang="x-default" href="%s">\n' % base
+    robots = '<meta name="robots" content="noindex">\n' if (noindex or not SITE_URL) else ''
     fonts = ''
     if LANG == 'ar':
         fonts = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&amp;display=swap">\n'
-    extra_head = fonts + alts + extra_head
+    extra_head = fonts + seo + extra_head
     doc = (
         '<!doctype html>\n<html lang="%s" dir="%s">\n<head>\n<meta charset="utf-8">\n'
         '<meta name="viewport" content="width=device-width,initial-scale=1">\n'
-        '<meta name="robots" content="noindex">\n<title>%s</title>\n<meta name="description" content="%s">\n'
+        '%s<title>%s</title>\n<meta name="description" content="%s">\n'
         '<meta name="theme-color" content="#101214">\n'
         '<meta property="og:type" content="website"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:locale" content="%s">\n'
         '<link rel="icon" href="favicon.svg" type="image/svg+xml">\n'
@@ -303,7 +328,7 @@ def shell(fname, title, desc, body, active=None, extra_head=''):
         '<link rel="stylesheet" href="site.css?v=%s">\n%s'
         '<script>document.documentElement.className+=" js"</script>\n</head>\n<body>\n%s\n<main id="main">\n%s\n</main>\n%s\n'
         '<script src="site.js?v=%s" defer></script>\n</body>\n</html>\n'
-    ) % (C.LANG, C.DIR, e(title), e(desc), e(title), e(desc), C.OG_LOCALE, CSS_V, extra_head, header(active, base), body, footer(), JS_V)
+    ) % (C.LANG, C.DIR, robots, e(title), e(desc), e(title), e(desc), C.OG_LOCALE, CSS_V, extra_head, header(active, base), body, footer(), JS_V)
     if C.DIR == 'rtl':
         doc = doc.replace(' →<', ' ←<')
     with open(os.path.join(OUT, fname), 'w', encoding='utf-8') as f:
@@ -483,7 +508,7 @@ def page_product(slug):
     related = '<section class="sec alt"><div class="wrap">%s<div class="pgrid c3">%s</div></div></section>' % (
         sec_head(UI['products_kicker'], UI['related_h']), ''.join(card(s) for s in p['related']))
     body = hero + '<div class="wrap pbody"><div class="pmain">%s</div>%s</div>' % (main, side) + related + cta_band(system=slug)
-    shell(pdir(slug), p['title'] + ' | ' + UI['site_name'], p['meta'], body, 'products')
+    shell(pdir(slug), p['title'] + ' | ' + UI['site_name'], p['meta'], body, 'products', og_img='img/%s.jpg' % slug)
 
 
 def page_about():
@@ -627,14 +652,14 @@ def page_contact():
 def page_404():
     body = ('<section class="nf"><div class="wrap"><h1>%s</h1><p>%s</p><a class="btn btn-ink" href="%s">%s</a></div></section>'
             % (e(UI['not_found_h']), e(UI['not_found_p']), href('index'), e(UI['back_home'])))
-    shell('404.html' if LANG == 'tr' else PREFIX + '404.html', UI['not_found_h'] + ' | ' + UI['site_name'], UI['not_found_p'], body)
+    shell('404.html' if LANG == 'tr' else PREFIX + '404.html', UI['not_found_h'] + ' | ' + UI['site_name'], UI['not_found_p'], body, noindex=True)
 
 
 # ----------------------------------------------------------------- yazdır
 def copy_static():
     os.makedirs(OUT, exist_ok=True)
     for fn in os.listdir(OUT):
-        if fn.endswith('.html'):
+        if fn.endswith('.html') or fn in ('sitemap.xml', 'robots.txt'):
             os.remove(os.path.join(OUT, fn))
     for f in ('site.css', 'site.js', 'favicon.svg'):
         shutil.copy(os.path.join(HERE, 'static', f), OUT)
@@ -659,6 +684,26 @@ def build_lang():
         print('UYARI [%s]: %d metin çevrilmemiş' % (LANG, len(miss)))
 
 
+def write_sitemap():
+    """sitemap.xml (tüm diller, hreflang karşılıklarıyla) ve robots.txt. 404 sayfaları dışarıda kalır."""
+    prefixes = [x['prefix'] for x in LANGS if x['prefix']]
+    bases = sorted(f for f in os.listdir(OUT)
+                   if f.endswith('.html') and f != '404.html' and not any(f.startswith(p) for p in prefixes))
+    lines = ['<?xml version="1.0" encoding="UTF-8"?>',
+             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
+    for base in bases:
+        alts = ''.join('<xhtml:link rel="alternate" hreflang="%s" href="%s"/>' % (x['code'], html.escape(abs_url(x['prefix'] + base)))
+                       for x in LANGS)
+        alts += '<xhtml:link rel="alternate" hreflang="x-default" href="%s"/>' % html.escape(abs_url(base))
+        for x in LANGS:
+            lines.append('<url><loc>%s</loc>%s</url>' % (html.escape(abs_url(x['prefix'] + base)), alts))
+    lines.append('</urlset>')
+    with open(os.path.join(OUT, 'sitemap.xml'), 'w', encoding='utf-8') as f:
+        f.write('\n'.join(lines) + '\n')
+    with open(os.path.join(OUT, 'robots.txt'), 'w', encoding='utf-8') as f:
+        f.write('User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n' % SITE_URL)
+
+
 def main():
     explicit = any(not a.startswith('--') for a in sys.argv[1:])
     if not explicit:                                   # tüm diller
@@ -666,6 +711,8 @@ def main():
         copy_static()
         for l in LANGS:
             subprocess.run([sys.executable, os.path.abspath(__file__), l['code'], '--keep'], check=True)
+        if SITE_URL:
+            write_sitemap()
         print('toplam', len([f for f in os.listdir(OUT) if f.endswith('.html')]), 'sayfa,', len(LANGS), 'dil')
         return
     if '--keep' not in sys.argv:
