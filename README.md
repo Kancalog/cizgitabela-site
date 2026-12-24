@@ -40,5 +40,6 @@ Kurulum zincirini Docker olmadan denemek: `python3 tools/rehearse_deploy.py /opt
 
 ## Güvenlik notları
 - Parolalar scrypt ile özetlenir; oturum çerezi `HttpOnly`/`Secure`/`SameSite`; CSRF belirteci + Origin denetimi; giriş denemeleri sınırlı; katı CSP.
+- Panel Traefik arkasında çalışır: waitress `X-Forwarded-*` başlıklarını silmemelidir (`panel/serve.py → serve_options`), yoksa adres `http` görünür ve her yazma isteği «İstek kaynağı doğrulanamadı» ile reddedilir. Ayrıca kaynak denetimi `PUBLIC_URL` adresini de kabul eder. Bu davranış `test_post_works_behind_traefik_with_real_waitress` ve `tools/rehearse_deploy.py` ile korunur.
 - Depoda parola/anahtar yoktur; gizli anahtar `/data/secret_key` içinde sunucuda üretilir.
 - Depo herkese açıktır: panel kodunun gizli olmasına güvenilmez, koruma kimlik doğrulamasıdır.

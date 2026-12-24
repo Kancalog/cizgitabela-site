@@ -76,16 +76,20 @@ def create_app(cfg=None):
             return None
         return u
 
+    public_origin = public_url.rstrip('/')
+
     def origin_ok():
+        # Kendi adresimizden (istekteki ana makine ya da yapılandırılmış PUBLIC_URL) gelmeyen yazma isteği reddedilir.
+        # PUBLIC_URL'nin de kabul edilmesi, proxy başlıkları (X-Forwarded-*) eksik/yanlış olsa bile paneli kilitlemez.
         host_url = request.host_url.rstrip('/')
         origin = request.headers.get('Origin')
         if origin:
-            return origin == host_url
+            return origin in (host_url, public_origin)
         sfs = request.headers.get('Sec-Fetch-Site')
         if sfs:
             return sfs in ('same-origin', 'none')
         ref = request.headers.get('Referer', '')
-        return ref.startswith(host_url + '/')
+        return ref.startswith(host_url + '/') or ref.startswith(public_origin + '/')
 
     def body():
         if request.content_length and request.content_length > 400_000:

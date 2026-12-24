@@ -685,3 +685,63 @@ def test_published_files_are_world_readable_even_with_strict_umask(tmp_path):
         assert (site / 'releases' / rid / 'img').is_dir()
     finally:
         os.umask(old)
+
+
+# ---------------------------------------------------------------- Traefik arkasında (üretim) davranışı
+def test_origin_accepts_configured_public_url_even_without_proxy_headers(tmp_path):
+    """Proxy başlıkları (X-Forwarded-*) eksik olsa bile kendi genel adresimizden gelen yazma isteği geçmeli."""
+    app = make_app(tmp_path)
+    c = app.test_client()                                        # istek adresi http://localhost
+    r = c.post('/yonetim/api/oturum', headers={'Origin': 'https://cizgiyapisistemleri.com'})
+    assert r.status_code == 405, r.get_json()                    # denetimi geçti, yöntem desteklenmiyor
+    r = c.post('/yonetim/api/oturum', headers={'Origin': 'https://kotu.example'})
+    assert r.status_code == 403
+    r = c.post('/yonetim/api/oturum', headers={'Origin': 'https://cizgiyapisistemleri.com.kotu.example'})
+    assert r.status_code == 403                                  # önek benzerliği yetmez
+    r = c.post('/yonetim/api/oturum', headers={'Referer': 'https://cizgiyapisistemleri.com/yonetim/giris'})
+    assert r.status_code == 405
+    r = c.post('/yonetim/api/oturum')                            # kaynak bilgisi hiç yok
+    assert r.status_code == 403
+
+
+def test_post_works_behind_traefik_with_real_waitress(tmp_path):
+    """Üretimde yaşanan hata: waitress X-Forwarded-* başlıklarını siliyordu; adres http görününce kurulum ve giriş dahil
+    her POST «İstek kaynağı doğrulanamadı» ile reddediliyordu. Burada gerçek waitress + Traefik benzeri başlıklar denenir."""
+    import http.client
+    import threading
+    from waitress import create_server
+    import serve as serve_mod                                   # panel/serve.py
+
+    app = make_app(tmp_path, SKIP_STARTUP=True)
+    srv = create_server(app, host='127.0.0.1', port=0, **serve_mod.serve_options())
+    threading.Thread(target=srv.run, daemon=True).start()
+    port = int(srv.effective_port)
+    proxy = {'Host': 'cizgiyapisistemleri.com', 'X-Forwarded-Proto': 'https', 'X-Forwarded-Host': 'cizgiyapisistemleri.com',
+             'X-Forwarded-For': '203.0.113.7', 'Origin': 'https://cizgiyapisistemleri.com', 'X-Panel': '1',
+             'Content-Type': 'application/json'}
+
+    def call(method, path, body=None, **hdr):
+        h = dict(proxy)
+        h.update(hdr)
+        c = http.client.HTTPConnection('127.0.0.1', port, timeout=10)
+        c.request(method, path, body=json.dumps(body) if body is not None else None, headers=h)
+        r = c.getresponse()
+        txt = r.read().decode('utf-8')
+        c.close()
+        return r.status, txt
+
+    try:
+        assert call('POST', '/yonetim/api/oturum', {})[0] == 405                          # denetimi geçti
+        st, txt = call('POST', '/yonetim/api/giris', {'username': 'yok', 'password': 'yanlis-parola-1'})
+        assert st == 401 and 'hatalı' in json.loads(txt)['error']                         # uygulamanın kendi cevabı
+        assert call('POST', '/yonetim/api/oturum', {}, Origin='https://kotu.example')[0] == 403
+        last = open(tmp_path / 'data' / 'audit.log', encoding='utf-8').read().strip().splitlines()[-1]
+        assert json.loads(last)['ip'] == '203.0.113.7'                                    # gerçek istemci IP'si (X-Forwarded-For)
+        # proxy olmadan doğrudan erişim (geliştirme): kendi adresinden gelen istek de geçer
+        c = http.client.HTTPConnection('127.0.0.1', port, timeout=10)
+        c.request('POST', '/yonetim/api/oturum', body='{}', headers={'Origin': 'http://127.0.0.1:%d' % port,
+                                                                      'Content-Type': 'application/json'})
+        assert c.getresponse().status == 405
+        c.close()
+    finally:
+        srv.close()

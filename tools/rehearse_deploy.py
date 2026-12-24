@@ -3,7 +3,7 @@
 compose içindeki satır içi başlatıcı → kodu 'GitHub'dan' indirir (yerel HTTP) → boot.py → yetkisiz kullanıcıya geçer → panel açılır.
 Python 3.12 yorumlayıcısı herkesin erişebildiği bir yolda (ör. /opt/py312) ve kök yetkisi gerekir.
 Kullanım: python3 tools/rehearse_deploy.py /opt/py312/bin/python3.12"""
-import http.server, json, os, shutil, signal, socket, subprocess, sys, tarfile, tempfile, threading, time, urllib.request
+import http.client, http.server, json, os, shutil, signal, socket, subprocess, sys, tarfile, tempfile, threading, time, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PY = sys.argv[1] if len(sys.argv) > 1 else sys.executable
@@ -121,6 +121,17 @@ def main():
         except urllib.error.HTTPError as e:
             code_ = e.code
         check(code_ == want, '%s → %s (beklenen %s)' % (path, code_, want))
+
+    def proxied(origin):                                       # Traefik'in ilettiği başlıklarla yazma isteği
+        c = http.client.HTTPConnection('127.0.0.1', port, timeout=5)
+        c.request('POST', '/yonetim/api/oturum', body='{}', headers={
+            'Host': 'cizgiyapisistemleri.com', 'X-Forwarded-Proto': 'https', 'X-Forwarded-Host': 'cizgiyapisistemleri.com',
+            'X-Forwarded-For': '203.0.113.7', 'Origin': origin, 'Content-Type': 'application/json'})
+        st = c.getresponse().status
+        c.close()
+        return st
+    check(proxied('https://cizgiyapisistemleri.com') == 405, 'Traefik benzeri başlıklarla POST kaynak denetimini geçiyor (405; 403 olmamalı)')
+    check(proxied('https://kotu.example') == 403, 'yabancı kaynaklı POST reddediliyor')
 
     print('2. yeniden başlatma (önbellekten, ağ olmadan)')
     n_before = len(hits)
