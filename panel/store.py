@@ -982,7 +982,11 @@ class Store:
         self.cleanup_tmp()
         self.ensure_seeded()
         clean = self.current_id() is not None and self.draft_published()     # geçişten ÖNCE ölçülür
-        added = self.migrate()
+        try:
+            added = self.migrate()
+        except Exception as e:                           # açılışı asla düşürmesin; üretici eksik metinleri tohumdan tamamlar
+            log('TASLAK GEÇİŞİ BAŞARISIZ (açılış sürüyor):', repr(e))
+            added = 0
         ok = self.selftest()
         if self.current_id() is None:
             try:

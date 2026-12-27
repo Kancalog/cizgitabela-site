@@ -915,3 +915,22 @@ def test_rollback_to_release_without_new_fields_restores_them_in_draft(tmp_path)
     assert st.text('tr', '/UI/profile_h') == 'Profil kesiti' and st.text('tr', '/UI/profile_k/se')
     r = cli.post('/yonetim/api/metin', {'items': [{'ptr': '/UI/profile_k/se', 'lang': 'tr', 'value': 'Mastik'}]})
     assert r.status_code == 200
+
+
+def test_startup_survives_failing_migration(tmp_path, monkeypatch):
+    """Taslak geçişi bir nedenle başarısız olsa bile panel açılır, site yayınlanır ve eksik metinler üretici tarafından tamamlanır."""
+    import store as storemod
+
+    def boom(self):
+        raise RuntimeError('deneme')
+    monkeypatch.setattr(storemod.Store, 'migrate', boom)
+    app = make_app(tmp_path)
+    st = app.extensions['panel']['store']
+    assert st.current_id() and (tmp_path / 'site' / 'current' / 'index.html').is_file()
+    # eski taslakla da (yeni alanlar yok) yeniden başlatılabilir ve yayın derlenebilir
+    strip_new_keys(tmp_path)
+    app2 = make_app(tmp_path)
+    st2 = app2.extensions['panel']['store']
+    assert st2.current_id() == st.current_id()
+    assert st2.publish('test', 'geçişsiz')['pages'] == 186
+    assert 'class="rv prof"' in read(str(tmp_path / 'site' / 'current' / 'urun-panjur.html'))

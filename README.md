@@ -36,7 +36,7 @@ Kurulum zincirini Docker olmadan denemek: `python3 tools/rehearse_deploy.py /opt
 - **Kaldırmak**: projeyi silin. İsterseniz `/var/lib/cizgiyapi` klasörünü de silin.
 
 ## Testler
-- `pytest tests/test_panel.py` — arka uç (37 test; taslak geçişi, otomatik yayın koşulu, geri alma, her ürün sayfasında profil bölümü dahil).
+- `pytest tests/test_panel.py` — arka uç (38 test; taslak geçişi, otomatik yayın koşulu, geri alma, her ürün sayfasında profil bölümü dahil).
 - `bash tests/run_ui.sh` — gerçek tarayıcıda (Playwright + Chrome) arayüz ve uçtan uca akış, ~60 kontrol.
 - `tools/rehearse_deploy.py` — kurulum zinciri provası (yukarıda).
 
