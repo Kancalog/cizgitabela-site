@@ -228,7 +228,7 @@ def test_menu_and_section(env):
     assert titles == ['Sayfalar', 'Ürünler', 'Rehber yazıları', 'Ortak metinler']
     ids = [i['id'] for m in j['menu'] for i in m['items']]
     assert len(ids) == 36 and 'urun-kis-bahcesi' in ids and 'ui-menu' in ids
-    assert sum(i['count'] for m in j['menu'] for i in m['items']) == 972
+    assert sum(i['count'] for m in j['menu'] for i in m['items']) == 985
     s = cli.get('/yonetim/api/bolum/urun-kis-bahcesi').get_json()
     flds = [f for g in s['groups'] for f in g['fields']]
     assert len(flds) == 35 and flds[0]['ptr'] == PTR_TITLE and flds[0]['v'].startswith('Kış Bahçesi')
@@ -745,3 +745,173 @@ def test_post_works_behind_traefik_with_real_waitress(tmp_path):
         c.close()
     finally:
         srv.close()
+
+
+# ------------------------------------------------------------------------------------------------ profil kesiti bölümü
+LANGS6 = ['tr', 'en', 'de', 'ru', 'ro', 'ar']
+KINDS = ['al', 'pa', 'ep', 'gl', 'iv', 'st', 'fo', 'fb', 'se']
+NEW_UI = ['profile_h', 'profile_p', 'profile_3d', 'profile_2d', 'profile_k']
+
+
+def strip_new_keys(tmp):
+    """Önceki sürümle kurulmuş bir taslağı taklit eder: yeni alanları içerikten ve çeviri durumundan siler."""
+    draft = tmp / 'data' / 'draft'
+    for l in LANGS6:
+        p = draft / 'content' / (l + '.json')
+        d = json.load(open(p, encoding='utf-8'))
+        for k in NEW_UI:
+            d['UI'].pop(k)
+        open(p, 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, indent=1) + '\n')
+    mp = draft / 'meta.json'
+    m = json.load(open(mp, encoding='utf-8'))
+    for thl in m['th'].values():
+        for k in [k for k in thl if k.startswith('/UI/profile_')]:
+            del thl[k]
+    open(mp, 'w', encoding='utf-8').write(json.dumps(m, ensure_ascii=False, indent=1) + '\n')
+
+
+def product_slugs():
+    return sorted(json.load(open(os.path.join(ROOT, 'gen', 'static', 'kesit', 'manifest.json'), encoding='utf-8')))
+
+
+def test_every_product_page_has_profile_section_in_every_language(env):
+    cli, tmp = env
+    cur = tmp / 'site' / 'current'
+    slugs = product_slugs()
+    assert len(slugs) == 18
+    seed = {l: json.load(open(os.path.join(ROOT, 'seed', 'content', l + '.json'), encoding='utf-8')) for l in LANGS6}
+    for l in LANGS6:
+        ui = seed[l]['UI']
+        for slug in slugs:
+            f = ('' if l == 'tr' else l + '-') + 'urun-%s.html' % slug
+            s = read(str(cur / f))
+            assert s.count('class="rv prof"') == 1, f
+            assert '<h2>%s</h2>' % ui['profile_h'] in s, f
+            for v in ('3b', '2b'):
+                assert 'kesit/%s-%s.svg?v=' % (slug, v) in s, f
+                assert (cur / 'kesit' / ('%s-%s.svg' % (slug, v))).is_file()
+            legend = re.findall(r'<i class="k-([a-z]{2})" aria-hidden="true"></i>([^<]+)</li>', s)
+            assert legend and all(k in KINDS and txt == ui['profile_k'][k] for k, txt in legend), f
+            assert re.search(r'<img src="kesit/[^"]+" alt="[^"]+ — [^"]+" width="800" height="600"', s), f
+        # ürün olmayan sayfalarda bölüm yok
+        assert 'class="rv prof"' not in read(str(cur / (('' if l == 'tr' else l + '-') + 'index.html')))
+
+
+def test_drawings_are_text_free_original_svgs():
+    d = os.path.join(ROOT, 'gen', 'static', 'kesit')
+    names = sorted(f for f in os.listdir(d) if f.endswith('.svg'))
+    assert len(names) == 36
+    for f in names:
+        s = open(os.path.join(d, f), encoding='utf-8').read()
+        assert s.startswith('<svg') and '<text' not in s and 'href=' not in s and '<script' not in s.lower(), f
+        assert len(s) < 200_000, f
+
+
+def test_migration_publishes_when_nothing_was_pending(tmp_path):
+    cli = Cli(make_app(tmp_path))
+    st = cli.store
+    strip_new_keys(tmp_path)
+    st.publish('test', 'eski taslak')                                   # yayındaki sürüm = taslak (bekleyen değişiklik yok)
+    before, n_before = st.current_id(), len(st.releases())
+    assert st.draft_published()
+    app2 = make_app(tmp_path)                                           # yeniden başlatma = yeni sürüm kodu
+    st2 = app2.extensions['panel']['store']
+    for l in LANGS6:
+        ui = st2.doc(l)['UI']
+        assert ui['profile_h'] and set(ui['profile_k']) == set(KINDS)
+    assert st2.current_id() != before and len(st2.releases()) == n_before + 1
+    top = st2.releases()[0]
+    assert top['kind'] == 'guncelleme' and top['by'] == 'sistem' and top['current']
+    assert st2.draft_published() and st2.summary()['dirty'] is False
+    assert 'class="rv prof"' in read(str(tmp_path / 'site' / 'current' / 'urun-kis-bahcesi.html'))
+    assert all(not any(p.startswith('/UI/profile_') for p in st2.stale_set(l)) for l in LANGS6[1:])
+    assert st2.summary()['stale'] == {l: 0 for l in LANGS6[1:]}
+    # tekrar başlatmada yeni yayın ya da değişiklik olmaz
+    cur = st2.current_id()
+    st3 = make_app(tmp_path).extensions['panel']['store']
+    assert st3.current_id() == cur and len(st3.releases()) == n_before + 1 and st3.migrate() == 0
+
+
+def test_migration_keeps_user_edits_and_does_not_publish_pending_work(tmp_path):
+    cli = Cli(make_app(tmp_path))
+    cli.setup()
+    st = cli.store
+    strip_new_keys(tmp_path)
+    st.publish('test', 'eski taslak')
+    live = st.current_id()
+    r = cli.post('/yonetim/api/metin', {'items': [
+        {'ptr': PTR_LEAD, 'lang': 'tr', 'value': 'Benim yazdığım giriş metni.'},
+        {'ptr': '/UI/what_h', 'lang': 'en', 'value': 'My own heading'},
+        {'ptr': '/UI/what_h', 'lang': 'tr', 'value': 'Nedir bu sistem?'}]})
+    assert r.status_code == 200, r.get_json()
+    tr_before = open(tmp_path / 'data' / 'draft' / 'content' / 'tr.json', encoding='utf-8').read()
+    st2 = make_app(tmp_path).extensions['panel']['store']
+    assert st2.current_id() == live and len(st2.releases()) == len(st.releases())     # bekleyen iş otomatik yayınlanmaz
+    assert st2.summary()['dirty'] is True
+    assert st2.text('tr', PTR_LEAD) == 'Benim yazdığım giriş metni.'
+    assert st2.text('en', '/UI/what_h') == 'My own heading' and st2.text('tr', '/UI/what_h') == 'Nedir bu sistem?'
+    assert st2.text('tr', '/UI/profile_h') == 'Profil kesiti' and st2.text('ar', '/UI/profile_k/al')
+    # düzenlenmiş Türkçe dışında hiçbir şey değişmedi: yalnızca yeni anahtarlar eklendi
+    tr_after = json.load(open(tmp_path / 'data' / 'draft' / 'content' / 'tr.json', encoding='utf-8'))
+    tr_after['UI'] = {k: v for k, v in tr_after['UI'].items() if k not in NEW_UI}
+    assert tr_after == json.loads(tr_before)
+    # yeni alanların çevirileri güncel sayılır; düzenlenen alanın çevirisi (Türkçesi değiştiği için) bekler
+    stale_en = st2.stale_set('en')
+    assert not any(p.startswith('/UI/profile_') for p in stale_en) and PTR_LEAD in stale_en
+    # panel yeni alanları bölümde gösterir ve kaydedebilir
+    cli2 = Cli(make_app(tmp_path))
+    cli2.login()
+    sec = cli2.get('/yonetim/api/bolum/ui-urun').get_json()
+    ptrs = [f['ptr'] for g in sec['groups'] for f in g['fields']]
+    assert '/UI/profile_h' in ptrs and '/UI/profile_k/gl' in ptrs
+    r = cli2.post('/yonetim/api/metin', {'items': [{'ptr': '/UI/profile_k/gl', 'lang': 'tr', 'value': 'Isıcam / cam'}]})
+    assert r.status_code == 200 and cli2.store.text('tr', '/UI/profile_k/gl') == 'Isıcam / cam'
+
+
+def test_generator_fills_missing_texts_from_seed_defaults(tmp_path):
+    """Eski bir taslak (yeni alanlar yok) ya da geri alınan eski sürüm de derlenebilmeli."""
+    import subprocess
+    cdir = tmp_path / 'content'
+    shutil.copytree(os.path.join(ROOT, 'seed', 'content'), cdir)
+    for l in LANGS6:
+        p = cdir / (l + '.json')
+        d = json.load(open(p, encoding='utf-8'))
+        for k in NEW_UI:
+            d['UI'].pop(k)
+        open(p, 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, indent=1))
+    env = {'PATH': os.environ.get('PATH', ''), 'CONTENT_DIR': str(cdir), 'OUT_DIR': str(tmp_path / 'out'), 'SITE_URL': 'https://x.test',
+           'SETTINGS_FILE': os.path.join(ROOT, 'seed', 'settings.json'), 'IMG_DIR': os.path.join(ROOT, 'seed', 'img'), 'LC_ALL': 'C.UTF-8'}
+    r = subprocess.run([sys.executable, '-I', os.path.join(ROOT, 'gen', 'build.py')], env=env, cwd=ROOT, capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr[-400:]
+    s = read(str(tmp_path / 'out' / 'ar-urun-surme-cam.html'))
+    assert 'class="rv prof"' in s and 'مقطع القطاع' in s
+
+
+def test_validate_build_catches_missing_drawing(env):
+    cli, tmp = env
+    cur = os.path.realpath(str(tmp / 'site' / 'current'))
+    bad = tmp / 'bozuk'
+    shutil.rmtree(bad, ignore_errors=True)
+    shutil.copytree(cur, bad)
+    assert cli.store.validate_build(str(bad), public=True) == []
+    os.unlink(bad / 'kesit' / 'panjur-2b.svg')
+    probs = cli.store.validate_build(str(bad), public=True)
+    assert probs and 'profil çizimi eksik (panjur-2b.svg)' in probs[0]
+
+
+def test_rollback_to_release_without_new_fields_restores_them_in_draft(tmp_path):
+    cli = Cli(make_app(tmp_path))
+    cli.setup()
+    st = cli.store
+    strip_new_keys(tmp_path)
+    old = st.publish('test', 'eski sürüm')['id']
+    cli.post('/yonetim/api/metin', {'items': [{'ptr': PTR_LEAD, 'lang': 'tr', 'value': 'Başka bir giriş.'}]})
+    st.publish('test', 'sonraki')
+    # eski sürümün anlık görüntüsü yeni alanları taşımaz
+    snap = json.load(open(tmp_path / 'data' / 'snapshots' / old / 'content' / 'tr.json', encoding='utf-8'))
+    assert 'profile_h' not in snap['UI']
+    assert cli.post('/yonetim/api/geri-al', {'id': old}).status_code == 200
+    assert st.text('tr', PTR_LEAD) != 'Başka bir giriş.'
+    assert st.text('tr', '/UI/profile_h') == 'Profil kesiti' and st.text('tr', '/UI/profile_k/se')
+    r = cli.post('/yonetim/api/metin', {'items': [{'ptr': '/UI/profile_k/se', 'lang': 'tr', 'value': 'Mastik'}]})
+    assert r.status_code == 200

@@ -6,6 +6,7 @@ Panel adresi: `https://cizgiyapisistemleri.com/yonetim`
 ## Nasıl çalışır
 - `seed/` — sitenin başlangıç içeriği (metinler JSON, görseller). Panel ilk açılışta bunu taslak olarak kopyalar.
 - `gen/` — site üreticisi. Taslaktan 186 statik sayfa + `sitemap.xml` + `robots.txt` üretir.
+- `gen/static/kesit/` — 18 ürün sayfasındaki «Profil kesiti» bölümünün çizimleri (ürün başına 3B kesik görünüm + 2B kesit, SVG, içinde yazı yoktur). Başlık, açıklama ve renk açıklaması metinleri panelden düzenlenir («Ortak metinler → Ürün sayfalarının ortak başlıkları»); çizimlerin kendisi panelden değiştirilemez. Hepsi `tools/profil_ciz.py` ile üretilen özgün, temsili çizimlerdir (belirli bir üreticinin kataloğundan alınmamıştır). Yeniden üretmek: `/tmp/venv/bin/python tools/profil_ciz.py [ürün…] [--sheet önizleme.png]` (yalnızca geliştirme aracı; `shapely`, `numpy`, `pillow` ister ve `requirements.txt` içinde **değildir**).
 - `panel/` — Flask uygulaması (waitress ile çalışır). Giriş, metin/görsel düzenleme, önizleme, yayınlama, sürüm geçmişi, geri alma, yedek (ZIP).
 - Yayınlanan site `/site/releases/<kimlik>/` altına yazılır, `/site/current` bağlantısı tek hamlede yeni sürüme çevrilir (yarım yayın olmaz, geri alma anında).
 - Siteyi ziyaretçilere nginx verir (`/site/current`), panel yalnızca `/yonetim` yolunda çalışır.
@@ -28,13 +29,14 @@ Kurulum zincirini Docker olmadan denemek: `python3 tools/rehearse_deploy.py /opt
 ## İşletim
 - **İlk yönetici**: İlk açılışta kap günlüğüne tek kullanımlık bir kurulum bağlantısı yazılır (`…/yonetim/kurulum?token=…`, 7 gün geçerli). Bağlantıyı açan kişi kullanıcı adı ve parolayı (en az 10 karakter) kendisi seçer. Yönetici oluşunca bağlantı geçersiz olur.
 - **Panel kodunu güncellemek**: bu depoda yeni commit atın, `APP_REF` değerini yeni commit kimliğiyle değiştirip projeyi güncelleyin. Veri korunur.
+  Yeni sürümle gelen metin alanları (ör. «Profil kesiti» başlıkları) açılışta mevcut taslağa **eksik anahtarlar** olarak eklenir (`Store.migrate`); sizin düzenlediğiniz hiçbir metne dokunulmaz, yeni alanların çevirileri «güncel» sayılır. Taslakta yayınlanmamış değişiklik **yoksa** bu güncelleme siteye otomatik yayınlanır (yayın geçmişinde «Sistem» adıyla görünür); varsa yayın size bırakılır. Üretici de eksik metinleri `seed/content` içinden tamamlar, böylece eski bir taslak ya da geri alınan eski sürüm de derlenir.
 - **Parola unutulursa**: `.env` içine `PANEL_RESET_ADMIN=1` ekleyip projeyi yeniden başlatın; yönetici hesabı silinir ve günlükte yeni kurulum bağlantısı çıkar. Yeni hesabı oluşturduktan sonra bu satırı **mutlaka kaldırın**. Site ve içerik etkilenmez.
 - **Yedek**: panelde «Hesap ve yedek» sayfasından «Yedeği indir (ZIP)» + Hostinger VPS yedekleri. Veri klasörü: `/var/lib/cizgiyapi/data`.
 - **Eski siteye dönmek**: `cizgiyapi-yonetim` projesini durdurun; `cizgiyapi-canli` (statik kopya) otomatik olarak yeniden yayın yapar.
 - **Kaldırmak**: projeyi silin. İsterseniz `/var/lib/cizgiyapi` klasörünü de silin.
 
 ## Testler
-- `pytest tests/test_panel.py` — arka uç (28 test).
+- `pytest tests/test_panel.py` — arka uç (37 test; taslak geçişi, otomatik yayın koşulu, geri alma, her ürün sayfasında profil bölümü dahil).
 - `bash tests/run_ui.sh` — gerçek tarayıcıda (Playwright + Chrome) arayüz ve uçtan uca akış, ~60 kontrol.
 - `tools/rehearse_deploy.py` — kurulum zinciri provası (yukarıda).
 

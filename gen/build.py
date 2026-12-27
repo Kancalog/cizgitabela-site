@@ -22,9 +22,10 @@ import content
 CONTENT_DIR = os.environ.get('CONTENT_DIR') or os.path.join(ROOT, 'seed', 'content')
 SETTINGS_FILE = os.environ.get('SETTINGS_FILE') or os.path.join(ROOT, 'seed', 'settings.json')
 IMG_DIR = os.environ.get('IMG_DIR') or os.path.join(ROOT, 'seed', 'img')
+DEFAULTS_DIR = os.path.join(ROOT, 'seed', 'content')        # taslakta olmayan yeni metin anahtarları buradan tamamlanır
 SETTINGS = content.read_settings(SETTINGS_FILE)
-C = content.load(LANG, CONTENT_DIR, SETTINGS)
-TRC = content.load('tr', CONTENT_DIR, SETTINGS)
+C = content.load(LANG, CONTENT_DIR, SETTINGS, DEFAULTS_DIR)
+TRC = content.load('tr', CONTENT_DIR, SETTINGS, DEFAULTS_DIR)
 L = BY[LANG]
 UI, PRODUCTS, GROUPS = C.UI, C.PRODUCTS, C.GROUPS
 OUT = os.environ.get('OUT_DIR') or os.path.join(ROOT, 'out')
@@ -239,6 +240,34 @@ def contact_list():
 
 
 # ----------------------------------------------------------------- sayfa kabuğu
+# ----------------------------------------------------------------- profil kesit çizimleri (static/kesit/*.svg)
+KESIT_DIR = os.path.join(HERE, 'static', 'kesit')
+
+
+def _load_kesit():
+    """slug → o üründe kullanılan malzeme türleri (renk açıklaması için); yoksa boş."""
+    try:
+        import json
+        with open(os.path.join(KESIT_DIR, 'manifest.json'), encoding='utf-8') as f:
+            man = json.load(f)
+    except (OSError, ValueError):
+        return {}
+    out = {}
+    for slug, m in man.items():
+        vers = {}
+        for v in ('3b', '2b'):
+            fp = os.path.join(KESIT_DIR, '%s-%s.svg' % (slug, v))
+            if not os.path.isfile(fp):
+                vers = None
+                break
+            vers[v] = hashlib.md5(open(fp, 'rb').read()).hexdigest()[:8]
+        if vers:
+            out[slug] = {'kinds': m.get('kinds') or [], 'v': vers}
+    return out
+
+
+KESIT = _load_kesit()
+
 CSS_V = hashlib.md5(open(os.path.join(HERE, 'static', 'site.css'), 'rb').read()).hexdigest()[:8]
 JS_V = hashlib.md5(open(os.path.join(HERE, 'static', 'site.js'), 'rb').read()).hexdigest()[:8]
 
@@ -496,6 +525,22 @@ def page_products_index():
     shell(href('urunler'), UI['nav']['products'] + ' | ' + UI['site_name'], UI['products_sub'], body, 'products')
 
 
+def profile_section(slug, p):
+    """Ürün sayfasındaki "Profil kesiti" bölümü: 3B kesik görünüm + 2B kesit çizimi + renk açıklaması.
+    Çizimler tools/profil_ciz.py ile üretilen, metin içermeyen SVG'lerdir; yazılar (başlık, altyazı, açıklama) içerikten gelir."""
+    k = KESIT.get(slug)
+    if not k:
+        return ''
+    figs = ''.join(
+        '<figure><img src="kesit/%s-%s.svg?v=%s" alt="%s" width="800" height="600" loading="lazy" decoding="async">'
+        '<figcaption>%s</figcaption></figure>' % (slug, v, k['v'][v], e('%s — %s' % (p['title'], UI[key])), e(UI[key]))
+        for v, key in (('3b', 'profile_3d'), ('2b', 'profile_2d')))
+    legend = ''.join('<li><i class="k-%s" aria-hidden="true"></i>%s</li>' % (x, e(UI['profile_k'][x])) for x in k['kinds'])
+    return ('<section class="rv prof"><h2>%s</h2><p class="profnote">%s</p>'
+            '<div class="profcard"><div class="profgrid">%s</div><ul class="proflegend">%s</ul></div></section>') % (
+        e(UI['profile_h']), e(UI['profile_p']), figs, legend)
+
+
 def page_product(slug):
     p = PRODUCTS[slug]
     g = group_obj(p['group'])
@@ -524,6 +569,7 @@ def page_product(slug):
             t += '<tr><th scope="row">%s</th><td>%s</td><td>%s</td></tr>' % (e(a), e(b), e(c))
         t += '</tbody></table></div></section>'
         main += t
+    main += profile_section(slug, p)
     main += '<section class="rv"><h2>%s</h2><ul class="feat">%s</ul></section>' % (
         e(UI['features_h']), ''.join('<li>%s<span>%s</span></li>' % (ic('check'), e(x)) for x in p['features']))
     main += '<section class="rv"><h2>%s</h2><div class="usechips">%s</div></section>' % (
@@ -703,6 +749,13 @@ def copy_static():
             os.remove(os.path.join(OUT, fn))
     for f in ('site.css', 'site.js', 'favicon.svg'):
         shutil.copy(os.path.join(HERE, 'static', f), OUT)
+    kdst = os.path.join(OUT, 'kesit')
+    shutil.rmtree(kdst, ignore_errors=True)
+    if os.path.isdir(KESIT_DIR):
+        os.makedirs(kdst)
+        for f in sorted(os.listdir(KESIT_DIR)):
+            if f.endswith('.svg'):
+                shutil.copy(os.path.join(KESIT_DIR, f), kdst)
     imgs = IMG_DIR
     dst = os.path.join(OUT, 'img')
     if os.path.isdir(imgs):

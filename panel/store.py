@@ -119,6 +119,33 @@ def set_value(doc, toks, val):
         o[last] = val
 
 
+def add_missing(doc, seed, base, added):
+    """Tohumda olup belgede bulunmayan SÖZLÜK anahtarlarını belgeye ekler (yerinde); var olan değerlere ve listelere dokunmaz.
+    Eklenen her metin yaprağının işaretçisi (JSON pointer) `added` kümesine yazılır. Değişiklik olduysa True döner."""
+    if not (isinstance(doc, dict) and isinstance(seed, dict)):
+        return False
+    changed = False
+    for k, v in seed.items():
+        if k not in doc:
+            doc[k] = copy.deepcopy(v)
+            leaf_ptrs(v, base + [k], added)
+            changed = True
+        elif add_missing(doc[k], v, base + [k], added):
+            changed = True
+    return changed
+
+
+def leaf_ptrs(v, toks, out):
+    if isinstance(v, dict):
+        for k, x in v.items():
+            leaf_ptrs(x, toks + [k], out)
+    elif isinstance(v, list):
+        for i, x in enumerate(v):
+            leaf_ptrs(x, toks + [i], out)
+    elif isinstance(v, str):
+        out.add(labels.make_ptr(toks))
+
+
 def fold(s):
     """Arama için: büyük/küçük harf ve aksan duyarsız (ı/İ/i, ş/s, ğ/g ... aynı sayılır)."""
     s = unicodedata.normalize('NFKD', s.replace('ı', 'i'))
@@ -219,6 +246,51 @@ class Store:
             self._cache.clear()
             log('taslak içerik tohumdan oluşturuldu')
             return True
+
+    def migrate(self):
+        """Yeni sürümle gelen metin alanlarını MEVCUT taslağa ekler; kullanıcının düzenlemelerine dokunmaz.
+        1) Tohumda olup taslakta olmayan sözlük anahtarları (ör. yeni bir başlık) tohumdan kopyalanır.
+        2) Çeviri durumunda (meta.th) kaydı bulunmayan alanlar, çevirisi doluysa 'güncel' sayılır (tohum çevirileri zaten
+           Türkçesiyle birlikte gelir; ilk kurulumda da böyle yapılır). Kullanıcı bir çeviriyi boşaltmışsa kaydı '' olarak
+           durur ve dokunulmaz. İşlem tekrar çalıştırılabilir: yapılacak bir şey yoksa hiçbir dosyayı yazmaz.
+        Eklenen alan sayısını döndürür."""
+        with self.lock:
+            added_n, docs, th_new = 0, {}, False
+            meta = copy.deepcopy(self.meta())
+            th = meta.setdefault('th', {})
+            for l in LANGS:
+                path = os.path.join(self.cdir, l + '.json')
+                doc = copy.deepcopy(self.doc(l))
+                added = set()
+                if add_missing(doc, read_json(os.path.join(self.seed, 'content', l + '.json')), [], added):
+                    docs[l] = doc
+                    added_n += len(added)
+            for l, d in docs.items():
+                write_atomic(os.path.join(self.cdir, l + '.json'), dump_json(d))
+            if docs:
+                self._index_cache = None
+            tr = docs.get('tr') or self.doc('tr')
+            for l in LANGS[1:]:
+                cur = docs.get(l) or self.doc(l)
+                thl = th.setdefault(l, {})
+                for p in self.editable:
+                    if p in thl:
+                        continue
+                    v = get_value(cur, labels.tokens(p))
+                    if isinstance(v, str) and v.strip():
+                        thl[p] = h12(get_value(tr, labels.tokens(p)) or '')
+                        th_new = True
+            if docs or th_new:
+                meta['rev'] = int(meta.get('rev', 0)) + 1
+                write_atomic(self.mfile, dump_json(meta))
+                log('taslak yeni sürümün metinleriyle tamamlandı (%d alan)' % added_n)
+            return added_n
+
+    def draft_published(self):
+        """Taslak, şu an yayındaki sürümle birebir aynı mı (yayınlanmamış değişiklik yok mu)?"""
+        cur = self.current_id()
+        rec = next((r for r in self._rel_list() if r['id'] == cur), None)
+        return rec is not None and rec.get('hash') == self.draft_hash()
 
     # ------------------------------------------------------------------ belge okuma (değişiklik izlemeli önbellek)
     def _read_cached(self, path):
@@ -641,6 +713,7 @@ class Store:
             miss, extra = sorted(set(exp) - set(files)), sorted(set(files) - set(exp))
             problems.append('Sayfa listesi beklenenden farklı (eksik: %s; fazla: %s).' % (miss[:3], extra[:3]))
         img_ok = set(os.listdir(os.path.join(out, 'img'))) if os.path.isdir(os.path.join(out, 'img')) else set()
+        kes_ok = set(os.listdir(os.path.join(out, 'kesit'))) if os.path.isdir(os.path.join(out, 'kesit')) else set()
         for f in files:
             try:
                 with open(os.path.join(out, f), encoding='utf-8') as fh:
@@ -659,6 +732,9 @@ class Store:
             for m in set(re.findall(r'img/([a-z0-9-]+\.jpg)', s)):
                 if m not in img_ok:
                     problems.append('%s: görsel eksik (%s).' % (f, m))
+            for m in set(re.findall(r'kesit/([a-z0-9-]+\.svg)', s)):
+                if m not in kes_ok:
+                    problems.append('%s: profil çizimi eksik (%s).' % (f, m))
             if len(problems) > 12:
                 break
         if public and not problems:
@@ -794,6 +870,7 @@ class Store:
                 os.replace(self.imgdir, old)
                 os.replace(tmpimg, self.imgdir)
                 shutil.rmtree(old, ignore_errors=True)
+                self.migrate()                  # eski sürümde bulunmayan yeni alanlar taslağa tekrar eklenir (düzenleme bozulmasın)
             # 2) yayını o sürüme çevir (yeniden derleme gerekmez)
             self._switch_current(rid)
             self.audit(who, 'geri-al', rid, ip)
@@ -904,10 +981,19 @@ class Store:
         public_dir(os.path.join(self.site, 'releases'))
         self.cleanup_tmp()
         self.ensure_seeded()
+        clean = self.current_id() is not None and self.draft_published()     # geçişten ÖNCE ölçülür
+        added = self.migrate()
         ok = self.selftest()
         if self.current_id() is None:
             try:
                 self.publish('sistem', 'İlk kurulum (başlangıç içeriği)', kind='baslangic')
             except PanelError as e:
                 log('İLK YAYIN BAŞARISIZ:', e.msg, e.extra)
+        elif added and clean and ok:
+            # Yayınlanmamış değişikliği olmayan bir taslağa yeni sürümle gelen bölüm eklendi: site güncel kalsın diye
+            # yalnızca bu durumda otomatik yayınlanır. Bekleyen değişiklik varsa kullanıcının "Yayınla"sına bırakılır.
+            try:
+                self.publish('sistem', 'Ürün sayfalarına «Profil kesiti» bölümü eklendi (otomatik güncelleme)', kind='guncelleme')
+            except PanelError as e:
+                log('OTOMATİK YAYIN BAŞARISIZ:', e.msg, e.extra)
         return ok

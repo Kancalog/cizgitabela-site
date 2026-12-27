@@ -468,6 +468,22 @@ body.nav-open{overflow:hidden}
 .states figcaption{position:absolute;z-index:3;inset-inline-start:12px;inset-block-start:12px;font-size:13px;font-weight:800;color:#fff;background:var(--acc-d);padding:5px 14px;border-radius:99px}
 @media(max-width:640px){.states{grid-template-columns:1fr}}
 
+/* ---------- profil kesiti (ürün sayfaları) ---------- */
+.profnote{font-size:15px;line-height:1.7;color:var(--mut);margin:-6px 0 18px;max-width:72ch}
+.profcard{background:var(--soft);border:1px solid var(--line);border-radius:var(--r);padding:clamp(12px,2vw,20px)}
+.profgrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.6vw,16px)}
+.profgrid figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.profgrid img{width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#fff}
+.profgrid figcaption{padding:9px 14px 11px;font-size:12.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);border-top:1px solid var(--line);background:#fff}
+.proflegend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:16px 0 0;padding:0;list-style:none}
+.proflegend li{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;line-height:1.3;color:var(--ink2)}
+.proflegend i{width:16px;height:16px;flex:none;border-radius:4px;border:1.5px solid #222a33}
+.k-al{background:#e9edf2}.k-pa{background:#f58a3b;border-color:#6d3208}.k-ep{background:#2c3036;border-color:#0c0e11}
+.k-gl{background:#c4e8f6;border-color:#3a84a2}.k-iv{background:#f3e9a6;border-color:#8d8230}.k-st{background:#98a2ad}
+.k-fo{background:#f7de93;border-color:#9c7a2a}.k-fb{background:#f6f1e6;border-color:#7d725d}.k-se{background:#6f7a86}
+@media(max-width:640px){.profgrid{grid-template-columns:1fr}}
+@media print{.profgrid{grid-template-columns:1fr 1fr}.profcard{break-inside:avoid}}
+
 /* ---------- dil seçici ---------- */
 .lang{position:relative;flex:none;margin-inline-start:auto}
 .lang summary{list-style:none;display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 13px;border:1.5px solid var(--line);border-radius:99px;font-weight:800;font-size:13.5px;letter-spacing:.04em;cursor:pointer;background:#fff;color:var(--ink);user-select:none;transition:border-color .15s}

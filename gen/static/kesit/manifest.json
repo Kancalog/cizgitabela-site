@@ -1,0 +1,168 @@
+{
+ "acilir-kapanir-cam-cati": {
+  "kinds": [
+   "al",
+   "ep",
+   "gl",
+   "st",
+   "se"
+  ],
+  "title": "Açılır-kapanır cam çatı — ray kanalı, oluk ve kanat"
+ },
+ "bioklimatik-pergola": {
+  "kinds": [
+   "al",
+   "ep",
+   "st"
+  ],
+  "title": "Bioklimatik pergola — lüver kanat ve oluklu kiriş"
+ },
+ "cam-kombinasyonlari": {
+  "kinds": [
+   "al",
+   "gl",
+   "iv",
+   "fo",
+   "se"
+  ],
+  "title": "Cam kombinasyonları — ısıcam, lamine ve tek cam kenarı"
+ },
+ "cam-korkuluk": {
+  "kinds": [
+   "al",
+   "ep",
+   "gl",
+   "iv",
+   "st"
+  ],
+  "title": "Cam korkuluk — zemine bağlı taban profili"
+ },
+ "cam-tavan": {
+  "kinds": [
+   "al",
+   "pa",
+   "ep",
+   "gl",
+   "st",
+   "se"
+  ],
+  "title": "Cam tavan — su tahliyeli taşıyıcı kiriş"
+ },
+ "geleneksel-sistemler": {
+  "kinds": [
+   "al",
+   "ep",
+   "gl"
+  ],
+  "title": "Geleneksel sistemler — ısı bariyersiz kasa ve kanat"
+ },
+ "giydirme-cephe": {
+  "kinds": [
+   "al",
+   "pa",
+   "ep",
+   "gl",
+   "st",
+   "se"
+  ],
+  "title": "Giydirme cephe — baskı çıtalı düşey taşıyıcı"
+ },
+ "giyotin-cam": {
+  "kinds": [
+   "al",
+   "ep",
+   "gl",
+   "st"
+  ],
+  "title": "Giyotin cam — düşey kılavuz ve kanat"
+ },
+ "kapi-pencere": {
+  "kinds": [
+   "al",
+   "pa",
+   "ep",
+   "gl",
+   "se"
+  ],
+  "title": "Isı yalıtımlı kapı-pencere — kasa, kanat ve ısıcam"
+ },
+ "katlanir-cam": {
+  "kinds": [
+   "al",
+   "ep",
+   "gl",
+   "st"
+  ],
+  "title": "Katlanır cam — iki panel arasındaki menteşe"
+ },
+ "kis-bahcesi": {
+  "kinds": [
+   "al",
+   "pa",
+   "ep",
+   "gl",
+   "st",
+   "se"
+  ],
+  "title": "Kış bahçesi — ısı yalıtımlı kolon ve üçlü cam"
+ },
+ "mesh-panel": {
+  "kinds": [
+   "al",
+   "ep",
+   "st"
+  ],
+  "title": "Mesh panel — alüminyum çerçeve ve tel örgü"
+ },
+ "ofis-bolme": {
+  "kinds": [
+   "al",
+   "ep",
+   "gl"
+  ],
+  "title": "Ofis bölme — orta taşıyıcı ve iki cam"
+ },
+ "otomatik-kapi": {
+  "kinds": [
+   "al",
+   "ep",
+   "gl",
+   "st"
+  ],
+  "title": "Otomatik kapı — kasa kutusu, ray ve kanat"
+ },
+ "panjur": {
+  "kinds": [
+   "al",
+   "ep",
+   "fo"
+  ],
+  "title": "Panjur — poliüretan dolgulu lamel dizisi"
+ },
+ "ruzgarlik": {
+  "kinds": [
+   "al",
+   "ep",
+   "gl"
+  ],
+  "title": "Rüzgârlık — zemine gömülü kanal ve temperli cam"
+ },
+ "surme-cam": {
+  "kinds": [
+   "al",
+   "ep",
+   "gl",
+   "st"
+  ],
+  "title": "Sürme cam — alt ray, kanat çıtası ve makara"
+ },
+ "tenteli-sistemler": {
+  "kinds": [
+   "al",
+   "ep",
+   "st",
+   "fb"
+  ],
+  "title": "Tenteli sistemler — kaset, boru ve kumaş"
+ }
+}

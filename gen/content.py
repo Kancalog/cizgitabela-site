@@ -37,6 +37,18 @@ def read_settings(path):
     return s
 
 
+def fill_missing(doc, seed):
+    """Taslakta hiç bulunmayan sözlük anahtarlarını (yeni sürümle gelen metinleri) tohumdan tamamlar.
+    Taslakta var olan hiçbir değere dokunmaz; listeler olduğu gibi kalır. Böylece eski bir taslakla da
+    yeni üretici çalışır (eksik anahtar KeyError vermez)."""
+    if isinstance(doc, dict) and isinstance(seed, dict):
+        out = dict(doc)
+        for k, v in seed.items():
+            out[k] = fill_missing(doc[k], v) if k in doc else v
+        return out
+    return doc
+
+
 def merge(tr, doc, missing):
     """Türkçe yapıyı dolaşır; diğer dildeki karşılığı doluysa onu, değilse Türkçesini alır."""
     if isinstance(tr, str):
@@ -64,10 +76,14 @@ def subst(o, phone):
     return o
 
 
-def load(lang, content_dir, settings):
-    """Üreticinin kullandığı içerik nesnesi (öznitelikler: UI, PRODUCTS, ..., PHONE_TEL, ADDRESS ...)."""
+def load(lang, content_dir, settings, defaults_dir=None):
+    """Üreticinin kullandığı içerik nesnesi (öznitelikler: UI, PRODUCTS, ..., PHONE_TEL, ADDRESS ...).
+    defaults_dir (tohum içerik) verilirse, content_dir'de bulunmayan anahtarlar oradan tamamlanır."""
     tr_doc = read_json(os.path.join(content_dir, 'tr.json'))
     doc = tr_doc if lang == 'tr' else read_json(os.path.join(content_dir, lang + '.json'))
+    if defaults_dir and os.path.abspath(defaults_dir) != os.path.abspath(content_dir):
+        tr_doc = fill_missing(tr_doc, read_json(os.path.join(defaults_dir, 'tr.json')))
+        doc = tr_doc if lang == 'tr' else fill_missing(doc, read_json(os.path.join(defaults_dir, lang + '.json')))
     phone = settings['phone_display'] if lang == 'tr' else settings['phone_intl']
     missing = []
     ns = {}
