@@ -214,6 +214,8 @@ class Store:
         self.editable = self.schema['editable']
         self.editable_set = set(self.editable)
         self.shared = set(self.schema.get('shared') or [])
+        up = os.path.join(self.seed, 'upgrades.json')
+        self.upgrades = read_json(up) if os.path.isfile(up) else {}
         self.optional = set(self.schema.get('optional') or [])
         self.pages = self.schema.get('pages') or {}
         seed_img = os.path.join(self.seed, 'img')
@@ -265,6 +267,26 @@ class Store:
                 if add_missing(doc, read_json(os.path.join(self.seed, 'content', l + '.json')), [], added):
                     docs[l] = doc
                     added_n += len(added)
+            # 3) Varsayılanı değişen Türkçe metinler: yalnızca sahibi hiç dokunmamışsa (hâlâ eski varsayılan) ve bir kez yükseltilir.
+            done = meta.setdefault('upgraded', [])
+            for p, (old, new) in self.upgrades.items():
+                if p in done:
+                    continue
+                done.append(p)
+                th_new = True
+                doc = docs.get('tr') or copy.deepcopy(self.doc('tr'))
+                toks = labels.tokens(p)
+                if get_value(doc, toks) != old:
+                    continue
+                o = doc
+                for t in toks[:-1]:
+                    o = o[t]
+                o[toks[-1]] = new
+                docs['tr'] = doc
+                added_n += 1
+                for l in LANGS[1:]:                      # çeviriler geçerliliğini korur
+                    if th.get(l, {}).get(p) == h12(old):
+                        th[l][p] = h12(new)
             for l, d in docs.items():
                 write_atomic(os.path.join(self.cdir, l + '.json'), dump_json(d))
             if docs:
@@ -997,7 +1019,7 @@ class Store:
             # Yayınlanmamış değişikliği olmayan bir taslağa yeni sürümle gelen bölüm eklendi: site güncel kalsın diye
             # yalnızca bu durumda otomatik yayınlanır. Bekleyen değişiklik varsa kullanıcının "Yayınla"sına bırakılır.
             try:
-                self.publish('sistem', 'Ürün sayfalarına «Profil kesiti» bölümü eklendi (otomatik güncelleme)', kind='guncelleme')
+                self.publish('sistem', 'Site yeni sürüme geçirildi (otomatik güncelleme)', kind='guncelleme')
             except PanelError as e:
                 log('OTOMATİK YAYIN BAŞARISIZ:', e.msg, e.extra)
         return ok

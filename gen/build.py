@@ -10,7 +10,7 @@ Canlı yayın: SITE_URL=https://alanadi.com python3 build.py
            SITE_URL verilmezse önizleme üretilir (noindex, göreli adresler).
            OUT_DIR=klasör verilirse çıktı out/ yerine o klasöre yazılır.
 """
-import os, sys, html, shutil, hashlib, re
+import os, sys, html, shutil, hashlib, re, json
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -361,7 +361,34 @@ def abs_url(fname):
     return SITE_URL + '/' + ('' if fname == 'index.html' else fname)
 
 
-def shell(fname, title, desc, body, active=None, extra_head='', og_img=None, noindex=False):
+_CRUMB = []                                             # son crumb() çağrısının öğeleri; shell() yapısal veriye çevirir
+
+
+def business_ld():
+    """İşletme bilgisi (schema.org). Yalnızca ayarlarda gerçekten bulunan bilgiler yazılır."""
+    addr = {'@type': 'PostalAddress', 'streetAddress': SETTINGS['address'], 'addressCountry': 'TR'}
+    m = re.fullmatch(r'(.+),\s*([^,/]+?)\s*/\s*([^,/]+)', SETTINGS['address'].strip())
+    if m:
+        addr.update(streetAddress=m[1], addressLocality=m[2], addressRegion=m[3])
+    return {'@type': 'HomeAndConstructionBusiness', '@id': SITE_URL + '/#isletme', 'name': UI['site_name'],
+            'alternateName': 'Çizgi Yapı Sistemleri', 'url': SITE_URL + '/', 'telephone': C.PHONE_TEL, 'address': addr,
+            'hasMap': C.MAPS, 'image': '%s/%s' % (SITE_URL, img_url('hero-' + C.HERO_SLIDES[0])),
+            'areaServed': {'@type': 'AdministrativeArea', 'name': 'Tekirdağ'}}
+
+
+def ld_script(fname, nodes):
+    graph = list(nodes)
+    if _CRUMB:
+        graph.append({'@type': 'BreadcrumbList', 'itemListElement': [
+            {'@type': 'ListItem', 'position': i, 'name': label, 'item': abs_url(url or fname)}
+            for i, (label, url) in enumerate(_CRUMB, 1)]})
+    # girintili yazılır: yayın denetimi sayfada bitişik çift süslü parantez kabul etmez
+    js = json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False, indent=0)
+    return '<script type="application/ld+json">%s</script>\n' % js.replace('<', '\\u003c')
+
+
+def shell(fname, title, desc, body, active=None, extra_head='', og_img=None, noindex=False, ld=()):
+    global _CRUMB
     base = fname[len(PREFIX):]
     if SITE_URL:
         seo = ''
@@ -376,9 +403,11 @@ def shell(fname, title, desc, body, active=None, extra_head='', og_img=None, noi
                     '<meta property="og:image" content="%s/%s"><meta property="og:image:width" content="%d">'
                     '<meta property="og:image:height" content="%d"><meta name="twitter:card" content="summary_large_image">\n'
                     ) % (abs_url(fname), e(UI['site_name']), SITE_URL, e(img), w, h)
+            seo += ld_script(fname, ld)
     else:                                              # önizleme: göreli adresler
         seo = ''.join('<link rel="alternate" hreflang="%s" href="%s%s">\n' % (x['code'], x['prefix'], base) for x in LANGS)
         seo += '<link rel="alternate" hreflang="x-default" href="%s">\n' % base
+    _CRUMB = []
     robots = '<meta name="robots" content="noindex">\n' if (noindex or not SITE_URL) else ''
     fonts = ''
     if LANG == 'ar':
@@ -404,6 +433,8 @@ def shell(fname, title, desc, body, active=None, extra_head='', og_img=None, noi
 
 
 def crumb(items):
+    global _CRUMB
+    _CRUMB = items
     out = '<nav class="crumb" aria-label="%s">' % e(UI['crumb_label'])
     for i, (label, url) in enumerate(items):
         if i:
@@ -505,7 +536,8 @@ def page_home():
                    % (gdir(g['slug']), e(UI['guide_kicker']), e(g['read']), e(g['title']), e(g['summary']), e(UI['read_more']), ic('arrow')))
     guides += '</div></div></section>'
 
-    shell(href('index'), UI['home_title'], UI['home_desc'], hero + values + products + areas + process + faq + quote + guides, 'home')
+    shell(href('index'), UI['home_title'], UI['home_desc'], hero + values + products + areas + process + faq + quote + guides, 'home',
+          ld=[business_ld(), {'@type': 'WebSite', '@id': SITE_URL + '/#site', 'name': UI['site_name'], 'url': SITE_URL + '/'}])
 
 
 def page_products_index():
@@ -594,7 +626,10 @@ def page_product(slug):
     related = '<section class="sec alt"><div class="wrap">%s<div class="pgrid c3">%s</div></div></section>' % (
         sec_head(UI['products_kicker'], UI['related_h']), ''.join(card(s) for s in p['related']))
     body = hero + '<div class="wrap pbody"><div class="pmain">%s</div>%s</div>' % (main, side) + related + cta_band(system=slug)
-    shell(pdir(slug), p['title'] + ' | ' + UI['site_name'], p['meta'], body, 'products', og_img=slug)
+    shell(pdir(slug), p['seo_title'] + ' | ' + UI['site_name'], p['meta'], body, 'products', og_img=slug,
+          ld=[{'@type': 'Service', 'name': p['title'], 'description': p['meta'], 'url': abs_url(pdir(slug)),
+               'image': '%s/%s' % (SITE_URL, img_url(slug)), 'areaServed': {'@type': 'AdministrativeArea', 'name': 'Tekirdağ'},
+               'provider': business_ld()}])
 
 
 def page_about():
@@ -714,7 +749,9 @@ def page_guide(g):
         '<article class="article wrap">%s</article>%s'
     ) % (crumb([(UI['breadcrumb_home'], href('index')), (C.GUIDE_INDEX['h1'], href('rehber')), (g['title'], None)]),
          e(g['title']), e(UI['guide_kicker']), e(g['read']), render_blocks(g['blocks']), rel) + cta_band()
-    shell(gdir(g['slug']), g['title'] + ' | ' + UI['site_name'], g['desc'], body, 'guide')
+    shell(gdir(g['slug']), g['title'] + ' | ' + UI['site_name'], g['desc'], body, 'guide',
+          ld=[{'@type': 'Article', 'headline': g['title'], 'description': g['desc'], 'inLanguage': LANG, 'url': abs_url(gdir(g['slug'])),
+               'author': {'@type': 'Organization', 'name': UI['site_name'], 'url': SITE_URL + '/'}}])
 
 
 def page_contact():
@@ -732,7 +769,7 @@ def page_contact():
          ic('pin'), e(UI['address_label']), e(C.ADDRESS), MAPS_E, e(UI['open_map']),
          quote_form('cq'))
     shell(href('iletisim'), UI['nav']['contact'] + ' | ' + UI['site_name'],
-          '%s: %s · %s' % (UI['contact_meta'], C.PHONE_DISPLAY, C.ADDRESS), body, 'contact')
+          '%s: %s · %s' % (UI['contact_meta'], C.PHONE_DISPLAY, C.ADDRESS), body, 'contact', ld=[business_ld()])
 
 
 def page_404():

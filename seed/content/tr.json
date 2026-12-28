@@ -29,7 +29,7 @@
   "slide": "Slayt",
   "sample_tag": "Temsili görsel",
   "sample_note": "Sitedeki görseller temsilidir; gerçek uygulamalar mekâna ve ölçüye göre farklılık gösterir.",
-  "home_title": "Çizgi Yapı | Teras, Balkon, Pergola, Kapı-Pencere ve Cephe Sistemleri | Tekirdağ",
+  "home_title": "Tekirdağ Cam Balkon, Kış Bahçesi ve Pergola | Çizgi Yapı",
   "home_desc": "Tekirdağ Süleymanpaşa’da kış bahçesi, cam balkon, pergola, kapı-pencere, giydirme cephe ve ofis bölme sistemleri. Ücretsiz keşif: {{tel}}",
   "products_kicker": "Ürünler",
   "products_h": "Cam ve alüminyum sistemleri",
@@ -847,12 +847,13 @@
     "surme-cam",
     "cam-kombinasyonlari"
    ],
-   "slug": "kis-bahcesi"
+   "slug": "kis-bahcesi",
+   "seo_title": "Tekirdağ Kış Bahçesi Sistemleri"
   },
   "katlanir-cam": {
    "group": "teras",
-   "title": "Katlanır Cam ve Kapı Sistemleri",
-   "nav": "Katlanır Cam",
+   "title": "Cam Balkon ve Katlanır Kapı Sistemleri",
+   "nav": "Cam Balkon",
    "short": "Balkon ve terası açıp kapatan, yan yana katlanan cam paneller.",
    "lead": "Açıkken tüm manzara sizin, kapalıyken rüzgâr ve yağmur dışarıda.",
    "meta": "Tekirdağ’da balkon ve teras için katlanır cam (cam balkon) ve katlanır kapı sistemleri. Ücretsiz keşif: {{tel}}",
@@ -917,7 +918,8 @@
     "cam-korkuluk",
     "ruzgarlik"
    ],
-   "slug": "katlanir-cam"
+   "slug": "katlanir-cam",
+   "seo_title": "Tekirdağ Cam Balkon ve Katlanır Cam Sistemleri"
   },
   "surme-cam": {
    "group": "teras",
@@ -987,7 +989,8 @@
     "kapi-pencere",
     "cam-kombinasyonlari"
    ],
-   "slug": "surme-cam"
+   "slug": "surme-cam",
+   "seo_title": "Tekirdağ Sürme Cam Balkon Sistemleri"
   },
   "cam-korkuluk": {
    "group": "teras",
@@ -1057,7 +1060,8 @@
     "ruzgarlik",
     "cam-kombinasyonlari"
    ],
-   "slug": "cam-korkuluk"
+   "slug": "cam-korkuluk",
+   "seo_title": "Tekirdağ Cam Korkuluk Sistemleri"
   },
   "ruzgarlik": {
    "group": "teras",
@@ -1127,7 +1131,8 @@
     "katlanir-cam",
     "cam-korkuluk"
    ],
-   "slug": "ruzgarlik"
+   "slug": "ruzgarlik",
+   "seo_title": "Tekirdağ Rüzgârlık Cam Sistemleri"
   },
   "bioklimatik-pergola": {
    "group": "pergola",
@@ -1198,7 +1203,8 @@
     "cam-tavan",
     "giyotin-cam"
    ],
-   "slug": "bioklimatik-pergola"
+   "slug": "bioklimatik-pergola",
+   "seo_title": "Tekirdağ Bioklimatik Pergola Sistemleri"
   },
   "cam-tavan": {
    "group": "pergola",
@@ -1268,7 +1274,8 @@
     "kis-bahcesi",
     "cam-kombinasyonlari"
    ],
-   "slug": "cam-tavan"
+   "slug": "cam-tavan",
+   "seo_title": "Tekirdağ Cam Tavan Sistemleri"
   },
   "acilir-kapanir-cam-cati": {
    "group": "pergola",
@@ -1354,7 +1361,8 @@
     "cam-tavan",
     "kis-bahcesi"
    ],
-   "slug": "acilir-kapanir-cam-cati"
+   "slug": "acilir-kapanir-cam-cati",
+   "seo_title": "Tekirdağ Açılır Kapanır Cam Çatı"
   },
   "giyotin-cam": {
    "group": "pergola",
@@ -1424,7 +1432,8 @@
     "bioklimatik-pergola",
     "katlanir-cam"
    ],
-   "slug": "giyotin-cam"
+   "slug": "giyotin-cam",
+   "seo_title": "Tekirdağ Giyotin Cam Sistemleri"
   },
   "tenteli-sistemler": {
    "group": "pergola",
@@ -1494,7 +1503,8 @@
     "cam-tavan",
     "ruzgarlik"
    ],
-   "slug": "tenteli-sistemler"
+   "slug": "tenteli-sistemler",
+   "seo_title": "Tekirdağ Tente ve Tenteli Pergola"
   },
   "kapi-pencere": {
    "group": "kapi",
@@ -1564,7 +1574,8 @@
     "panjur",
     "cam-kombinasyonlari"
    ],
-   "slug": "kapi-pencere"
+   "slug": "kapi-pencere",
+   "seo_title": "Tekirdağ Alüminyum Kapı ve Pencere, Doğrama"
   },
   "otomatik-kapi": {
    "group": "kapi",
@@ -1634,7 +1645,8 @@
     "kapi-pencere",
     "giydirme-cephe"
    ],
-   "slug": "otomatik-kapi"
+   "slug": "otomatik-kapi",
+   "seo_title": "Tekirdağ Otomatik Kapı Sistemleri"
   },
   "panjur": {
    "group": "kapi",
@@ -1704,7 +1716,8 @@
     "surme-cam",
     "geleneksel-sistemler"
    ],
-   "slug": "panjur"
+   "slug": "panjur",
+   "seo_title": "Tekirdağ Panjur Sistemleri"
   },
   "giydirme-cephe": {
    "group": "kapi",
@@ -1774,7 +1787,8 @@
     "cam-kombinasyonlari",
     "mesh-panel"
    ],
-   "slug": "giydirme-cephe"
+   "slug": "giydirme-cephe",
+   "seo_title": "Tekirdağ Giydirme Cephe Sistemleri"
   },
   "geleneksel-sistemler": {
    "group": "kapi",
@@ -1844,7 +1858,8 @@
     "otomatik-kapi",
     "ofis-bolme"
    ],
-   "slug": "geleneksel-sistemler"
+   "slug": "geleneksel-sistemler",
+   "seo_title": "Tekirdağ Alüminyum Doğrama ve Vitrin"
   },
   "ofis-bolme": {
    "group": "ofis",
@@ -1914,7 +1929,8 @@
     "cam-kombinasyonlari",
     "otomatik-kapi"
    ],
-   "slug": "ofis-bolme"
+   "slug": "ofis-bolme",
+   "seo_title": "Tekirdağ Ofis Bölme ve Cam Bölme"
   },
   "cam-kombinasyonlari": {
    "group": "ofis",
@@ -2021,7 +2037,8 @@
     "cam-korkuluk",
     "ofis-bolme"
    ],
-   "slug": "cam-kombinasyonlari"
+   "slug": "cam-kombinasyonlari",
+   "seo_title": "Cam Çeşitleri: Temperli, Lamine, Isıcam"
   },
   "mesh-panel": {
    "group": "ofis",
@@ -2091,7 +2108,8 @@
     "cam-korkuluk",
     "ofis-bolme"
    ],
-   "slug": "mesh-panel"
+   "slug": "mesh-panel",
+   "seo_title": "Tekirdağ Mesh (Tel Örgü) Panel Sistemleri"
   }
  }
 }

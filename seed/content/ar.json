@@ -847,7 +847,8 @@
     "surme-cam",
     "cam-kombinasyonlari"
    ],
-   "slug": "kis-bahcesi"
+   "slug": "kis-bahcesi",
+   "seo_title": "أنظمة الحدائق الشتوية في تكيرداغ"
   },
   "katlanir-cam": {
    "group": "teras",
@@ -917,7 +918,8 @@
     "cam-korkuluk",
     "ruzgarlik"
    ],
-   "slug": "katlanir-cam"
+   "slug": "katlanir-cam",
+   "seo_title": "أنظمة الزجاج والأبواب القابلة للطي في تكيرداغ"
   },
   "surme-cam": {
    "group": "teras",
@@ -987,7 +989,8 @@
     "kapi-pencere",
     "cam-kombinasyonlari"
    ],
-   "slug": "surme-cam"
+   "slug": "surme-cam",
+   "seo_title": "أنظمة الزجاج المنزلق في تكيرداغ"
   },
   "cam-korkuluk": {
    "group": "teras",
@@ -1057,7 +1060,8 @@
     "ruzgarlik",
     "cam-kombinasyonlari"
    ],
-   "slug": "cam-korkuluk"
+   "slug": "cam-korkuluk",
+   "seo_title": "أنظمة الدرابزين الزجاجي في تكيرداغ"
   },
   "ruzgarlik": {
    "group": "teras",
@@ -1127,7 +1131,8 @@
     "katlanir-cam",
     "cam-korkuluk"
    ],
-   "slug": "ruzgarlik"
+   "slug": "ruzgarlik",
+   "seo_title": "أنظمة الزجاج الحاجز للرياح في تكيرداغ"
   },
   "bioklimatik-pergola": {
    "group": "pergola",
@@ -1198,7 +1203,8 @@
     "cam-tavan",
     "giyotin-cam"
    ],
-   "slug": "bioklimatik-pergola"
+   "slug": "bioklimatik-pergola",
+   "seo_title": "أنظمة البرجولة البيومناخية في تكيرداغ"
   },
   "cam-tavan": {
    "group": "pergola",
@@ -1268,7 +1274,8 @@
     "kis-bahcesi",
     "cam-kombinasyonlari"
    ],
-   "slug": "cam-tavan"
+   "slug": "cam-tavan",
+   "seo_title": "أنظمة السقف الزجاجي في تكيرداغ"
   },
   "acilir-kapanir-cam-cati": {
    "group": "pergola",
@@ -1354,7 +1361,8 @@
     "cam-tavan",
     "kis-bahcesi"
    ],
-   "slug": "acilir-kapanir-cam-cati"
+   "slug": "acilir-kapanir-cam-cati",
+   "seo_title": "سقف زجاجي مقوّس قابل للفتح والإغلاق (تلسكوبي) في تكيرداغ"
   },
   "giyotin-cam": {
    "group": "pergola",
@@ -1424,7 +1432,8 @@
     "bioklimatik-pergola",
     "katlanir-cam"
    ],
-   "slug": "giyotin-cam"
+   "slug": "giyotin-cam",
+   "seo_title": "أنظمة زجاج جيلوتين في تكيرداغ"
   },
   "tenteli-sistemler": {
    "group": "pergola",
@@ -1494,7 +1503,8 @@
     "cam-tavan",
     "ruzgarlik"
    ],
-   "slug": "tenteli-sistemler"
+   "slug": "tenteli-sistemler",
+   "seo_title": "برجولات بمظلات وأنظمة المظلات في تكيرداغ"
   },
   "kapi-pencere": {
    "group": "kapi",
@@ -1564,7 +1574,8 @@
     "panjur",
     "cam-kombinasyonlari"
    ],
-   "slug": "kapi-pencere"
+   "slug": "kapi-pencere",
+   "seo_title": "أنظمة أبواب ونوافذ الألمنيوم في تكيرداغ"
   },
   "otomatik-kapi": {
    "group": "kapi",
@@ -1634,7 +1645,8 @@
     "kapi-pencere",
     "giydirme-cephe"
    ],
-   "slug": "otomatik-kapi"
+   "slug": "otomatik-kapi",
+   "seo_title": "أنظمة الأبواب الأوتوماتيكية في تكيرداغ"
   },
   "panjur": {
    "group": "kapi",
@@ -1704,7 +1716,8 @@
     "surme-cam",
     "geleneksel-sistemler"
    ],
-   "slug": "panjur"
+   "slug": "panjur",
+   "seo_title": "أنظمة مصاريع الرول من الألمنيوم (رولر شتر) في تكيرداغ"
   },
   "giydirme-cephe": {
    "group": "kapi",
@@ -1774,7 +1787,8 @@
     "cam-kombinasyonlari",
     "mesh-panel"
    ],
-   "slug": "giydirme-cephe"
+   "slug": "giydirme-cephe",
+   "seo_title": "أنظمة الواجهات الستارية في تكيرداغ"
   },
   "geleneksel-sistemler": {
    "group": "kapi",
@@ -1844,7 +1858,8 @@
     "otomatik-kapi",
     "ofis-bolme"
    ],
-   "slug": "geleneksel-sistemler"
+   "slug": "geleneksel-sistemler",
+   "seo_title": "أنظمة الألمنيوم غير المعزولة (التقليدية) في تكيرداغ"
   },
   "ofis-bolme": {
    "group": "ofis",
@@ -1914,7 +1929,8 @@
     "cam-kombinasyonlari",
     "otomatik-kapi"
    ],
-   "slug": "ofis-bolme"
+   "slug": "ofis-bolme",
+   "seo_title": "أنظمة الفواصل المكتبية في تكيرداغ"
   },
   "cam-kombinasyonlari": {
    "group": "ofis",
@@ -2021,7 +2037,8 @@
     "cam-korkuluk",
     "ofis-bolme"
    ],
-   "slug": "cam-kombinasyonlari"
+   "slug": "cam-kombinasyonlari",
+   "seo_title": "أنواع الزجاج وتركيباته"
   },
   "mesh-panel": {
    "group": "ofis",
@@ -2091,7 +2108,8 @@
     "cam-korkuluk",
     "ofis-bolme"
    ],
-   "slug": "mesh-panel"
+   "slug": "mesh-panel",
+   "seo_title": "أنظمة ألواح الشبك المعدني (Mesh) في تكيرداغ"
   }
  }
 }

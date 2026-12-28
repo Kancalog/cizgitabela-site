@@ -164,9 +164,9 @@ def describe(ptr, tr):
         sid, stitle = 'urun-' + slug, p['title']
         rest = t[2:]
         f = rest[0]
-        if f in ('title', 'nav', 'short', 'lead', 'meta'):
+        if f in ('title', 'nav', 'short', 'lead', 'meta', 'seo_title'):
             lab = {'title': 'Ürün adı (sayfa başlığı)', 'nav': 'Menüdeki kısa ad', 'short': 'Kısa tanım (kartlarda)',
-                   'lead': 'Giriş yazısı (sayfanın üstü)', 'meta': 'Google açıklaması'}[f]
+                   'lead': 'Giriş yazısı (sayfanın üstü)', 'meta': 'Google açıklaması', 'seo_title': 'Sekme / Google başlığı'}[f]
             return (sid, stitle, 'Ürünler', 'Başlıklar ve özet', lab)
         if f == 'states_h':
             return (sid, stitle, 'Ürünler', 'Durum görselleri', 'Görsel bölümü başlığı')
@@ -243,6 +243,8 @@ def soft_limit(ptr):
         return 160
     if (last == 'title' and t[0] in ('ABOUT', 'PROJECTS', 'DOCS', 'COLORS', 'SURVEY', 'GUIDE_INDEX')) or ptr in ('/UI/home_title',):
         return 70
+    if last == 'seo_title':                       # sonuna « | Çizgi Yapı» eklenir
+        return 55
     return 0
 
 

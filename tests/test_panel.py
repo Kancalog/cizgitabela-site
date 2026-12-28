@@ -228,10 +228,10 @@ def test_menu_and_section(env):
     assert titles == ['Sayfalar', 'Ürünler', 'Rehber yazıları', 'Ortak metinler']
     ids = [i['id'] for m in j['menu'] for i in m['items']]
     assert len(ids) == 36 and 'urun-kis-bahcesi' in ids and 'ui-menu' in ids
-    assert sum(i['count'] for m in j['menu'] for i in m['items']) == 985
+    assert sum(i['count'] for m in j['menu'] for i in m['items']) == 1003
     s = cli.get('/yonetim/api/bolum/urun-kis-bahcesi').get_json()
     flds = [f for g in s['groups'] for f in g['fields']]
-    assert len(flds) == 35 and flds[0]['ptr'] == PTR_TITLE and flds[0]['v'].startswith('Kış Bahçesi')
+    assert len(flds) == 36 and flds[0]['ptr'] == PTR_TITLE and flds[0]['v'].startswith('Kış Bahçesi')
     en = cli.get('/yonetim/api/bolum/urun-kis-bahcesi?lang=en').get_json()
     f0 = [f for g in en['groups'] for f in g['fields']][0]
     assert f0['tr'] == flds[0]['v'] and f0['v'] and f0['stale'] is False
@@ -934,3 +934,39 @@ def test_startup_survives_failing_migration(tmp_path, monkeypatch):
     assert st2.current_id() == st.current_id()
     assert st2.publish('test', 'geçişsiz')['pages'] == 186
     assert 'class="rv prof"' in read(str(tmp_path / 'site' / 'current' / 'urun-panjur.html'))
+
+
+def test_seo_upgrade_only_untouched_defaults(tmp_path):
+    """Varsayılanı değişen metin: dokunulmamışsa yükselir, sahibi değiştirmişse kalır; ikinci açılışta tekrar uygulanmaz."""
+    import json, shutil
+    from store import Store
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    st = Store(str(tmp_path / 'd'), str(tmp_path / 's'), root, 'https://example.test')
+    st.ensure_seeded()
+    f = os.path.join(st.cdir, 'tr.json')
+    d = json.load(open(f, encoding='utf-8'))
+    old_title = st.upgrades['/UI/home_title'][0]
+    d['UI']['home_title'] = old_title
+    d['PRODUCTS']['katlanir-cam']['nav'] = 'Benim adım'
+    json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False)
+    st._cache.clear()
+    assert st.migrate() == 1
+    assert st.text('tr', '/UI/home_title') == st.upgrades['/UI/home_title'][1]
+    assert st.text('tr', '/PRODUCTS/katlanir-cam/nav') == 'Benim adım'
+    assert st.migrate() == 0
+
+
+def test_structured_data_valid(tmp_path):
+    import json, re, subprocess
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    out = tmp_path / 'o'
+    subprocess.run([sys.executable, os.path.join(root, 'gen', 'build.py')], check=True, stdout=subprocess.DEVNULL,
+                   env=dict(os.environ, OUT_DIR=str(out), SITE_URL='https://example.test'))
+    for f in out.glob('*.html'):
+        m = re.findall(r'<script type="application/ld\+json">(.*?)</script>', f.read_text(encoding='utf-8'), re.S)
+        if f.name.endswith('404.html'):
+            assert not m
+            continue
+        assert len(m) == 1, f.name
+        types = [n['@type'] for n in json.loads(m[0])['@graph']]
+        assert ('BreadcrumbList' in types) == (not f.name.endswith('index.html')), f.name

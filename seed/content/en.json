@@ -847,7 +847,8 @@
     "surme-cam",
     "cam-kombinasyonlari"
    ],
-   "slug": "kis-bahcesi"
+   "slug": "kis-bahcesi",
+   "seo_title": "Winter Garden Systems in Tekirdağ"
   },
   "katlanir-cam": {
    "group": "teras",
@@ -917,7 +918,8 @@
     "cam-korkuluk",
     "ruzgarlik"
    ],
-   "slug": "katlanir-cam"
+   "slug": "katlanir-cam",
+   "seo_title": "Folding Glass and Door Systems in Tekirdağ"
   },
   "surme-cam": {
    "group": "teras",
@@ -987,7 +989,8 @@
     "kapi-pencere",
     "cam-kombinasyonlari"
    ],
-   "slug": "surme-cam"
+   "slug": "surme-cam",
+   "seo_title": "Sliding Glass Systems in Tekirdağ"
   },
   "cam-korkuluk": {
    "group": "teras",
@@ -1057,7 +1060,8 @@
     "ruzgarlik",
     "cam-kombinasyonlari"
    ],
-   "slug": "cam-korkuluk"
+   "slug": "cam-korkuluk",
+   "seo_title": "Glass Railing Systems in Tekirdağ"
   },
   "ruzgarlik": {
    "group": "teras",
@@ -1127,7 +1131,8 @@
     "katlanir-cam",
     "cam-korkuluk"
    ],
-   "slug": "ruzgarlik"
+   "slug": "ruzgarlik",
+   "seo_title": "Windbreak Glass Systems in Tekirdağ"
   },
   "bioklimatik-pergola": {
    "group": "pergola",
@@ -1198,7 +1203,8 @@
     "cam-tavan",
     "giyotin-cam"
    ],
-   "slug": "bioklimatik-pergola"
+   "slug": "bioklimatik-pergola",
+   "seo_title": "Bioclimatic Pergola Systems in Tekirdağ"
   },
   "cam-tavan": {
    "group": "pergola",
@@ -1268,7 +1274,8 @@
     "kis-bahcesi",
     "cam-kombinasyonlari"
    ],
-   "slug": "cam-tavan"
+   "slug": "cam-tavan",
+   "seo_title": "Glass Roof Systems in Tekirdağ"
   },
   "acilir-kapanir-cam-cati": {
    "group": "pergola",
@@ -1354,7 +1361,8 @@
     "cam-tavan",
     "kis-bahcesi"
    ],
-   "slug": "acilir-kapanir-cam-cati"
+   "slug": "acilir-kapanir-cam-cati",
+   "seo_title": "Retractable Curved Glass Roof (Telescopic) in Tekirdağ"
   },
   "giyotin-cam": {
    "group": "pergola",
@@ -1424,7 +1432,8 @@
     "bioklimatik-pergola",
     "katlanir-cam"
    ],
-   "slug": "giyotin-cam"
+   "slug": "giyotin-cam",
+   "seo_title": "Guillotine Glass Systems in Tekirdağ"
   },
   "tenteli-sistemler": {
    "group": "pergola",
@@ -1494,7 +1503,8 @@
     "cam-tavan",
     "ruzgarlik"
    ],
-   "slug": "tenteli-sistemler"
+   "slug": "tenteli-sistemler",
+   "seo_title": "Awning Pergola and Awning Systems in Tekirdağ"
   },
   "kapi-pencere": {
    "group": "kapi",
@@ -1564,7 +1574,8 @@
     "panjur",
     "cam-kombinasyonlari"
    ],
-   "slug": "kapi-pencere"
+   "slug": "kapi-pencere",
+   "seo_title": "Aluminium Door and Window Systems in Tekirdağ"
   },
   "otomatik-kapi": {
    "group": "kapi",
@@ -1634,7 +1645,8 @@
     "kapi-pencere",
     "giydirme-cephe"
    ],
-   "slug": "otomatik-kapi"
+   "slug": "otomatik-kapi",
+   "seo_title": "Automatic Door Systems in Tekirdağ"
   },
   "panjur": {
    "group": "kapi",
@@ -1704,7 +1716,8 @@
     "surme-cam",
     "geleneksel-sistemler"
    ],
-   "slug": "panjur"
+   "slug": "panjur",
+   "seo_title": "Aluminium Roller Shutter Systems in Tekirdağ"
   },
   "giydirme-cephe": {
    "group": "kapi",
@@ -1774,7 +1787,8 @@
     "cam-kombinasyonlari",
     "mesh-panel"
    ],
-   "slug": "giydirme-cephe"
+   "slug": "giydirme-cephe",
+   "seo_title": "Curtain Wall Systems in Tekirdağ"
   },
   "geleneksel-sistemler": {
    "group": "kapi",
@@ -1844,7 +1858,8 @@
     "otomatik-kapi",
     "ofis-bolme"
    ],
-   "slug": "geleneksel-sistemler"
+   "slug": "geleneksel-sistemler",
+   "seo_title": "Non-Insulated (Conventional) Aluminium Systems in Tekirdağ"
   },
   "ofis-bolme": {
    "group": "ofis",
@@ -1914,7 +1929,8 @@
     "cam-kombinasyonlari",
     "otomatik-kapi"
    ],
-   "slug": "ofis-bolme"
+   "slug": "ofis-bolme",
+   "seo_title": "Office Partition Systems in Tekirdağ"
   },
   "cam-kombinasyonlari": {
    "group": "ofis",
@@ -2021,7 +2037,8 @@
     "cam-korkuluk",
     "ofis-bolme"
    ],
-   "slug": "cam-kombinasyonlari"
+   "slug": "cam-kombinasyonlari",
+   "seo_title": "Glass Types and Combinations"
   },
   "mesh-panel": {
    "group": "ofis",
@@ -2091,7 +2108,8 @@
     "cam-korkuluk",
     "ofis-bolme"
    ],
-   "slug": "mesh-panel"
+   "slug": "mesh-panel",
+   "seo_title": "Mesh (Wire Mesh) Panel Systems in Tekirdağ"
   }
  }
 }
