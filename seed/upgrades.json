@@ -10,5 +10,9 @@
  "/PRODUCTS/katlanir-cam/nav": [
   "Katlanır Cam",
   "Cam Balkon"
+ ],
+ "/UI/f_msg_ph": [
+  "Mekânın türü, yaklaşık ölçü ya da sormak istedikleriniz",
+  "Mekânın türü ya da sormak istedikleriniz"
  ]
 }
