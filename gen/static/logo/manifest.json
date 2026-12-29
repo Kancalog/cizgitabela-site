@@ -8,5 +8,10 @@
   "dosya": "cizgi-yapi-tam.webp",
   "w": 640,
   "h": 490
+ },
+ "kare": {
+  "dosya": "cizgi-yapi-logo-kare.png",
+  "w": 600,
+  "h": 600
  }
 }

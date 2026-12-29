@@ -999,6 +999,29 @@ def test_logo_assets_are_valid_transparent_images():
     assert not os.path.exists(os.path.join(st, 'favicon.svg'))                      # eski simge kalmadı
 
 
+def test_business_structured_data_has_square_opaque_logo(tmp_path):
+    """Google işletme bilgisindeki «logo»: her dilin ana sayfasında aynı mutlak adres; dosya derlemede var, kare, en az 112 px, şeffaflık yok."""
+    import subprocess
+    out = tmp_path / 'o'
+    subprocess.run([sys.executable, os.path.join(ROOT, 'gen', 'build.py')], check=True, stdout=subprocess.DEVNULL,
+                   env=dict(os.environ, OUT_DIR=str(out), SITE_URL='https://example.test'))
+    urls = set()
+    for home in ('index.html', 'en-index.html', 'de-index.html', 'ru-index.html', 'ro-index.html', 'ar-index.html'):
+        blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', (out / home).read_text(encoding='utf-8'), re.S)
+        assert len(blocks) == 1, home
+        biz = [n for n in json.loads(blocks[0])['@graph'] if n['@type'] == 'HomeAndConstructionBusiness']
+        assert len(biz) == 1, home
+        urls.add(biz[0]['logo'])
+    assert len(urls) == 1                                                   # her dilde aynı logo
+    url = urls.pop()
+    assert url.startswith('https://example.test/logo/') and url.endswith('.png') and '?' not in url
+    im = Image.open(out / 'logo' / url.rsplit('/', 1)[1])
+    assert im.format == 'PNG' and im.mode == 'RGB'                          # alfa yok: koyu zeminde de aynı görünür
+    assert im.width == im.height >= 112
+    assert im.getpixel((0, 0)) == (255, 255, 255) and im.getpixel((im.width - 1, im.height - 1)) == (255, 255, 255)
+    assert 'Disallow' not in (out / 'robots.txt').read_text(encoding='utf-8')      # logo adresi taranabilir
+
+
 def test_every_page_uses_logo_images_and_icons_in_every_language(env):
     cli, tmp = env
     cur = tmp / 'site' / 'current'

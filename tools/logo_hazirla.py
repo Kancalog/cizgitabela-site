@@ -8,6 +8,7 @@ Logo yeniden ÇİZİLMEZ; müşterinin verdiği görüntüden parçalar kesilip 
 Kaynak : tools/logo/kaynak/cizgi-yapi-logo.png   beyaz zeminli logo (müşterinin dosyasının yarı çözünürlüklü kopyası)
 Çıktı  : gen/static/logo/cizgi-yapi-yatay.webp   üst menü: amblem solda, yazı sağda, şeffaf zemin
          gen/static/logo/cizgi-yapi-tam.webp     alt bilgi: amblem + yazı + «ALÜMİNYUM SİSTEMLERİ», şeffaf zemin
+         gen/static/logo/cizgi-yapi-logo-kare.png  Google işletme bilgisi (schema.org «logo»): kare, beyaz zeminli, şeffaflık YOK
          gen/static/logo/favicon-48.png, favicon-192.png   sekme simgesi (beyaz yuvarlak plaka üzerinde amblem)
          gen/static/favicon.ico, gen/static/apple-touch-icon.png
          gen/static/logo/manifest.json           boyutlar (HTML'deki width/height buradan okunur)
@@ -41,6 +42,8 @@ BOSLUK_ORANI = 0.17      # amblem ile yazı arası / amblem yüksekliği
 TAM_GENISLIK = 640       # alt bilgi görseli piksel genişliği (ekranda ~232 px)
 PLAKA_ORANI = 0.90       # simgede amblem genişliği / plaka genişliği
 PLAKA_YARICAP = 0.22
+KARE = 600               # Google logosu: kare tuval (en az 112x112 istenir)
+KARE_ORANI = 0.80        # logo genişliği / tuval; yuvarlak kırpmada bile alt yazı taşmaz
 
 
 def beyazi_seffaf_yap(rgb):
@@ -106,6 +109,16 @@ def tam_logo(rgba):
     return olcekle(full, TAM_GENISLIK, round(TAM_GENISLIK * full.height / full.width))
 
 
+def kare_logo(rgba):
+    """Tam logo, beyaz kare tuvalin ortasında. Arama sonuçlarında hangi zemine konursa konsun aynı görünür (şeffaflık yok)."""
+    full = rgba.crop(rgba.getbbox())
+    w = round(KARE * KARE_ORANI)
+    h = round(w * full.height / full.width)
+    c = Image.new('RGBA', (KARE, KARE), (255, 255, 255, 255))
+    c.alpha_composite(olcekle(full, w, h), ((KARE - w) // 2, (KARE - h) // 2))
+    return c.convert('RGB')
+
+
 def plaka(amb, boyut, tam_kare=False, oran=PLAKA_ORANI):
     """Beyaz plaka üzerinde ortalanmış amblem (4 kat örnekleyip küçültülür)."""
     ss = 4
@@ -150,6 +163,8 @@ def main():
     tam = tam_logo(rgba)
     kaydet_webp(yatay, os.path.join(OUT, 'cizgi-yapi-yatay.webp'))
     kaydet_webp(tam, os.path.join(OUT, 'cizgi-yapi-tam.webp'))
+    kare = kare_logo(rgba)
+    kare.save(os.path.join(OUT, 'cizgi-yapi-logo-kare.png'), optimize=True)
 
     f48, f192 = plaka(amb, 48), plaka(amb, 192)
     f48.save(os.path.join(OUT, 'favicon-48.png'), optimize=True)
@@ -162,6 +177,7 @@ def main():
     man = {
         'yatay': {'dosya': 'cizgi-yapi-yatay.webp', 'w': yatay.width, 'h': yatay.height},
         'tam': {'dosya': 'cizgi-yapi-tam.webp', 'w': tam.width, 'h': tam.height},
+        'kare': {'dosya': 'cizgi-yapi-logo-kare.png', 'w': kare.width, 'h': kare.height},
     }
     with open(os.path.join(OUT, 'manifest.json'), 'w', encoding='utf-8') as f:
         json.dump(man, f, ensure_ascii=False, indent=1)
@@ -170,7 +186,7 @@ def main():
         print('%-26s %6.1f KB' % (n, os.path.getsize(os.path.join(OUT, n)) / 1024))
     for p in (os.path.join(STATIC, 'favicon.ico'), os.path.join(STATIC, 'apple-touch-icon.png'), os.path.join(PANEL_STATIC, 'favicon.png')):
         print('%-26s %6.1f KB' % (os.path.relpath(p, ROOT), os.path.getsize(p) / 1024))
-    print('yatay %dx%d, tam %dx%d, kaynak farkı %d' % (yatay.width, yatay.height, tam.width, tam.height, fark))
+    print('yatay %dx%d, tam %dx%d, kare %dx%d, kaynak farkı %d' % (yatay.width, yatay.height, tam.width, tam.height, kare.width, kare.height, fark))
 
     if args.onizleme:
         onizleme(args.onizleme, yatay, tam, amb)

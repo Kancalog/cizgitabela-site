@@ -298,10 +298,10 @@ def _load_logo():
         with open(os.path.join(LOGO_DIR, 'manifest.json'), encoding='utf-8') as f:
             man = json.load(f)
         out = {}
-        for key in ('yatay', 'tam'):
+        for key in ('yatay', 'tam', 'kare'):
             m = man[key]
             fp = os.path.join(LOGO_DIR, m['dosya'])
-            out[key] = {'src': 'logo/%s?v=%s' % (m['dosya'], _md5_8(fp)), 'w': int(m['w']), 'h': int(m['h'])}
+            out[key] = {'dosya': m['dosya'], 'src': 'logo/%s?v=%s' % (m['dosya'], _md5_8(fp)), 'w': int(m['w']), 'h': int(m['h'])}
     except (OSError, ValueError, KeyError) as ex:
         raise RuntimeError('Logo dosyaları eksik ya da bozuk (gen/static/logo): %r' % (ex,))
     return out
@@ -422,6 +422,7 @@ def business_ld():
     return {'@type': 'HomeAndConstructionBusiness', '@id': SITE_URL + '/#isletme', 'name': UI['site_name'],
             'alternateName': 'Çizgi Yapı Sistemleri', 'url': SITE_URL + '/', 'telephone': C.PHONE_TEL, 'address': addr,
             'hasMap': C.MAPS, 'image': '%s/%s' % (SITE_URL, img_url('hero-' + C.HERO_SLIDES[0])),
+            'logo': '%s/logo/%s' % (SITE_URL, LOGO['kare']['dosya']),          # Google arama sonuçları / bilgi paneli: kare, beyaz zeminli, 600x600
             'areaServed': {'@type': 'AdministrativeArea', 'name': 'Tekirdağ'}}
 
 
