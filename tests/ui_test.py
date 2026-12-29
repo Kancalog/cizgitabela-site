@@ -69,7 +69,7 @@ with sync_playwright() as pw:
     # ---- 4) metin düzenleme (Türkçe) + otomatik kayıt
     page.goto(BASE + '/yonetim/#/metin/urun-kis-bahcesi/tr')
     page.wait_for_selector('.fld textarea')
-    check(page.locator('.fld').count() == 35, 'kış bahçesi bölümünde 35 alan')
+    check(page.locator('.fld').count() == 36, 'kış bahçesi bölümünde 36 alan (35 + «Sekme / Google başlığı»)')
     ta = page.locator('.fld[data-ptr="/PRODUCTS/kis-bahcesi/lead"] textarea')
     old = ta.input_value()
     ta.click(); ta.fill('Terasınızı yıl boyu kullanın: tarayıcı testi metni & “tırnak”.')
