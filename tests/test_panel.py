@@ -1211,3 +1211,19 @@ def test_new_template_does_not_undo_a_rollback(tmp_path):
     forget_template(tmp_path)
     st2 = make_app(tmp_path).extensions['panel']['store']
     assert st2.current_id() == old and len(st2.releases()) == len(st.releases())     # yeniden başlatma geri almayı bozmaz
+
+
+def test_form_offers_glass_balcony_and_folding_door_separately(tmp_path):
+    """Cam balkon ile katlanır kapının fiyatı ayrıdır: formda iki seçenek; mesajda Türkçe adları her dilde yer alır."""
+    from store import Store
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    st = Store(str(tmp_path / 'd'), str(tmp_path / 's'), root, 'https://example.test')
+    st.startup()
+    cur = os.path.join(str(tmp_path / 's'), 'current')
+    for lang in ('tr', 'en', 'de', 'ro', 'ru', 'ar'):
+        page = open(os.path.join(cur, ('' if lang == 'tr' else lang + '-') + 'iletisim.html'), encoding='utf-8').read()
+        opts = re.findall(r'<option value="([^"]*)" data-slug="katlanir-cam">([^<]+)</option>', page)
+        assert len(opts) == 2, lang
+        for (val, name), tr in zip(opts, ('Cam Balkon', 'Katlanır Kapı')):
+            assert val == (tr if lang == 'tr' else '%s (%s)' % (name, tr)), lang
+        assert 'Cam Balkon ve Katlanır Kapı Sistemleri"' not in ''.join(v + '"' for v, _ in opts)

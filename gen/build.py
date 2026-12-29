@@ -201,12 +201,30 @@ def faq_list(items):
     return out + '</div>'
 
 
+# Tek ürün sayfasında anlatılan ama fiyatı ayrı olan ürünler formda ayrı seçenek olur (ilk seçenek, ürün sayfasından gelince seçili gelir).
+# Türkçe adlar müşteri takip uygulamasındaki branş adlarıyla aynıdır; değiştirilirse orası da güncellenmeli.
+FORM_SPLIT = {
+    'katlanir-cam': [
+        {'tr': 'Cam Balkon', 'en': 'Balcony Glazing', 'de': 'Balkonverglasung', 'ro': 'Închidere balcon din sticlă', 'ru': 'Остекление балкона', 'ar': 'زجاج الشرفات'},
+        {'tr': 'Katlanır Kapı', 'en': 'Folding Doors', 'de': 'Falttüren', 'ro': 'Uși pliante', 'ru': 'Складные двери', 'ar': 'أبواب قابلة للطي'},
+    ],
+}
+
+
+def form_options(slug):
+    """Formdaki seçenekler: (görünen ad, WhatsApp mesajına yazılan ad)."""
+    if slug not in FORM_SPLIT:
+        return [(PRODUCTS[slug]['title'], sys_label(slug))]
+    return [(x[LANG], x['tr'] if LANG == 'tr' else '%s (%s)' % (x[LANG], x['tr'])) for x in FORM_SPLIT[slug]]
+
+
 def quote_form(fid='q'):
     opts = '<option value="">%s</option>' % e(UI['f_unsure'])
     for g in GROUPS:
         opts += '<optgroup label="%s">' % e(g['title'])
         for s in g['items']:
-            opts += '<option value="%s" data-slug="%s">%s</option>' % (e(sys_label(s)), e(s), e(PRODUCTS[s]['title']))
+            for ad, etiket in form_options(s):
+                opts += '<option value="%s" data-slug="%s">%s</option>' % (e(etiket), e(s), e(ad))
         opts += '</optgroup>'
     return (
         '<div class="formcard"><form data-wa data-num="%(num)s" data-min="%(mind)s" data-intro="%(intro)s" data-l-name="%(ln)s" '
