@@ -269,6 +269,20 @@ body.nav-open{overflow:hidden}
 .fld.bad .err{display:block}
 .row2{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
 @media (min-width:560px){.row2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.olculer{display:grid;gap:16px}
+.olcu{position:relative;display:grid;gap:14px;margin:0;padding:0;border:0;min-width:0}
+.olcu+.olcu{border-top:1px solid var(--line);padding-top:18px}
+.olcu legend{float:inline-start;padding:0;font-size:16px;font-weight:800;line-height:32px}
+.olcu legend+*{clear:both}
+.olcu-x{position:absolute;inset-inline-end:0;top:-6px;min-height:44px;padding:0 4px;border:0;background:none;color:#b3261e;font-size:14px;font-weight:700;cursor:pointer}
+.olcu+.olcu .olcu-x{top:12px}
+.row3{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
+.row3 .fld:last-child{grid-column:1/-1}
+@media (min-width:560px){.row3{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,.6fr)}.row3 .fld:last-child{grid-column:auto}}
+.olcu-m2{padding:9px 14px;border-radius:10px;background:var(--soft);font-size:14.5px;font-weight:700}
+.olcu-add{display:inline-flex;align-items:center;justify-self:start;gap:8px;min-height:44px;padding:0 18px;border:1.5px solid #d9d4cb;border-radius:99px;background:#fff;font-size:14.5px;font-weight:700;cursor:pointer}
+.olcu-add:hover{border-color:var(--acc)}
+.olcu [hidden],.olcu-add[hidden]{display:none}
 .fnote{font-size:13px;color:var(--mut);line-height:1.5}
 .formcard .btn{width:100%}
 

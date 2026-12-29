@@ -228,7 +228,7 @@ def test_menu_and_section(env):
     assert titles == ['Sayfalar', 'Ürünler', 'Rehber yazıları', 'Ortak metinler']
     ids = [i['id'] for m in j['menu'] for i in m['items']]
     assert len(ids) == 36 and 'urun-kis-bahcesi' in ids and 'ui-menu' in ids
-    assert sum(i['count'] for m in j['menu'] for i in m['items']) == 1003
+    assert sum(i['count'] for m in j['menu'] for i in m['items']) == 1015
     s = cli.get('/yonetim/api/bolum/urun-kis-bahcesi').get_json()
     flds = [f for g in s['groups'] for f in g['fields']]
     assert len(flds) == 36 and flds[0]['ptr'] == PTR_TITLE and flds[0]['v'].startswith('Kış Bahçesi')

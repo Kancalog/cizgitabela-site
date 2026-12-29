@@ -46,11 +46,23 @@
   "/UI/f_send",
   "/UI/f_note",
   "/UI/f_required",
+  "/UI/f_items",
+  "/UI/f_width",
+  "/UI/f_height",
+  "/UI/f_qty",
+  "/UI/f_add",
+  "/UI/f_remove",
+  "/UI/f_size_hint",
+  "/UI/f_place",
+  "/UI/f_place_ph",
   "/UI/wa_intro",
   "/UI/wa_name",
   "/UI/wa_phone",
   "/UI/wa_system",
   "/UI/wa_msg",
+  "/UI/wa_items",
+  "/UI/wa_nosize",
+  "/UI/wa_place",
   "/UI/guide_kicker",
   "/UI/guide_h",
   "/UI/read_more",
@@ -332,7 +344,6 @@
   "/PRODUCTS/kis-bahcesi/short",
   "/PRODUCTS/kis-bahcesi/lead",
   "/PRODUCTS/kis-bahcesi/meta",
-  "/PRODUCTS/kis-bahcesi/seo_title",
   "/PRODUCTS/kis-bahcesi/what/0",
   "/PRODUCTS/kis-bahcesi/what/1",
   "/PRODUCTS/kis-bahcesi/features/0",
@@ -363,12 +374,12 @@
   "/PRODUCTS/kis-bahcesi/faq/1/1",
   "/PRODUCTS/kis-bahcesi/faq/2/0",
   "/PRODUCTS/kis-bahcesi/faq/2/1",
+  "/PRODUCTS/kis-bahcesi/seo_title",
   "/PRODUCTS/katlanir-cam/title",
   "/PRODUCTS/katlanir-cam/nav",
   "/PRODUCTS/katlanir-cam/short",
   "/PRODUCTS/katlanir-cam/lead",
   "/PRODUCTS/katlanir-cam/meta",
-  "/PRODUCTS/katlanir-cam/seo_title",
   "/PRODUCTS/katlanir-cam/what/0",
   "/PRODUCTS/katlanir-cam/what/1",
   "/PRODUCTS/katlanir-cam/features/0",
@@ -399,12 +410,12 @@
   "/PRODUCTS/katlanir-cam/faq/1/1",
   "/PRODUCTS/katlanir-cam/faq/2/0",
   "/PRODUCTS/katlanir-cam/faq/2/1",
+  "/PRODUCTS/katlanir-cam/seo_title",
   "/PRODUCTS/surme-cam/title",
   "/PRODUCTS/surme-cam/nav",
   "/PRODUCTS/surme-cam/short",
   "/PRODUCTS/surme-cam/lead",
   "/PRODUCTS/surme-cam/meta",
-  "/PRODUCTS/surme-cam/seo_title",
   "/PRODUCTS/surme-cam/what/0",
   "/PRODUCTS/surme-cam/what/1",
   "/PRODUCTS/surme-cam/features/0",
@@ -435,12 +446,12 @@
   "/PRODUCTS/surme-cam/faq/1/1",
   "/PRODUCTS/surme-cam/faq/2/0",
   "/PRODUCTS/surme-cam/faq/2/1",
+  "/PRODUCTS/surme-cam/seo_title",
   "/PRODUCTS/cam-korkuluk/title",
   "/PRODUCTS/cam-korkuluk/nav",
   "/PRODUCTS/cam-korkuluk/short",
   "/PRODUCTS/cam-korkuluk/lead",
   "/PRODUCTS/cam-korkuluk/meta",
-  "/PRODUCTS/cam-korkuluk/seo_title",
   "/PRODUCTS/cam-korkuluk/what/0",
   "/PRODUCTS/cam-korkuluk/what/1",
   "/PRODUCTS/cam-korkuluk/features/0",
@@ -471,12 +482,12 @@
   "/PRODUCTS/cam-korkuluk/faq/1/1",
   "/PRODUCTS/cam-korkuluk/faq/2/0",
   "/PRODUCTS/cam-korkuluk/faq/2/1",
+  "/PRODUCTS/cam-korkuluk/seo_title",
   "/PRODUCTS/ruzgarlik/title",
   "/PRODUCTS/ruzgarlik/nav",
   "/PRODUCTS/ruzgarlik/short",
   "/PRODUCTS/ruzgarlik/lead",
   "/PRODUCTS/ruzgarlik/meta",
-  "/PRODUCTS/ruzgarlik/seo_title",
   "/PRODUCTS/ruzgarlik/what/0",
   "/PRODUCTS/ruzgarlik/what/1",
   "/PRODUCTS/ruzgarlik/features/0",
@@ -507,12 +518,12 @@
   "/PRODUCTS/ruzgarlik/faq/1/1",
   "/PRODUCTS/ruzgarlik/faq/2/0",
   "/PRODUCTS/ruzgarlik/faq/2/1",
+  "/PRODUCTS/ruzgarlik/seo_title",
   "/PRODUCTS/bioklimatik-pergola/title",
   "/PRODUCTS/bioklimatik-pergola/nav",
   "/PRODUCTS/bioklimatik-pergola/short",
   "/PRODUCTS/bioklimatik-pergola/lead",
   "/PRODUCTS/bioklimatik-pergola/meta",
-  "/PRODUCTS/bioklimatik-pergola/seo_title",
   "/PRODUCTS/bioklimatik-pergola/what/0",
   "/PRODUCTS/bioklimatik-pergola/what/1",
   "/PRODUCTS/bioklimatik-pergola/features/0",
@@ -544,12 +555,12 @@
   "/PRODUCTS/bioklimatik-pergola/faq/1/1",
   "/PRODUCTS/bioklimatik-pergola/faq/2/0",
   "/PRODUCTS/bioklimatik-pergola/faq/2/1",
+  "/PRODUCTS/bioklimatik-pergola/seo_title",
   "/PRODUCTS/cam-tavan/title",
   "/PRODUCTS/cam-tavan/nav",
   "/PRODUCTS/cam-tavan/short",
   "/PRODUCTS/cam-tavan/lead",
   "/PRODUCTS/cam-tavan/meta",
-  "/PRODUCTS/cam-tavan/seo_title",
   "/PRODUCTS/cam-tavan/what/0",
   "/PRODUCTS/cam-tavan/what/1",
   "/PRODUCTS/cam-tavan/features/0",
@@ -580,12 +591,12 @@
   "/PRODUCTS/cam-tavan/faq/1/1",
   "/PRODUCTS/cam-tavan/faq/2/0",
   "/PRODUCTS/cam-tavan/faq/2/1",
+  "/PRODUCTS/cam-tavan/seo_title",
   "/PRODUCTS/acilir-kapanir-cam-cati/title",
   "/PRODUCTS/acilir-kapanir-cam-cati/nav",
   "/PRODUCTS/acilir-kapanir-cam-cati/short",
   "/PRODUCTS/acilir-kapanir-cam-cati/lead",
   "/PRODUCTS/acilir-kapanir-cam-cati/meta",
-  "/PRODUCTS/acilir-kapanir-cam-cati/seo_title",
   "/PRODUCTS/acilir-kapanir-cam-cati/what/0",
   "/PRODUCTS/acilir-kapanir-cam-cati/what/1",
   "/PRODUCTS/acilir-kapanir-cam-cati/states_h",
@@ -622,12 +633,12 @@
   "/PRODUCTS/acilir-kapanir-cam-cati/faq/1/1",
   "/PRODUCTS/acilir-kapanir-cam-cati/faq/2/0",
   "/PRODUCTS/acilir-kapanir-cam-cati/faq/2/1",
+  "/PRODUCTS/acilir-kapanir-cam-cati/seo_title",
   "/PRODUCTS/giyotin-cam/title",
   "/PRODUCTS/giyotin-cam/nav",
   "/PRODUCTS/giyotin-cam/short",
   "/PRODUCTS/giyotin-cam/lead",
   "/PRODUCTS/giyotin-cam/meta",
-  "/PRODUCTS/giyotin-cam/seo_title",
   "/PRODUCTS/giyotin-cam/what/0",
   "/PRODUCTS/giyotin-cam/what/1",
   "/PRODUCTS/giyotin-cam/features/0",
@@ -658,12 +669,12 @@
   "/PRODUCTS/giyotin-cam/faq/1/1",
   "/PRODUCTS/giyotin-cam/faq/2/0",
   "/PRODUCTS/giyotin-cam/faq/2/1",
+  "/PRODUCTS/giyotin-cam/seo_title",
   "/PRODUCTS/tenteli-sistemler/title",
   "/PRODUCTS/tenteli-sistemler/nav",
   "/PRODUCTS/tenteli-sistemler/short",
   "/PRODUCTS/tenteli-sistemler/lead",
   "/PRODUCTS/tenteli-sistemler/meta",
-  "/PRODUCTS/tenteli-sistemler/seo_title",
   "/PRODUCTS/tenteli-sistemler/what/0",
   "/PRODUCTS/tenteli-sistemler/what/1",
   "/PRODUCTS/tenteli-sistemler/features/0",
@@ -694,12 +705,12 @@
   "/PRODUCTS/tenteli-sistemler/faq/1/1",
   "/PRODUCTS/tenteli-sistemler/faq/2/0",
   "/PRODUCTS/tenteli-sistemler/faq/2/1",
+  "/PRODUCTS/tenteli-sistemler/seo_title",
   "/PRODUCTS/kapi-pencere/title",
   "/PRODUCTS/kapi-pencere/nav",
   "/PRODUCTS/kapi-pencere/short",
   "/PRODUCTS/kapi-pencere/lead",
   "/PRODUCTS/kapi-pencere/meta",
-  "/PRODUCTS/kapi-pencere/seo_title",
   "/PRODUCTS/kapi-pencere/what/0",
   "/PRODUCTS/kapi-pencere/what/1",
   "/PRODUCTS/kapi-pencere/features/0",
@@ -730,12 +741,12 @@
   "/PRODUCTS/kapi-pencere/faq/1/1",
   "/PRODUCTS/kapi-pencere/faq/2/0",
   "/PRODUCTS/kapi-pencere/faq/2/1",
+  "/PRODUCTS/kapi-pencere/seo_title",
   "/PRODUCTS/otomatik-kapi/title",
   "/PRODUCTS/otomatik-kapi/nav",
   "/PRODUCTS/otomatik-kapi/short",
   "/PRODUCTS/otomatik-kapi/lead",
   "/PRODUCTS/otomatik-kapi/meta",
-  "/PRODUCTS/otomatik-kapi/seo_title",
   "/PRODUCTS/otomatik-kapi/what/0",
   "/PRODUCTS/otomatik-kapi/what/1",
   "/PRODUCTS/otomatik-kapi/features/0",
@@ -766,12 +777,12 @@
   "/PRODUCTS/otomatik-kapi/faq/1/1",
   "/PRODUCTS/otomatik-kapi/faq/2/0",
   "/PRODUCTS/otomatik-kapi/faq/2/1",
+  "/PRODUCTS/otomatik-kapi/seo_title",
   "/PRODUCTS/panjur/title",
   "/PRODUCTS/panjur/nav",
   "/PRODUCTS/panjur/short",
   "/PRODUCTS/panjur/lead",
   "/PRODUCTS/panjur/meta",
-  "/PRODUCTS/panjur/seo_title",
   "/PRODUCTS/panjur/what/0",
   "/PRODUCTS/panjur/what/1",
   "/PRODUCTS/panjur/features/0",
@@ -802,12 +813,12 @@
   "/PRODUCTS/panjur/faq/1/1",
   "/PRODUCTS/panjur/faq/2/0",
   "/PRODUCTS/panjur/faq/2/1",
+  "/PRODUCTS/panjur/seo_title",
   "/PRODUCTS/giydirme-cephe/title",
   "/PRODUCTS/giydirme-cephe/nav",
   "/PRODUCTS/giydirme-cephe/short",
   "/PRODUCTS/giydirme-cephe/lead",
   "/PRODUCTS/giydirme-cephe/meta",
-  "/PRODUCTS/giydirme-cephe/seo_title",
   "/PRODUCTS/giydirme-cephe/what/0",
   "/PRODUCTS/giydirme-cephe/what/1",
   "/PRODUCTS/giydirme-cephe/features/0",
@@ -838,12 +849,12 @@
   "/PRODUCTS/giydirme-cephe/faq/1/1",
   "/PRODUCTS/giydirme-cephe/faq/2/0",
   "/PRODUCTS/giydirme-cephe/faq/2/1",
+  "/PRODUCTS/giydirme-cephe/seo_title",
   "/PRODUCTS/geleneksel-sistemler/title",
   "/PRODUCTS/geleneksel-sistemler/nav",
   "/PRODUCTS/geleneksel-sistemler/short",
   "/PRODUCTS/geleneksel-sistemler/lead",
   "/PRODUCTS/geleneksel-sistemler/meta",
-  "/PRODUCTS/geleneksel-sistemler/seo_title",
   "/PRODUCTS/geleneksel-sistemler/what/0",
   "/PRODUCTS/geleneksel-sistemler/what/1",
   "/PRODUCTS/geleneksel-sistemler/features/0",
@@ -874,12 +885,12 @@
   "/PRODUCTS/geleneksel-sistemler/faq/1/1",
   "/PRODUCTS/geleneksel-sistemler/faq/2/0",
   "/PRODUCTS/geleneksel-sistemler/faq/2/1",
+  "/PRODUCTS/geleneksel-sistemler/seo_title",
   "/PRODUCTS/ofis-bolme/title",
   "/PRODUCTS/ofis-bolme/nav",
   "/PRODUCTS/ofis-bolme/short",
   "/PRODUCTS/ofis-bolme/lead",
   "/PRODUCTS/ofis-bolme/meta",
-  "/PRODUCTS/ofis-bolme/seo_title",
   "/PRODUCTS/ofis-bolme/what/0",
   "/PRODUCTS/ofis-bolme/what/1",
   "/PRODUCTS/ofis-bolme/features/0",
@@ -910,12 +921,12 @@
   "/PRODUCTS/ofis-bolme/faq/1/1",
   "/PRODUCTS/ofis-bolme/faq/2/0",
   "/PRODUCTS/ofis-bolme/faq/2/1",
+  "/PRODUCTS/ofis-bolme/seo_title",
   "/PRODUCTS/cam-kombinasyonlari/title",
   "/PRODUCTS/cam-kombinasyonlari/nav",
   "/PRODUCTS/cam-kombinasyonlari/short",
   "/PRODUCTS/cam-kombinasyonlari/lead",
   "/PRODUCTS/cam-kombinasyonlari/meta",
-  "/PRODUCTS/cam-kombinasyonlari/seo_title",
   "/PRODUCTS/cam-kombinasyonlari/what/0",
   "/PRODUCTS/cam-kombinasyonlari/what/1",
   "/PRODUCTS/cam-kombinasyonlari/table/0/0",
@@ -967,12 +978,12 @@
   "/PRODUCTS/cam-kombinasyonlari/faq/1/1",
   "/PRODUCTS/cam-kombinasyonlari/faq/2/0",
   "/PRODUCTS/cam-kombinasyonlari/faq/2/1",
+  "/PRODUCTS/cam-kombinasyonlari/seo_title",
   "/PRODUCTS/mesh-panel/title",
   "/PRODUCTS/mesh-panel/nav",
   "/PRODUCTS/mesh-panel/short",
   "/PRODUCTS/mesh-panel/lead",
   "/PRODUCTS/mesh-panel/meta",
-  "/PRODUCTS/mesh-panel/seo_title",
   "/PRODUCTS/mesh-panel/what/0",
   "/PRODUCTS/mesh-panel/what/1",
   "/PRODUCTS/mesh-panel/features/0",
@@ -1002,7 +1013,8 @@
   "/PRODUCTS/mesh-panel/faq/1/0",
   "/PRODUCTS/mesh-panel/faq/1/1",
   "/PRODUCTS/mesh-panel/faq/2/0",
-  "/PRODUCTS/mesh-panel/faq/2/1"
+  "/PRODUCTS/mesh-panel/faq/2/1",
+  "/PRODUCTS/mesh-panel/seo_title"
  ],
  "shared": [
   "/UI/footer_copy"
@@ -1379,6 +1391,69 @@
     "index.html"
    ]
   },
+  "/UI/f_items": {
+   "n": 2,
+   "files": [
+    "iletisim.html",
+    "index.html"
+   ]
+  },
+  "/UI/f_width": {
+   "n": 2,
+   "files": [
+    "iletisim.html",
+    "index.html"
+   ]
+  },
+  "/UI/f_height": {
+   "n": 2,
+   "files": [
+    "iletisim.html",
+    "index.html"
+   ]
+  },
+  "/UI/f_qty": {
+   "n": 2,
+   "files": [
+    "iletisim.html",
+    "index.html"
+   ]
+  },
+  "/UI/f_add": {
+   "n": 2,
+   "files": [
+    "iletisim.html",
+    "index.html"
+   ]
+  },
+  "/UI/f_remove": {
+   "n": 2,
+   "files": [
+    "iletisim.html",
+    "index.html"
+   ]
+  },
+  "/UI/f_size_hint": {
+   "n": 2,
+   "files": [
+    "iletisim.html",
+    "index.html"
+   ]
+  },
+  "/UI/f_place": {
+   "n": 2,
+   "files": [
+    "iletisim.html",
+    "index.html"
+   ]
+  },
+  "/UI/f_place_ph": {
+   "n": 2,
+   "files": [
+    "iletisim.html",
+    "index.html"
+   ]
+  },
   "/UI/wa_intro": {
    "n": 20,
    "files": [
@@ -1412,6 +1487,27 @@
    ]
   },
   "/UI/wa_msg": {
+   "n": 2,
+   "files": [
+    "iletisim.html",
+    "index.html"
+   ]
+  },
+  "/UI/wa_items": {
+   "n": 2,
+   "files": [
+    "iletisim.html",
+    "index.html"
+   ]
+  },
+  "/UI/wa_nosize": {
+   "n": 2,
+   "files": [
+    "iletisim.html",
+    "index.html"
+   ]
+  },
+  "/UI/wa_place": {
    "n": 2,
    "files": [
     "iletisim.html",
@@ -1519,91 +1615,76 @@
    ]
   },
   "/UI/profile_k/pa": {
-   "n": 18,
+   "n": 4,
    "files": [
-    "urun-acilir-kapanir-cam-cati.html",
-    "urun-bioklimatik-pergola.html",
-    "urun-cam-kombinasyonlari.html",
-    "urun-cam-korkuluk.html",
     "urun-cam-tavan.html",
-    "urun-geleneksel-sistemler.html"
+    "urun-giydirme-cephe.html",
+    "urun-kapi-pencere.html",
+    "urun-kis-bahcesi.html"
    ]
   },
   "/UI/profile_k/ep": {
-   "n": 18,
+   "n": 17,
    "files": [
     "urun-acilir-kapanir-cam-cati.html",
     "urun-bioklimatik-pergola.html",
-    "urun-cam-kombinasyonlari.html",
     "urun-cam-korkuluk.html",
     "urun-cam-tavan.html",
-    "urun-geleneksel-sistemler.html"
+    "urun-geleneksel-sistemler.html",
+    "urun-giydirme-cephe.html"
    ]
   },
   "/UI/profile_k/gl": {
-   "n": 18,
+   "n": 14,
    "files": [
     "urun-acilir-kapanir-cam-cati.html",
-    "urun-bioklimatik-pergola.html",
     "urun-cam-kombinasyonlari.html",
     "urun-cam-korkuluk.html",
     "urun-cam-tavan.html",
-    "urun-geleneksel-sistemler.html"
+    "urun-geleneksel-sistemler.html",
+    "urun-giydirme-cephe.html"
    ]
   },
   "/UI/profile_k/iv": {
-   "n": 18,
+   "n": 2,
    "files": [
-    "urun-acilir-kapanir-cam-cati.html",
-    "urun-bioklimatik-pergola.html",
     "urun-cam-kombinasyonlari.html",
-    "urun-cam-korkuluk.html",
-    "urun-cam-tavan.html",
-    "urun-geleneksel-sistemler.html"
+    "urun-cam-korkuluk.html"
    ]
   },
   "/UI/profile_k/st": {
-   "n": 18,
+   "n": 12,
    "files": [
     "urun-acilir-kapanir-cam-cati.html",
     "urun-bioklimatik-pergola.html",
-    "urun-cam-kombinasyonlari.html",
     "urun-cam-korkuluk.html",
     "urun-cam-tavan.html",
-    "urun-geleneksel-sistemler.html"
+    "urun-giydirme-cephe.html",
+    "urun-giyotin-cam.html"
    ]
   },
   "/UI/profile_k/fo": {
-   "n": 18,
+   "n": 2,
    "files": [
-    "urun-acilir-kapanir-cam-cati.html",
-    "urun-bioklimatik-pergola.html",
     "urun-cam-kombinasyonlari.html",
-    "urun-cam-korkuluk.html",
-    "urun-cam-tavan.html",
-    "urun-geleneksel-sistemler.html"
+    "urun-panjur.html"
    ]
   },
   "/UI/profile_k/fb": {
-   "n": 18,
+   "n": 1,
    "files": [
-    "urun-acilir-kapanir-cam-cati.html",
-    "urun-bioklimatik-pergola.html",
-    "urun-cam-kombinasyonlari.html",
-    "urun-cam-korkuluk.html",
-    "urun-cam-tavan.html",
-    "urun-geleneksel-sistemler.html"
+    "urun-tenteli-sistemler.html"
    ]
   },
   "/UI/profile_k/se": {
-   "n": 18,
+   "n": 6,
    "files": [
     "urun-acilir-kapanir-cam-cati.html",
-    "urun-bioklimatik-pergola.html",
     "urun-cam-kombinasyonlari.html",
-    "urun-cam-korkuluk.html",
     "urun-cam-tavan.html",
-    "urun-geleneksel-sistemler.html"
+    "urun-giydirme-cephe.html",
+    "urun-kapi-pencere.html",
+    "urun-kis-bahcesi.html"
    ]
   },
   "/UI/features_h": {
@@ -3583,6 +3664,12 @@
     "urun-kis-bahcesi.html"
    ]
   },
+  "/PRODUCTS/kis-bahcesi/seo_title": {
+   "n": 1,
+   "files": [
+    "urun-kis-bahcesi.html"
+   ]
+  },
   "/PRODUCTS/katlanir-cam/title": {
    "n": 9,
    "files": [
@@ -3803,6 +3890,12 @@
    ]
   },
   "/PRODUCTS/katlanir-cam/faq/2/1": {
+   "n": 1,
+   "files": [
+    "urun-katlanir-cam.html"
+   ]
+  },
+  "/PRODUCTS/katlanir-cam/seo_title": {
    "n": 1,
    "files": [
     "urun-katlanir-cam.html"
@@ -4033,6 +4126,12 @@
     "urun-surme-cam.html"
    ]
   },
+  "/PRODUCTS/surme-cam/seo_title": {
+   "n": 1,
+   "files": [
+    "urun-surme-cam.html"
+   ]
+  },
   "/PRODUCTS/cam-korkuluk/title": {
    "n": 8,
    "files": [
@@ -4258,6 +4357,12 @@
     "urun-cam-korkuluk.html"
    ]
   },
+  "/PRODUCTS/cam-korkuluk/seo_title": {
+   "n": 1,
+   "files": [
+    "urun-cam-korkuluk.html"
+   ]
+  },
   "/PRODUCTS/ruzgarlik/title": {
    "n": 8,
    "files": [
@@ -4478,6 +4583,12 @@
    ]
   },
   "/PRODUCTS/ruzgarlik/faq/2/1": {
+   "n": 1,
+   "files": [
+    "urun-ruzgarlik.html"
+   ]
+  },
+  "/PRODUCTS/ruzgarlik/seo_title": {
    "n": 1,
    "files": [
     "urun-ruzgarlik.html"
@@ -4714,6 +4825,12 @@
     "urun-bioklimatik-pergola.html"
    ]
   },
+  "/PRODUCTS/bioklimatik-pergola/seo_title": {
+   "n": 1,
+   "files": [
+    "urun-bioklimatik-pergola.html"
+   ]
+  },
   "/PRODUCTS/cam-tavan/title": {
    "n": 9,
    "files": [
@@ -4934,6 +5051,12 @@
    ]
   },
   "/PRODUCTS/cam-tavan/faq/2/1": {
+   "n": 1,
+   "files": [
+    "urun-cam-tavan.html"
+   ]
+  },
+  "/PRODUCTS/cam-tavan/seo_title": {
    "n": 1,
    "files": [
     "urun-cam-tavan.html"
@@ -5196,6 +5319,12 @@
     "urun-acilir-kapanir-cam-cati.html"
    ]
   },
+  "/PRODUCTS/acilir-kapanir-cam-cati/seo_title": {
+   "n": 1,
+   "files": [
+    "urun-acilir-kapanir-cam-cati.html"
+   ]
+  },
   "/PRODUCTS/giyotin-cam/title": {
    "n": 6,
    "files": [
@@ -5419,6 +5548,12 @@
     "urun-giyotin-cam.html"
    ]
   },
+  "/PRODUCTS/giyotin-cam/seo_title": {
+   "n": 1,
+   "files": [
+    "urun-giyotin-cam.html"
+   ]
+  },
   "/PRODUCTS/tenteli-sistemler/title": {
    "n": 6,
    "files": [
@@ -5637,6 +5772,12 @@
    ]
   },
   "/PRODUCTS/tenteli-sistemler/faq/2/1": {
+   "n": 1,
+   "files": [
+    "urun-tenteli-sistemler.html"
+   ]
+  },
+  "/PRODUCTS/tenteli-sistemler/seo_title": {
    "n": 1,
    "files": [
     "urun-tenteli-sistemler.html"
@@ -5867,6 +6008,12 @@
     "urun-kapi-pencere.html"
    ]
   },
+  "/PRODUCTS/kapi-pencere/seo_title": {
+   "n": 1,
+   "files": [
+    "urun-kapi-pencere.html"
+   ]
+  },
   "/PRODUCTS/otomatik-kapi/title": {
    "n": 6,
    "files": [
@@ -6085,6 +6232,12 @@
    ]
   },
   "/PRODUCTS/otomatik-kapi/faq/2/1": {
+   "n": 1,
+   "files": [
+    "urun-otomatik-kapi.html"
+   ]
+  },
+  "/PRODUCTS/otomatik-kapi/seo_title": {
    "n": 1,
    "files": [
     "urun-otomatik-kapi.html"
@@ -6311,6 +6464,12 @@
     "urun-panjur.html"
    ]
   },
+  "/PRODUCTS/panjur/seo_title": {
+   "n": 1,
+   "files": [
+    "urun-panjur.html"
+   ]
+  },
   "/PRODUCTS/giydirme-cephe/title": {
    "n": 6,
    "files": [
@@ -6529,6 +6688,12 @@
    ]
   },
   "/PRODUCTS/giydirme-cephe/faq/2/1": {
+   "n": 1,
+   "files": [
+    "urun-giydirme-cephe.html"
+   ]
+  },
+  "/PRODUCTS/giydirme-cephe/seo_title": {
    "n": 1,
    "files": [
     "urun-giydirme-cephe.html"
@@ -6758,6 +6923,12 @@
     "urun-geleneksel-sistemler.html"
    ]
   },
+  "/PRODUCTS/geleneksel-sistemler/seo_title": {
+   "n": 1,
+   "files": [
+    "urun-geleneksel-sistemler.html"
+   ]
+  },
   "/PRODUCTS/ofis-bolme/title": {
    "n": 7,
    "files": [
@@ -6977,6 +7148,12 @@
    ]
   },
   "/PRODUCTS/ofis-bolme/faq/2/1": {
+   "n": 1,
+   "files": [
+    "urun-ofis-bolme.html"
+   ]
+  },
+  "/PRODUCTS/ofis-bolme/seo_title": {
    "n": 1,
    "files": [
     "urun-ofis-bolme.html"
@@ -7333,6 +7510,12 @@
     "urun-cam-kombinasyonlari.html"
    ]
   },
+  "/PRODUCTS/cam-kombinasyonlari/seo_title": {
+   "n": 1,
+   "files": [
+    "urun-cam-kombinasyonlari.html"
+   ]
+  },
   "/PRODUCTS/mesh-panel/title": {
    "n": 5,
    "files": [
@@ -7552,108 +7735,6 @@
    "n": 1,
    "files": [
     "urun-mesh-panel.html"
-   ]
-  },
-  "/PRODUCTS/kis-bahcesi/seo_title": {
-   "n": 1,
-   "files": [
-    "urun-kis-bahcesi.html"
-   ]
-  },
-  "/PRODUCTS/katlanir-cam/seo_title": {
-   "n": 1,
-   "files": [
-    "urun-katlanir-cam.html"
-   ]
-  },
-  "/PRODUCTS/surme-cam/seo_title": {
-   "n": 1,
-   "files": [
-    "urun-surme-cam.html"
-   ]
-  },
-  "/PRODUCTS/cam-korkuluk/seo_title": {
-   "n": 1,
-   "files": [
-    "urun-cam-korkuluk.html"
-   ]
-  },
-  "/PRODUCTS/ruzgarlik/seo_title": {
-   "n": 1,
-   "files": [
-    "urun-ruzgarlik.html"
-   ]
-  },
-  "/PRODUCTS/bioklimatik-pergola/seo_title": {
-   "n": 1,
-   "files": [
-    "urun-bioklimatik-pergola.html"
-   ]
-  },
-  "/PRODUCTS/cam-tavan/seo_title": {
-   "n": 1,
-   "files": [
-    "urun-cam-tavan.html"
-   ]
-  },
-  "/PRODUCTS/acilir-kapanir-cam-cati/seo_title": {
-   "n": 1,
-   "files": [
-    "urun-acilir-kapanir-cam-cati.html"
-   ]
-  },
-  "/PRODUCTS/giyotin-cam/seo_title": {
-   "n": 1,
-   "files": [
-    "urun-giyotin-cam.html"
-   ]
-  },
-  "/PRODUCTS/tenteli-sistemler/seo_title": {
-   "n": 1,
-   "files": [
-    "urun-tenteli-sistemler.html"
-   ]
-  },
-  "/PRODUCTS/kapi-pencere/seo_title": {
-   "n": 1,
-   "files": [
-    "urun-kapi-pencere.html"
-   ]
-  },
-  "/PRODUCTS/otomatik-kapi/seo_title": {
-   "n": 1,
-   "files": [
-    "urun-otomatik-kapi.html"
-   ]
-  },
-  "/PRODUCTS/panjur/seo_title": {
-   "n": 1,
-   "files": [
-    "urun-panjur.html"
-   ]
-  },
-  "/PRODUCTS/giydirme-cephe/seo_title": {
-   "n": 1,
-   "files": [
-    "urun-giydirme-cephe.html"
-   ]
-  },
-  "/PRODUCTS/geleneksel-sistemler/seo_title": {
-   "n": 1,
-   "files": [
-    "urun-geleneksel-sistemler.html"
-   ]
-  },
-  "/PRODUCTS/ofis-bolme/seo_title": {
-   "n": 1,
-   "files": [
-    "urun-ofis-bolme.html"
-   ]
-  },
-  "/PRODUCTS/cam-kombinasyonlari/seo_title": {
-   "n": 1,
-   "files": [
-    "urun-cam-kombinasyonlari.html"
    ]
   },
   "/PRODUCTS/mesh-panel/seo_title": {

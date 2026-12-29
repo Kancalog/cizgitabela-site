@@ -206,17 +206,27 @@ def quote_form(fid='q'):
     for g in GROUPS:
         opts += '<optgroup label="%s">' % e(g['title'])
         for s in g['items']:
-            opts += '<option value="%s">%s</option>' % (e(sys_label(s)), e(PRODUCTS[s]['title']))
+            opts += '<option value="%s" data-slug="%s">%s</option>' % (e(sys_label(s)), e(s), e(PRODUCTS[s]['title']))
         opts += '</optgroup>'
     return (
         '<div class="formcard"><form data-wa data-num="%(num)s" data-min="%(mind)s" data-intro="%(intro)s" data-l-name="%(ln)s" '
-        'data-l-phone="%(lp)s" data-l-system="%(ls)s" data-l-msg="%(lm)s" novalidate>'
+        'data-l-phone="%(lp)s" data-l-system="%(ls)s" data-l-msg="%(lm)s" data-l-items="%(li)s" data-l-qty="%(lq)s" '
+        'data-l-nosize="%(lz)s" data-l-place="%(lpl)s" data-l-unsure="%(lu)s" novalidate>'
         '<div class="row2">'
         '<div class="fld" data-fld="name"><label for="%(id)s-n">%(fn)s *</label><input id="%(id)s-n" name="fname" type="text" autocomplete="name" required>'
         '<span class="err">%(req)s</span></div>'
         '<div class="fld" data-fld="phone"><label for="%(id)s-p">%(fp)s *</label><input id="%(id)s-p" name="fphone" type="tel" autocomplete="tel" inputmode="tel" placeholder="%(phph)s" required>'
         '<span class="err">%(req)s</span></div></div>'
+        '<div class="olculer" data-areas><fieldset class="olcu" data-area><legend>%(fi)s <span data-no>1</span></legend>'
+        '<button class="olcu-x" type="button" data-del hidden>%(frm)s</button>'
         '<div class="fld"><label for="%(id)s-s">%(fs)s</label><select id="%(id)s-s" name="fsystem">%(opts)s</select></div>'
+        '<div class="row3"><div class="fld"><label for="%(id)s-w">%(fw)s</label><input id="%(id)s-w" name="fwidth" type="text" inputmode="decimal" autocomplete="off" maxlength="8"></div>'
+        '<div class="fld"><label for="%(id)s-h">%(fh)s</label><input id="%(id)s-h" name="fheight" type="text" inputmode="decimal" autocomplete="off" maxlength="8"></div>'
+        '<div class="fld"><label for="%(id)s-q">%(fq)s</label><input id="%(id)s-q" name="fqty" type="text" inputmode="numeric" autocomplete="off" maxlength="3" value="1"></div></div>'
+        '<p class="olcu-m2" data-m2 dir="ltr" aria-live="polite" hidden></p></fieldset></div>'
+        '<button class="olcu-add" type="button" data-add>%(plus)s %(fa)s</button>'
+        '<p class="fnote">%(hint)s</p>'
+        '<div class="fld"><label for="%(id)s-l">%(fl)s</label><input id="%(id)s-l" name="fplace" type="text" autocomplete="address-level2" placeholder="%(flp)s"></div>'
         '<div class="fld"><label for="%(id)s-m">%(fm)s</label><textarea id="%(id)s-m" name="fmsg" placeholder="%(ph)s"></textarea></div>'
         '<button class="btn btn-wa" type="submit">%(wai)s %(send)s</button>'
         '<p class="fnote">%(note)s</p></form></div>'
@@ -224,7 +234,9 @@ def quote_form(fid='q'):
              ln=e(wa_pair('wa_name')), lp=e(wa_pair('wa_phone')), ls=e(wa_pair('wa_system')),
              lm=e(wa_pair('wa_msg')), id=fid, fn=e(UI['f_name']), fp=e(UI['f_phone']), fs=e(UI['f_system']), fm=e(UI['f_msg']),
              ph=e(UI['f_msg_ph']), opts=opts, send=e(UI['f_send']), note=e(UI['f_note']), req=e(UI['f_required']),
-             wai=ic('wa'))
+             wai=ic('wa'), plus=ic('plus'), li=e(wa_pair('wa_items')), lq=e(wa_pair('wa_qty')), lz=e(wa_pair('wa_nosize')),
+             lpl=e(wa_pair('wa_place')), lu=e(wa_pair('f_unsure')), fi=e(UI['f_items']), frm=e(UI['f_remove']), fw=e(UI['f_width']),
+             fh=e(UI['f_height']), fq=e(UI['f_qty']), fa=e(UI['f_add']), hint=e(UI['f_size_hint']), fl=e(UI['f_place']), flp=e(UI['f_place_ph']))
 
 
 def contact_list():
@@ -620,7 +632,7 @@ def page_product(slug):
         '<a class="btn btn-ghost" href="%s">%s</a></div>'
         '<div class="sidelist"><h3>%s</h3><ul>%s</ul></div></aside>'
     ) % (e(UI['free_survey']), e(UI['cta_p']), PHONE_TEL_E, ic('phone'), ph(),
-         wa_link(wa_text(slug)), ic('wa'), WA_LABEL_E, href('iletisim') + '#teklif', e(UI['quote']),
+         wa_link(wa_text(slug)), ic('wa'), WA_LABEL_E, href('iletisim') + '?sistem=' + slug + '#teklif', e(UI['quote']),
          e(g['title']), ''.join('<li><a href="%s"%s>%s</a></li>' % (pdir(s), ' aria-current="page"' if s == slug else '', e(PRODUCTS[s]['nav'])) for s in g['items']))
 
     related = '<section class="sec alt"><div class="wrap">%s<div class="pgrid c3">%s</div></div></section>' % (

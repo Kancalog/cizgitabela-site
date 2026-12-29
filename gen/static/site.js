@@ -145,7 +145,51 @@
   });
 
   /* teklif formu → WhatsApp mesajı */
+  /* ölçü okuma: Arapça rakam, virgül ve "1.200" biçimi; 20'den küçük değer metre sayılır (6 → 600 cm) */
+  function cm(v) {
+    v = String(v || '').replace(/[٠-٩]/g, function (c) { return c.charCodeAt(0) - 1632; }).replace(/٫/g, '.').replace(/[^\d.,]/g, '');
+    if (v.indexOf(',') > -1) v = v.replace(/\./g, '').replace(',', '.');
+    else if (/^\d{1,3}\.\d{3}$/.test(v)) v = v.replace('.', '');
+    var n = parseFloat(v) || 0;
+    return Math.round((n < 20 ? n * 100 : n) * 10) / 10;
+  }
+  function num(n) { n = String(Math.round(n * 100) / 100); return d.documentElement.lang === 'en' ? n : n.replace('.', ','); }
+  function area(a) {
+    var g = function (k) { return a.querySelector('[name="' + k + '"]'); };
+    var o = { sys: g('fsystem').value, w: cm(g('fwidth').value), h: cm(g('fheight').value) };
+    o.q = Math.max(1, parseInt(g('fqty').value.replace(/[٠-٩]/g, function (c) { return c.charCodeAt(0) - 1632; }), 10) || 1);
+    o.m2 = o.w * o.h * o.q / 10000;
+    return o;
+  }
   d.querySelectorAll('form[data-wa]').forEach(function (f) {
+    var box = f.querySelector('[data-areas]'), add = f.querySelector('[data-add]'), MAX = 6, uid = 1;
+    var tpl = box.querySelector('[data-area]').cloneNode(true);
+    var list = function () { return [].slice.call(box.querySelectorAll('[data-area]')); };
+    var show = function (a) {
+      var o = area(a), p = a.querySelector('[data-m2]');
+      p.hidden = !(o.w && o.h);
+      p.textContent = p.hidden ? '' : num(o.w / 100) + ' m × ' + num(o.h / 100) + ' m' + (o.q > 1 ? ' × ' + o.q : '') + ' = ' + num(o.m2) + ' m²';
+    };
+    var sync = function () {
+      var l = list();
+      l.forEach(function (a, i) { a.querySelector('[data-no]').textContent = i + 1; a.querySelector('[data-del]').hidden = l.length < 2; });
+      add.hidden = l.length >= MAX;
+    };
+    box.addEventListener('input', function (e) { show(e.target.closest('[data-area]')); });
+    box.addEventListener('click', function (e) {
+      if (!e.target.closest('[data-del]')) return;
+      e.target.closest('[data-area]').remove(); sync(); add.focus();
+    });
+    add.addEventListener('click', function () {
+      var a = tpl.cloneNode(true); uid++;
+      a.querySelectorAll('[id]').forEach(function (x) { a.querySelector('label[for="' + x.id + '"]').htmlFor = x.id + uid; x.id += uid; });
+      box.appendChild(a); sync(); a.querySelector('select').focus();
+    });
+    /* ürün sayfasından gelindiyse o sistem seçili gelir: iletisim.html?sistem=kis-bahcesi */
+    var want = (/[?&]sistem=([a-z0-9-]+)/.exec(location.search) || [])[1];
+    var opt = want && box.querySelector('option[data-slug="' + want + '"]');
+    if (opt) opt.selected = true;
+    list().forEach(show);
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       var name = f.elements.fname.value.trim(), phone = f.elements.fphone.value.trim();
@@ -154,10 +198,22 @@
       f.querySelector('[data-fld="phone"]').classList.toggle('bad', !okPhone);
       if (!okName) { f.elements.fname.focus(); return; }
       if (!okPhone) { f.elements.fphone.focus(); return; }
-      var sys = f.elements.fsystem ? f.elements.fsystem.value : '';
+      var items = list().map(area), place = f.elements.fplace.value.trim();
       var msg = f.elements.fmsg ? f.elements.fmsg.value.trim() : '';
       var lines = [f.dataset.intro, '', f.dataset.lName + ': ' + name, f.dataset.lPhone + ': ' + phone];
-      if (sys) lines.push(f.dataset.lSystem + ': ' + sys);
+      if (place) lines.push(f.dataset.lPlace + ': ' + place);
+      if (items.length === 1 && !items[0].w && !items[0].h && items[0].q === 1) {
+        if (items[0].sys) lines.push(f.dataset.lSystem + ': ' + items[0].sys);
+      } else {
+        /* satır biçimi teklif formundaki "Talebi yapıştır" tarafından okunur; değiştirilirse orası da güncellenmeli */
+        lines.push('', f.dataset.lItems + ':');
+        items.forEach(function (o, i) {
+          lines.push((i + 1) + ') ' + [o.sys || f.dataset.lUnsure,
+            o.w || o.h ? (num(o.w) === '0' ? '?' : num(o.w)) + ' × ' + (num(o.h) === '0' ? '?' : num(o.h)) + ' cm' : f.dataset.lNosize,
+            o.q + ' ' + f.dataset.lQty].concat(o.m2 ? [num(o.m2) + ' m²'] : []).join(' | '));
+        });
+        if (msg) lines.push('');
+      }
       if (msg) lines.push(f.dataset.lMsg + ': ' + msg);
       var url = 'https://wa.me/' + f.dataset.num + '?text=' + encodeURIComponent(lines.join('\n'));
       var win = w.open(url, '_blank', 'noopener');
