@@ -169,6 +169,23 @@ def leaf_ptrs(v, toks, out):
         out.add(labels.make_ptr(toks))
 
 
+def replace_in_strings(o, pairs):
+    """Belgedeki (iç içe sözlük/liste) tüm metinlerde (eski, yeni) sözcük çiftlerini yerinde değiştirir; anahtarlara dokunmaz.
+    Değişen metin sayısını döndürür."""
+    n = 0
+    for k, v in list(o.items() if isinstance(o, dict) else enumerate(o) if isinstance(o, list) else ()):
+        if isinstance(v, str):
+            s = v
+            for old, new in pairs:
+                s = s.replace(old, new)
+            if s != v:
+                o[k] = s
+                n += 1
+        else:
+            n += replace_in_strings(v, pairs)
+    return n
+
+
 def fold(s):
     """Arama için: büyük/küçük harf ve aksan duyarsız (ı/İ/i, ş/s, ğ/g ... aynı sayılır)."""
     s = unicodedata.normalize('NFKD', s.replace('ı', 'i'))
@@ -239,6 +256,8 @@ class Store:
         self.shared = set(self.schema.get('shared') or [])
         up = os.path.join(self.seed, 'upgrades.json')
         self.upgrades = read_json(up) if os.path.isfile(up) else {}
+        fx = os.path.join(self.seed, 'text_fixes.json')
+        self.text_fixes = read_json(fx) if os.path.isfile(fx) else []
         self.optional = set(self.schema.get('optional') or [])
         self.pages = self.schema.get('pages') or {}
         seed_img = os.path.join(self.seed, 'img')
@@ -316,6 +335,21 @@ class Store:
                 for l in LANGS[1:]:                      # çeviriler geçerliliğini korur
                     if th.get(l, {}).get(p) == h12(old):
                         th[l][p] = h12(new)
+            # 4) Sözcük düzeltmeleri (seed/text_fixes.json, ör. İngilizce metinde façade → facade): her düzeltme bir kez, ilgili dilin
+            #    TÜM metinlerinde yalnızca belirtilen sözcük biçimlerini değiştirir; cümlenin geri kalanına dokunmaz, çeviri durumu
+            #    (meta.th) değişmez. Uygulandı kaydı meta.json'dadır; yayın anlık görüntüsüyle birlikte saklandığı için eski bir
+            #    sürüme geri dönüldüğünde (rollback → migrate) düzeltme o içeriğe yeniden uygulanır.
+            fixed = meta.setdefault('fixes', [])
+            for fx in self.text_fixes:
+                if fx['id'] in fixed:
+                    continue
+                fixed.append(fx['id'])
+                th_new = True
+                doc = docs.get(fx['lang']) or copy.deepcopy(self.doc(fx['lang']))
+                n = replace_in_strings(doc, fx['replace'])
+                if n:
+                    docs[fx['lang']] = doc
+                    added_n += n
             for l, d in docs.items():
                 write_atomic(os.path.join(self.cdir, l + '.json'), dump_json(d))
             if docs:

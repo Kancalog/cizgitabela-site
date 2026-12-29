@@ -29,11 +29,11 @@
   "slide": "Slide",
   "sample_tag": "Illustrative image",
   "sample_note": "Images on this site are illustrative; actual installations vary by space and dimensions.",
-  "home_title": "Çizgi Yapı | Terrace, Balcony, Pergola, Door-Window and Façade Systems | Tekirdağ",
+  "home_title": "Çizgi Yapı | Terrace, Balcony, Pergola, Door-Window and Facade Systems | Tekirdağ",
   "home_desc": "Winter gardens, glass balconies, pergolas, doors and windows, curtain walls and office partitions in Süleymanpaşa, Tekirdağ. Free site survey: {{tel}}",
   "products_kicker": "Products",
   "products_h": "Glass and aluminium systems",
-  "products_sub": "From terraces and balconies to façades, from office partitions to pergolas: we choose the right system together, based on your needs.",
+  "products_sub": "From terraces and balconies to facades, from office partitions to pergolas: we choose the right system together, based on your needs.",
   "areas_kicker": "Areas of use",
   "areas_h": "Where do we provide solutions?",
   "process_kicker": "Process",
@@ -130,8 +130,8 @@
   "f_phone_ph": "+__ ___ ___ __ __"
  },
  "HOME": {
-  "h1": "Glass and aluminium systems for terraces, balconies and façades",
-  "sub": "Made-to-measure production and turnkey installation of winter gardens, pergolas, glass balconies, doors and windows, and façade systems. First a free site survey, then a written quote."
+  "h1": "Glass and aluminium systems for terraces, balconies and facades",
+  "sub": "Made-to-measure production and turnkey installation of winter gardens, pergolas, glass balconies, doors and windows, and facade systems. First a free site survey, then a written quote."
  },
  "HERO_SLIDES": [
   "kis-bahcesi",
@@ -145,7 +145,7 @@
   "bioklimatik-pergola": "Control sun, shade and ventilation with a single remote.",
   "katlanir-cam": "Open, the whole view is yours; closed, wind and rain stay outside.",
   "giyotin-cam": "Motorised glass panels that shelter restaurants and terraces from the wind while keeping the view open.",
-  "giydirme-cephe": "Modern building façades full of light, with large glass surfaces."
+  "giydirme-cephe": "Modern building facades full of light, with large glass surfaces."
  },
  "VALUES": [
   [
@@ -194,9 +194,9 @@
   },
   {
    "key": "kapi",
-   "title": "Doors, Windows and Façades",
-   "short": "Doors, Windows, Façades",
-   "intro": "Joinery, roller shutters and façade systems that form the building envelope.",
+   "title": "Doors, Windows and Facades",
+   "short": "Doors, Windows, Facades",
+   "intro": "Joinery, roller shutters and facade systems that form the building envelope.",
    "items": [
     "kapi-pencere",
     "otomatik-kapi",
@@ -228,7 +228,7 @@
    ]
   },
   {
-   "title": "Cafés and Restaurants",
+   "title": "Cafes and Restaurants",
    "text": "Protect the outdoor area from wind and rain and extend the season.",
    "links": [
     "giyotin-cam",
@@ -249,7 +249,7 @@
   },
   {
    "title": "Offices and Workplaces",
-   "text": "Partitions that preserve light, automatic entrances and modern façades.",
+   "text": "Partitions that preserve light, automatic entrances and modern facades.",
    "links": [
     "ofis-bolme",
     "otomatik-kapi",
@@ -319,14 +319,14 @@
   ],
   [
    "Are escape routes and fire regulations taken into account?",
-   "Fire regulation requirements are assessed separately for doors, partitions and façade systems on escape routes. In commercial projects, these requirements are clarified with the relevant engineering discipline at the design stage."
+   "Fire regulation requirements are assessed separately for doors, partitions and facade systems on escape routes. In commercial projects, these requirements are clarified with the relevant engineering discipline at the design stage."
   ]
  ],
  "ABOUT": {
   "title": "About Us | Çizgi Yapı",
   "desc": "Çizgi Yapı is a newly established company based in Süleymanpaşa / Tekirdağ, providing site survey, pricing, manufacturing and installation of glass and aluminium systems.",
   "h1": "About Us",
-  "lead": "Çizgi Yapı is a newly established company based in Süleymanpaşa / Tekirdağ, providing site survey, pricing, manufacturing and installation of glass and aluminium systems for terraces, balconies, façades and office spaces.",
+  "lead": "Çizgi Yapı is a newly established company based in Süleymanpaşa / Tekirdağ, providing site survey, pricing, manufacturing and installation of glass and aluminium systems for terraces, balconies, facades and office spaces.",
   "paras": [
    "Enclosing a space properly is more than fitting glass. Orientation, wind, snow, the supporting structure, intended use and budget must be considered together, and only then should the system that fits them be chosen. That is why every job starts with an on-site survey.",
    "As a newly established company, we will complete our first projects with care and publish them on this site. Until then, all we do is put what we say in writing: the quote clearly states what we will do, which materials we will use and when we will deliver."
@@ -351,7 +351,7 @@
    ]
   ],
   "areas_h": "Our areas of work",
-  "areas_p": "Glass systems for terraces and balconies, pergola and roof solutions, door-window and façade systems, and office partitions."
+  "areas_p": "Glass systems for terraces and balconies, pergola and roof solutions, door-window and facade systems, and office partitions."
  },
  "PROJECTS": {
   "title": "Projects | Çizgi Yapı",
@@ -499,7 +499,7 @@
    [
     "About the space",
     [
-     "Where it will be used: balcony, terrace, garden entrance, workplace, façade…",
+     "Where it will be used: balcony, terrace, garden entrance, workplace, facade…",
      "Building type: detached house, apartment block, housing complex, commercial building",
      "Floor and orientation (which direction the sun comes from)",
      "Condition of the existing floor and walls"
@@ -574,7 +574,7 @@
       "If you only want protection from wind, rain and dust: a glass balcony (folding or sliding).",
       "If you want to use the area like a room all year: an insulated winter garden.",
       "If shade and an open-air feel come first: a pergola or a glass roof.",
-      "If you want to extend the season of a restaurant or café terrace: guillotine glass or windbreak panels."
+      "If you want to extend the season of a restaurant or cafe terrace: guillotine glass or windbreak panels."
      ]
     ],
     [
@@ -667,7 +667,7 @@
      "ul",
      [
       "In systems where thermal insulation is expected, such as winter gardens, windows and doors: necessary.",
-      "In façades and glass roofs: often chosen for heat control and comfort.",
+      "In facades and glass roofs: often chosen for heat control and comfort.",
       "In open-area applications such as glass balconies and windbreaks: usually not needed; tempered glass is enough."
      ]
     ],
@@ -809,12 +809,12 @@
     "Natural ventilation through opening windows and roof sashes",
     "Reducing summer overheating with solar-control glass, roller blinds or curtains",
     "Connection to the garden and the house through door, sliding or folding sash options",
-    "Made-to-measure production; fits the existing façade and garden layout"
+    "Made-to-measure production; fits the existing facade and garden layout"
    ],
    "uses": [
     "Residential terraces",
     "Garden entrances",
-    "Café and restaurant extensions",
+    "Cafe and restaurant extensions",
     "Hotel and guesthouse lounge areas",
     "Office and workplace break areas"
    ],
@@ -838,7 +838,7 @@
    ],
    "notes": [
     "Roof pitch, snow and wind loads are calculated at the design stage; the connection points to the building are checked during the survey.",
-    "On sun-facing façades, ventilation and solar control must be planned from the start; otherwise the interior can overheat in summer.",
+    "On sun-facing facades, ventilation and solar control must be planned from the start; otherwise the interior can overheat in summer.",
     "In apartment blocks and housing complexes, a management decision and municipal rules may determine the type of system; we clarify this together during the survey."
    ],
    "faq": [
@@ -872,7 +872,7 @@
    "meta": "Folding glass (glass balcony) and folding door systems for balconies and terraces in Tekirdağ. Free site survey: {{tel}}",
    "what": [
     "In folding systems, the glass panels are attached to tracks at the top and bottom, joined to each other with hinges, and fold side by side as they open, stacking in one corner. In frameless glass balcony applications the view stays uninterrupted thanks to thin profiles; with a framed folding door option, a thermally insulated profile can be used.",
-    "It is a practical solution when you want to open and close a balcony, terrace, or a café or restaurant outdoor area according to the season. Frameless glass balcony systems generally do not provide thermal insulation; they protect against wind, rain, dust and noise."
+    "It is a practical solution when you want to open and close a balcony, terrace, or a cafe or restaurant outdoor area according to the season. Frameless glass balcony systems generally do not provide thermal insulation; they protect against wind, rain, dust and noise."
    ],
    "features": [
     "A wide, uninterrupted opening when open",
@@ -885,7 +885,7 @@
    "uses": [
     "Residential balconies",
     "Terraces and top floors",
-    "Café and restaurant outdoor areas",
+    "Cafe and restaurant outdoor areas",
     "Hotel terraces and poolsides",
     "Workplace terraces"
    ],
@@ -939,10 +939,10 @@
    "title": "Sliding Glass Systems",
    "nav": "Sliding Glass",
    "short": "Space-saving glass sashes that slide sideways on a track.",
-   "lead": "A solution that is both simple and sturdy for balcony, terrace and façade openings.",
+   "lead": "A solution that is both simple and sturdy for balcony, terrace and facade openings.",
    "meta": "Sliding glass systems in Tekirdağ: framed insulated-glass and frameless sliding glass solutions. Free site survey: {{tel}}",
    "what": [
-    "In sliding systems the glass sashes slide sideways on bottom and top tracks; no extra space is needed for opening and closing. They are preferred on narrow balconies, at garden entrances and in wide façade openings.",
+    "In sliding systems the glass sashes slide sideways on bottom and top tracks; no extra space is needed for opening and closing. They are preferred on narrow balconies, at garden entrances and in wide facade openings.",
     "In framed sliding systems, insulated glass and thermally insulated profiles can be used. Frameless sliding glass solutions are chosen mostly for enclosing balconies and terraces, to provide protection without interrupting the view."
    ],
    "features": [
@@ -957,7 +957,7 @@
     "Enclosing balconies and terraces",
     "Entrance doors opening to the garden",
     "Living room and kitchen openings",
-    "Café and restaurant façades",
+    "Cafe and restaurant facades",
     "Office and workplace entrances"
    ],
    "options": [
@@ -1028,7 +1028,7 @@
     "Balconies and terraces",
     "Interior staircases and mezzanine voids",
     "Around pools and gardens",
-    "Café, hotel and office terraces",
+    "Cafe, hotel and office terraces",
     "Roof terraces"
    ],
    "options": [
@@ -1080,9 +1080,9 @@
    "group": "teras",
    "title": "Windbreak Glass Systems",
    "nav": "Windbreak",
-   "short": "Glass panels that block the wind at cafés, restaurants and poolsides.",
+   "short": "Glass panels that block the wind at cafes, restaurants and poolsides.",
    "lead": "A transparent barrier that keeps the view and cuts the wind in open areas.",
-   "meta": "Tempered glass windbreak systems for cafés, restaurants and poolsides in Tekirdağ. Free site survey: {{tel}}",
+   "meta": "Tempered glass windbreak systems for cafes, restaurants and poolsides in Tekirdağ. Free site survey: {{tel}}",
    "what": [
     "Windbreak systems are a mostly frameless protective line formed by fixing tempered glass panels to the floor or a wall. In outdoor seating areas they reduce wind, dust and the spread of noise without blocking the view.",
     "Fixed panels, sliding or folding applications and portable (movable) solutions are available. They are chosen according to how the space is used and the floor construction."
@@ -1093,10 +1093,10 @@
     "Stainless steel foot or profile fixing",
     "Fixed, sliding or folding application",
     "Quick installation adaptable to the existing floor",
-    "Extends the usage period of the outdoor area in cafés and restaurants"
+    "Extends the usage period of the outdoor area in cafes and restaurants"
    ],
    "uses": [
-    "Café and restaurant terraces",
+    "Cafe and restaurant terraces",
     "Around pools and gardens",
     "Hotel and beach facilities",
     "Balconies and roof terraces",
@@ -1123,7 +1123,7 @@
    "notes": [
     "In areas with high wind loads, glass thickness and fixing details are determined by the project.",
     "The floor construction (concrete, decking, tiles) affects the fixing type; it is checked during the survey.",
-    "In cafés and restaurants, walkways, emergency exits and licensing requirements must also be checked."
+    "In cafes and restaurants, walkways, emergency exits and licensing requirements must also be checked."
    ],
    "faq": [
     [
@@ -1168,7 +1168,7 @@
    ],
    "uses": [
     "Villa and garden terraces",
-    "Cafés, restaurants and bars",
+    "Cafes, restaurants and bars",
     "Hotels and poolsides",
     "Workplace courtyards",
     "Roof terraces"
@@ -1240,7 +1240,7 @@
    ],
    "uses": [
     "Terraces and courtyards",
-    "Restaurant and café courtyards",
+    "Restaurant and cafe courtyards",
     "Shops and shopping areas",
     "Hotel lobbies and atriums",
     "Residential extensions"
@@ -1299,7 +1299,7 @@
    "meta": "Retractable (telescopic) curved glass roof systems in Tekirdağ: rail-mounted aluminium arched glass modules that slide into one another; manual or motorised operation; restaurant, terrace and pool applications. Free site survey: {{tel}}",
    "what": [
     "A retractable (telescopic) curved glass roof consists of arched glass modules made in different widths. The modules slide on rails in the floor: when opening they nest inside one another and gather at one end, and when closing they extend forward and cover the space from end to end. So the system can be used fully closed, partly open or fully open. The modules consist of aluminium profile and glass; the module at the end has a glazed front and a door.",
-    "It suits restaurant, café, hotel and villa owners who want to use the terrace as an open-air space in summer and as an enclosed hall sheltered from wind and rain in winter. Its difference from a fixed curved glass roof is that you can change the space according to the season and weather; in return it needs rail infrastructure, moving parts that require maintenance and a more specialised project."
+    "It suits restaurant, cafe, hotel and villa owners who want to use the terrace as an open-air space in summer and as an enclosed hall sheltered from wind and rain in winter. Its difference from a fixed curved glass roof is that you can change the space according to the season and weather; in return it needs rail infrastructure, moving parts that require maintenance and a more specialised project."
    ],
    "states_h": "Closed and open positions",
    "states": [
@@ -1321,7 +1321,7 @@
     "Glazed front and double-leaf glass door in the end module"
    ],
    "uses": [
-    "Restaurant and café terraces",
+    "Restaurant and cafe terraces",
     "Hotel and resort courtyards",
     "Pool and spa surroundings",
     "Villa and residential terraces",
@@ -1345,7 +1345,7 @@
      "Laminated tempered or insulated glass; flat-segment (faceted) glass; solar-control and tinted options"
     ],
     [
-     "Front façade and door",
+     "Front facade and door",
      "Fixed glass front and hinged or sliding glass door in the end module"
     ]
    ],
@@ -1383,10 +1383,10 @@
    "nav": "Guillotine Glass",
    "short": "Motorised glass panels sliding vertically; full opening at the touch of one button.",
    "lead": "Protects restaurants and terraces from wind, rain and cold while keeping the view open.",
-   "meta": "Motorised guillotine glass systems in Tekirdağ: enclosing restaurants, cafés and terraces. Free site survey: {{tel}}",
+   "meta": "Motorised guillotine glass systems in Tekirdağ: enclosing restaurants, cafes and terraces. Free site survey: {{tel}}",
    "what": [
     "In guillotine glass systems the glass panels move vertically within side tracks. When raised by the motor, a full opening is achieved; when lowered, the area is closed.",
-    "Because the frame looks slim and tidy, it is preferred especially for enclosing restaurants, cafés and terraces. Safety sensors and emergency manual-opening options can be added depending on the application."
+    "Because the frame looks slim and tidy, it is preferred especially for enclosing restaurants, cafes and terraces. Safety sensors and emergency manual-opening options can be added depending on the application."
    ],
    "features": [
     "Motorised panels that open and close at the touch of a button",
@@ -1397,7 +1397,7 @@
     "Laminated or insulated glass option"
    ],
    "uses": [
-    "Restaurant, café and bar terraces",
+    "Restaurant, cafe and bar terraces",
     "Hotel and beach facilities",
     "Villa terraces",
     "Balconies and roof terraces",
@@ -1454,7 +1454,7 @@
    "nav": "Awning Systems",
    "short": "A shade structure and pergola with a motorised fabric roof that opens and closes.",
    "lead": "Shade in the sun, shelter in light rain; a fabric roof that retracts when you no longer need it.",
-   "meta": "Motorised awning pergolas and awning systems in Tekirdağ: shades for terraces, cafés and gardens. Free site survey: {{tel}}",
+   "meta": "Motorised awning pergolas and awning systems in Tekirdağ: shades for terraces, cafes and gardens. Free site survey: {{tel}}",
    "what": [
     "In awning systems, a fabric roof stretched over an aluminium frame moves back and forth along a track to shade the area. With the fabric retracted you have open air; with it extended, shade and protection.",
     "On pergola-type structures it is installed with freestanding columns, and on wall-attached awnings with a wall connection. The fabric type and colour are chosen according to the purpose of use and the look."
@@ -1469,7 +1469,7 @@
    ],
    "uses": [
     "Terraces and gardens",
-    "Café and restaurant outdoor areas",
+    "Cafe and restaurant outdoor areas",
     "Hotels and poolsides",
     "Business entrances",
     "Balconies and roof terraces"
@@ -1575,7 +1575,7 @@
     ],
     [
      "Is insulated glass necessary?",
-     "If thermal insulation is expected on the exterior façade, double glazing is recommended. For interior applications where insulation isn't needed, single glazing may be enough."
+     "If thermal insulation is expected on the exterior facade, double glazing is recommended. For interior applications where insulation isn't needed, single glazing may be enough."
     ],
     [
      "Can an insect screen be fitted?",
@@ -1669,8 +1669,8 @@
    "lead": "Thermally insulated, attractive and durable roller shutter solutions for your windows and doors.",
    "meta": "Aluminium roller shutter systems in Tekirdağ: polyurethane-filled slats, motorised and remote-controlled options. Free site survey: {{tel}}",
    "what": [
-    "An aluminium roller shutter works on the principle of light slats filled with polyurethane foam being rolled up and unrolled on the exterior façade. It blocks sunlight and heat, reduces outside noise and adds a protective layer to the glass.",
-    "Manual, remote-controlled or motorised options are available. It can be installed above the window with a box (monobloc), or with a concealed (under-plaster) or surface-mounted box. The box design is chosen according to the layout of the existing façade."
+    "An aluminium roller shutter works on the principle of light slats filled with polyurethane foam being rolled up and unrolled on the exterior facade. It blocks sunlight and heat, reduces outside noise and adds a protective layer to the glass.",
+    "Manual, remote-controlled or motorised options are available. It can be installed above the window with a box (monobloc), or with a concealed (under-plaster) or surface-mounted box. The box design is chosen according to the layout of the existing facade."
    ],
    "features": [
     "Aluminium slats with polyurethane filling",
@@ -1678,7 +1678,7 @@
     "Motorised, remote-controlled or manual operation",
     "Slat-gap adjustment for daylight and ventilation",
     "Box options suitable for new and existing buildings",
-    "Many colours to match the façade"
+    "Many colours to match the facade"
    ],
    "uses": [
     "Windows of homes and villas",
@@ -1737,26 +1737,26 @@
    "title": "Curtain Wall Systems",
    "nav": "Curtain Wall",
    "short": "A modern exterior look for the building with an aluminium load-bearing frame and glass.",
-   "lead": "Modern façades full of light, with large glass surfaces, for commercial and residential buildings.",
-   "meta": "Aluminium curtain wall systems in Tekirdağ: capped and structural glass façade solutions. Free site survey: {{tel}}",
+   "lead": "Modern facades full of light, with large glass surfaces, for commercial and residential buildings.",
+   "meta": "Aluminium curtain wall systems in Tekirdağ: capped and structural glass facade solutions. Free site survey: {{tel}}",
    "what": [
     "A curtain wall is formed by covering aluminium mullions and horizontal profiles, which are connected to the building's load-bearing structure, with glass or infill panels. Wrapping the exterior like a shell, it serves aesthetic, insulation and protection purposes all at once.",
-    "With stick systems, capped (pressure-plate) or structural-look glazing can be built. Façade work is designed together with structural, wind-load and thermal-insulation calculations."
+    "With stick systems, capped (pressure-plate) or structural-look glazing can be built. Facade work is designed together with structural, wind-load and thermal-insulation calculations."
    ],
    "features": [
     "Large glass surfaces and natural light",
     "Capped or structural-look options",
     "Heat and sound insulation with insulated glass",
-    "Different façade textures with infill panels and composite cladding",
+    "Different facade textures with infill panels and composite cladding",
     "Ventilation through openable window sections",
     "A modern architectural language that refreshes the building's exterior appearance"
    ],
    "uses": [
     "Business centres and office buildings",
-    "Showroom and shop façades",
+    "Showroom and shop facades",
     "Housing and residence projects",
     "Schools, hospitals and public buildings",
-    "Façade renovation on existing buildings"
+    "Facade renovation on existing buildings"
    ],
    "options": [
     [
@@ -1777,9 +1777,9 @@
     ]
    ],
    "notes": [
-    "Façade projects are prepared together with structural calculations, wind-load and thermal-transmittance calculations; we start with a site survey and move on to the project stage.",
+    "Facade projects are prepared together with structural calculations, wind-load and thermal-transmittance calculations; we start with a site survey and move on to the project stage.",
     "Connection points to the supporting structure (anchors) are planned according to the project; the supporting structure must be checked before installation.",
-    "Scaffolding, platforms and occupational safety measures for tall façades are planned separately."
+    "Scaffolding, platforms and occupational safety measures for tall facades are planned separately."
    ],
    "faq": [
     [
@@ -1788,11 +1788,11 @@
     ],
     [
      "How is it maintained?",
-     "Annual glass cleaning and a check of the gaskets and joints are usually enough; on tall façades a basket lift or platform may be needed."
+     "Annual glass cleaning and a check of the gaskets and joints are usually enough; on tall facades a basket lift or platform may be needed."
     ],
     [
      "Can it be applied to an old building?",
-     "Yes. After the load-bearing condition of the existing structure has been checked, it can be applied as a façade renovation."
+     "Yes. After the load-bearing condition of the existing structure has been checked, it can be applied as a facade renovation."
     ]
    ],
    "related": [
@@ -1848,14 +1848,14 @@
     ]
    ],
    "notes": [
-    "If thermal insulation is expected on the exterior façade, an insulated system should be preferred.",
+    "If thermal insulation is expected on the exterior facade, an insulated system should be preferred.",
     "In cold regions, condensation may appear on the surface of a non-insulated profile.",
     "At entrances with security requirements, the choice of glass and lock must be determined separately."
    ],
    "faq": [
     [
      "Are non-insulated systems used only indoors?",
-     "They are very suitable for interior partitions and shopfronts; they can also be used on an exterior façade, but they do not provide thermal insulation."
+     "They are very suitable for interior partitions and shopfronts; they can also be used on an exterior facade, but they do not provide thermal insulation."
     ],
     [
      "Can you switch to an insulated system later?",
@@ -1953,7 +1953,7 @@
    "lead": "Choose the right glass for safety, insulation and appearance according to where it will be used.",
    "meta": "Tempered, laminated, insulated, solar-control and frosted glass types; which glass is used in which system? Free site survey: {{tel}}",
    "what": [
-    "The same glass is not used in every system. On a balcony railing safety comes first, on a façade heat control, in an office partition privacy. Glass combinations bring these needs together; for example, laminated and insulated glass can be combined to provide both safety and insulation.",
+    "The same glass is not used in every system. On a balcony railing safety comes first, on a facade heat control, in an office partition privacy. Glass combinations bring these needs together; for example, laminated and insulated glass can be combined to provide both safety and insulation.",
     "The table below summarises the most frequently used glass types and where they are typically used. The final choice is made during the survey according to orientation, height and budget."
    ],
    "table": [
@@ -1970,7 +1970,7 @@
     [
      "Insulated glass (double glazing)",
      "A sealed gap is left between two panes; it reduces heat loss.",
-     "Windows, winter gardens, façades"
+     "Windows, winter gardens, facades"
     ],
     [
      "Heat-control (low-e)",
@@ -1990,7 +1990,7 @@
     [
      "Tinted (smoked, bronze)",
      "Changes the appearance and light transmission.",
-     "Façades, railings, glass balconies"
+     "Facades, railings, glass balconies"
     ]
    ],
    "features": [
@@ -2005,7 +2005,7 @@
     "Glass balconies and folding systems",
     "Railings and windbreaks",
     "Winter gardens and glass roofs",
-    "Doors, windows and façades",
+    "Doors, windows and facades",
     "Office partitions"
    ],
    "options": [
@@ -2038,7 +2038,7 @@
     ],
     [
      "Does every glass need to be insulated glass?",
-     "No. Insulated glass is needed on exterior façades and in enclosed spaces where thermal insulation is expected; it is generally not needed in open-area applications such as glass balconies and windbreaks."
+     "No. Insulated glass is needed on exterior facades and in enclosed spaces where thermal insulation is expected; it is generally not needed in open-area applications such as glass balconies and windbreaks."
     ],
     [
      "Who chooses the glass type?",
@@ -2059,10 +2059,10 @@
    "nav": "Mesh Panels",
    "short": "Metal mesh panels: airy, durable and decorative infill solutions.",
    "lead": "Metal mesh panels that both protect and ventilate.",
-   "meta": "Aluminium-framed mesh (wire mesh) panels in Tekirdağ: façade, railing infill, partition and fence applications. Free site survey: {{tel}}",
+   "meta": "Aluminium-framed mesh (wire mesh) panels in Tekirdağ: facade, railing infill, partition and fence applications. Free site survey: {{tel}}",
    "what": [
     "Mesh panels are made by combining metal wire or expanded-metal surfaces with aluminium frames. They let air and light through while partly screening the view.",
-    "They are used for façade cladding, sun breakers, balcony and stair infill, partitions and fences. Wire thickness, mesh opening and surface finish are chosen according to the purpose."
+    "They are used for facade cladding, sun breakers, balcony and stair infill, partitions and fences. Wire thickness, mesh opening and surface finish are chosen according to the purpose."
    ],
    "features": [
     "Structure that ventilates and lets light through",
@@ -2070,10 +2070,10 @@
     "Different mesh-opening and wire-thickness options",
     "A neat, framed look with an aluminium frame",
     "Painted or stainless surface",
-    "Façade, railing and partition applications"
+    "Facade, railing and partition applications"
    ],
    "uses": [
-    "Façade cladding and sun breaker",
+    "Facade cladding and sun breaker",
     "Balcony and stair infill",
     "Garden and terrace partitions",
     "Fence and protection panels",
@@ -2100,12 +2100,12 @@
    "notes": [
     "The panels let light and view through only partly; if privacy is expected, the mesh opening and a backing layer must be chosen.",
     "Outdoors, the surface finish must be chosen to suit damp and salty environments.",
-    "In façade applications, the weight and the connection detail are determined by the project."
+    "In facade applications, the weight and the connection detail are determined by the project."
    ],
    "faq": [
     [
      "What is a mesh panel used for?",
-     "It is used as a sun breaker, decorative façade cladding, railing infill and partition."
+     "It is used as a sun breaker, decorative facade cladding, railing infill and partition."
     ],
     [
      "Is it suitable for security?",

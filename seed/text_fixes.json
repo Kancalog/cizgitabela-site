@@ -1,0 +1,12 @@
+[
+ {
+  "id": "en-sade-harf-2026-12",
+  "lang": "en",
+  "replace": [
+   ["Façade", "Facade"],
+   ["façade", "facade"],
+   ["Café", "Cafe"],
+   ["café", "cafe"]
+  ]
+ }
+]

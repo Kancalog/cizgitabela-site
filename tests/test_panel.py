@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Panel sunucu testleri (Flask test istemcisi; gerçek üretici ile gerçek derleme yapılır)."""
-import io, os, re, sys, json, time, zipfile, shutil
+import io, os, re, sys, json, time, zipfile, shutil, unicodedata
 import pytest
 from PIL import Image
 
@@ -954,6 +954,82 @@ def test_seo_upgrade_only_untouched_defaults(tmp_path):
     assert st.text('tr', '/UI/home_title') == st.upgrades['/UI/home_title'][1]
     assert st.text('tr', '/PRODUCTS/katlanir-cam/nav') == 'Benim adım'
     assert st.migrate() == 0
+
+
+EN_NAMES = ('Çizgi', 'ÇİZGİ', 'Yapı', 'Tekirdağ', 'Süleymanpaşa')     # marka ve yer adları özel isimdir: Türkçe harfleriyle kalır
+
+
+def odd_letters(text):
+    """İngilizce metinde bulunmaması gereken ASCII dışı harfler (özel isimler hariç)."""
+    for n in EN_NAMES:
+        text = text.replace(n, '')
+    return sorted({c for c in text if ord(c) > 127 and unicodedata.category(c).startswith('L')})
+
+
+def walk_strings(o, path=''):
+    if isinstance(o, dict):
+        for k, v in o.items():
+            yield from walk_strings(v, path + '/' + k)
+    elif isinstance(o, list):
+        for i, v in enumerate(o):
+            yield from walk_strings(v, '%s/%d' % (path, i))
+    elif isinstance(o, str):
+        yield path, o
+
+
+def test_english_seed_texts_use_plain_letters():
+    """İngilizce metinde façade/café yerine facade/cafe yazılır (ç ve é İngilizce harf değil); yalnızca marka ve yer adları Türkçe harf taşır."""
+    d = json.load(open(os.path.join(ROOT, 'seed', 'content', 'en.json'), encoding='utf-8'))
+    bad = [(p, odd_letters(s)) for p, s in walk_strings(d) if odd_letters(s)]
+    assert not bad, 'İngilizce metinde ASCII dışı harf var: %s (bir özel isimse EN_NAMES listesine ekleyin)' % bad[:5]
+    fixes = json.load(open(os.path.join(ROOT, 'seed', 'text_fixes.json'), encoding='utf-8'))
+    assert [f['lang'] for f in fixes] == ['en'] and len({f['id'] for f in fixes}) == len(fixes)
+
+
+def test_text_fix_corrects_old_english_draft_once(tmp_path):
+    """Eski sürümle kurulmuş taslakta İngilizce metinde façade/café kalmıştır: düzeltme bir kez uygulanır, yalnızca o sözcüklere dokunur,
+    diğer dillere ve çeviri durumuna dokunmaz, bekleyen iş yoksa site kendiliğinden güncellenir; eski sürüme dönülürse yeniden uygulanır."""
+    cli = Cli(make_app(tmp_path))
+    st = cli.store
+    draft = tmp_path / 'data' / 'draft'
+    en_f, mp = draft / 'content' / 'en.json', draft / 'meta.json'
+    fix_id = st.text_fixes[0]['id']
+    assert json.loads(mp.read_text(encoding='utf-8'))['fixes'] == [fix_id]           # kurulumda uygulandı olarak işaretlenir
+    # önceki sürümle kurulmuş taslağı taklit et: İngilizce metin eski yazımla, sahibin iki metni, düzeltme kaydı yok
+    t = en_f.read_text(encoding='utf-8')
+    assert 'facade' in t and 'Facade' in t and 'cafe' in t and 'Cafe' in t            # tohum yeni yazımla geliyor
+    for new, old in (('Facade', 'Façade'), ('facade', 'façade'), ('Cafe', 'Café'), ('cafe', 'café')):
+        t = t.replace(new, old)
+    d = json.loads(t)
+    d['UI']['what_h'] = 'My own heading'                                              # sahibin metni, eski sözcük yok
+    d['HOME']['sub'] = 'Our own façade story'                                         # sahibin metni, eski sözcük var
+    en_f.write_text(json.dumps(d, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    others = {l: (draft / 'content' / (l + '.json')).read_text(encoding='utf-8') for l in LANGS6 if l != 'en'}
+    assert 'Café' in others['de']                                                     # Almancada Café doğru yazımdır, dokunulmamalı
+    m = json.loads(mp.read_text(encoding='utf-8'))
+    m.pop('fixes')
+    mp.write_text(json.dumps(m, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    st._cache.clear()
+    old_id = st.publish('test', 'eski taslak')['id']                                  # yayındaki sürüm = taslak (bekleyen değişiklik yok)
+    assert 'Façade' in read(str(tmp_path / 'site' / 'current' / 'en-index.html'))
+    n_before = len(st.releases())
+    st2 = make_app(tmp_path).extensions['panel']['store']                             # yeniden başlatma = yeni sürüm kodu
+    top = st2.releases()[0]
+    assert len(st2.releases()) == n_before + 1 and top['kind'] == 'guncelleme' and top['by'] == 'sistem' and top['current']
+    live = read(str(tmp_path / 'site' / 'current' / 'en-index.html'))
+    assert 'Facade' in live and 'Façade' not in live and 'façade' not in live and 'Our own facade story' in live
+    assert st2.text('en', '/UI/what_h') == 'My own heading' and st2.text('en', '/HOME/sub') == 'Our own facade story'
+    assert not [p for p, s in walk_strings(json.loads(en_f.read_text(encoding='utf-8'))) if odd_letters(s)]
+    assert {l: (draft / 'content' / (l + '.json')).read_text(encoding='utf-8') for l in others} == others   # diğer diller birebir aynı
+    assert st2.summary()['dirty'] is False and st2.summary()['stale'] == {l: 0 for l in LANGS6[1:]}
+    assert json.loads(mp.read_text(encoding='utf-8'))['fixes'] == [fix_id]
+    # ikinci açılışta yeni yayın ya da değişiklik olmaz
+    st3 = make_app(tmp_path).extensions['panel']['store']
+    assert st3.current_id() == top['id'] and len(st3.releases()) == n_before + 1 and st3.migrate() == 0
+    # düzeltmeden önceki sürüme dönülürse, taslağa o sürümün eski metni gelir ve düzeltme yeniden uygulanır
+    st3.rollback(old_id, 'test')
+    assert st3.text('en', '/HOME/sub') == 'Our own facade story' and st3.text('tr', '/UI/home_title')
+    assert not [p for p, s in walk_strings(json.loads(en_f.read_text(encoding='utf-8'))) if odd_letters(s)]
 
 
 def test_structured_data_valid(tmp_path):
