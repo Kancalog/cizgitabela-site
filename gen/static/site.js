@@ -216,8 +216,9 @@
       }
       if (msg) lines.push(f.dataset.lMsg + ': ' + msg);
       var url = 'https://wa.me/' + f.dataset.num + '?text=' + encodeURIComponent(lines.join('\n'));
-      var win = w.open(url, '_blank', 'noopener');
-      if (!win) w.location.href = url;
+      /* 'noopener' özelliği verilirse open() her zaman null döner ve sayfa da WhatsApp'a gider; bağ bu yüzden elle koparılır */
+      var win = w.open(url, '_blank');
+      if (win) { try { win.opener = null; } catch (err) {} } else w.location.href = url;
     });
   });
 
