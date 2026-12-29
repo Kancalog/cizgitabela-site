@@ -24,6 +24,8 @@ KEEP_PREVIEWS = 3
 MENU_ORDER = ['Sayfalar', 'Ürünler', 'Rehber yazıları', 'Ortak metinler']
 RELEASE_RE = re.compile(r'^\d{8}-\d{6}-[0-9a-f]{4}$')
 PREVIEW_RE = re.compile(r'^[0-9a-f]{10}$')
+# Her yeni sürümde, yayınlanmamış değişiklik yoksa otomatik yapılan «Sistem» yayınının geçmişte görünen açıklaması
+UPDATE_NOTE = 'Site yeni sürüme geçirildi (otomatik güncelleme)'
 MAPS_HOSTS = {'www.google.com', 'maps.google.com', 'google.com', 'www.google.com.tr', 'goo.gl', 'maps.app.goo.gl'}
 
 
@@ -44,6 +46,27 @@ def h12(s):
 
 def log(*a):
     print('[panel]', *a, flush=True)
+
+
+def template_fingerprint(app_root):
+    """Site şablonunun parmak izi: üretici kodu + statik dosyalar (stil, logo, çizimler) + tohum metinler.
+    Bir yayının kaydındaki parmak izi bugünküyle aynı değilse o yayın eski şablonla derlenmiştir (bkz. Store.startup)."""
+    h = hashlib.sha256()
+    for sub in ('gen', os.path.join('seed', 'content'), os.path.join('seed', 'schema.json')):
+        base = os.path.join(app_root, sub)
+        files = []
+        if os.path.isfile(base):
+            files = [base]
+        else:
+            for dp, dn, fn in os.walk(base):
+                dn[:] = sorted(d for d in dn if d != '__pycache__')
+                files += [os.path.join(dp, f) for f in sorted(fn) if not f.endswith('.pyc')]
+        for fp in files:
+            h.update(os.path.relpath(fp, app_root).replace(os.sep, '/').encode('utf-8') + b'\0')
+            with open(fp, 'rb') as f:
+                h.update(f.read())
+            h.update(b'\0')
+    return h.hexdigest()[:16]
 
 
 def read_json(path):
@@ -228,6 +251,12 @@ class Store:
         self._cache = {}
         self._index_cache = None
         self.audit = lambda *a, **k: None          # app.py bağlar
+        self._tpl = None
+
+    def template_id(self):
+        if self._tpl is None:
+            self._tpl = template_fingerprint(self.root)
+        return self._tpl
 
     # ------------------------------------------------------------------ kurulum / tohum
     def ensure_seeded(self):
@@ -736,6 +765,10 @@ class Store:
             problems.append('Sayfa listesi beklenenden farklı (eksik: %s; fazla: %s).' % (miss[:3], extra[:3]))
         img_ok = set(os.listdir(os.path.join(out, 'img'))) if os.path.isdir(os.path.join(out, 'img')) else set()
         kes_ok = set(os.listdir(os.path.join(out, 'kesit'))) if os.path.isdir(os.path.join(out, 'kesit')) else set()
+        logo_ok = set(os.listdir(os.path.join(out, 'logo'))) if os.path.isdir(os.path.join(out, 'logo')) else set()
+        for need in ('favicon.ico', 'apple-touch-icon.png'):
+            if not os.path.isfile(os.path.join(out, need)):
+                problems.append('%s eksik (sekme simgesi).' % need)
         for f in files:
             try:
                 with open(os.path.join(out, f), encoding='utf-8') as fh:
@@ -757,6 +790,9 @@ class Store:
             for m in set(re.findall(r'kesit/([a-z0-9-]+\.svg)', s)):
                 if m not in kes_ok:
                     problems.append('%s: profil çizimi eksik (%s).' % (f, m))
+            for m in set(re.findall(r'logo/([a-z0-9-]+\.(?:webp|png))', s)):
+                if m not in logo_ok:
+                    problems.append('%s: logo dosyası eksik (%s).' % (f, m))
             if len(problems) > 12:
                 break
         if public and not problems:
@@ -839,7 +875,8 @@ class Store:
             self._switch_current(rid)
             items = self._rel_list()
             pages = len([f for f in os.listdir(final) if f.endswith('.html')])
-            items.insert(0, {'id': rid, 'at': now_iso(), 'by': who, 'note': (note or '')[:200], 'kind': kind, 'hash': dh, 'pages': pages})
+            items.insert(0, {'id': rid, 'at': now_iso(), 'by': who, 'note': (note or '')[:200], 'kind': kind, 'hash': dh, 'pages': pages,
+                         'tpl': self.template_id()})
             self._rel_save(items)
             self._prune()
             self.audit(who, 'yayın' if kind != 'baslangic' else 'ilk-yayın', '%s %s' % (rid, (note or '')[:80]), ip)
@@ -1010,16 +1047,23 @@ class Store:
             log('TASLAK GEÇİŞİ BAŞARISIZ (açılış sürüyor):', repr(e))
             added = 0
         ok = self.selftest()
+        # Yayındaki site ESKİ şablonla mı derlenmiş? Geri alma yapılmışsa (yayındaki sürüm en yenisi değilse) dokunulmaz.
+        newest = next(iter(self._rel_list()), None)
+        tpl_old = bool(newest) and self.current_id() == newest['id'] and newest.get('tpl') != self.template_id()
         if self.current_id() is None:
             try:
                 self.publish('sistem', 'İlk kurulum (başlangıç içeriği)', kind='baslangic')
             except PanelError as e:
                 log('İLK YAYIN BAŞARISIZ:', e.msg, e.extra)
-        elif added and clean and ok:
-            # Yayınlanmamış değişikliği olmayan bir taslağa yeni sürümle gelen bölüm eklendi: site güncel kalsın diye
-            # yalnızca bu durumda otomatik yayınlanır. Bekleyen değişiklik varsa kullanıcının "Yayınla"sına bırakılır.
+        elif (added or tpl_old) and clean and ok:
+            # Yeni sürümle yeni metin alanları ya da yeni şablon (logo, stil, çizim...) geldi ve yayınlanmamış değişiklik yok:
+            # site güncel kalsın diye yalnızca bu durumda otomatik yayınlanır. Bekleyen değişiklik varsa kullanıcının "Yayınla"sına
+            # bırakılır (o yayın da yeni şablonla derlenir).
             try:
-                self.publish('sistem', 'Site yeni sürüme geçirildi (otomatik güncelleme)', kind='guncelleme')
+                self.publish('sistem', UPDATE_NOTE, kind='guncelleme')
             except PanelError as e:
                 log('OTOMATİK YAYIN BAŞARISIZ:', e.msg, e.extra)
+        elif tpl_old and ok:
+            log('site şablonu yeni sürümle güncellendi; yayınlanmamış değişiklik olduğundan otomatik yayın yapılmadı '
+                '(bir sonraki "Yayınla" yeni şablonu uygular)')
         return ok

@@ -280,7 +280,44 @@ def _load_kesit():
 
 KESIT = _load_kesit()
 
-CSS_V = hashlib.md5(open(os.path.join(HERE, 'static', 'site.css'), 'rb').read()).hexdigest()[:8]
+# ----------------------------------------------------------------- logo ve simgeler (static/logo/*, tools/logo_hazirla.py üretir)
+LOGO_DIR = os.path.join(HERE, 'static', 'logo')
+LOGO_ALT = 'Çizgi Yapı — Alüminyum Sistemleri'              # logodaki yazının kendisi (her dilde aynı)
+
+
+def _md5_8(path):
+    with open(path, 'rb') as f:
+        return hashlib.md5(f.read()).hexdigest()[:8]
+
+
+def _load_logo():
+    """Logo görselleri: adrese sürüm damgası (?v=), width/height ise dosyayı üreten araçtaki manifestten gelir.
+    Dosyalar eksikse üretim açık bir hatayla durur (logosuz bir site yayınlanmasın)."""
+    import json
+    try:
+        with open(os.path.join(LOGO_DIR, 'manifest.json'), encoding='utf-8') as f:
+            man = json.load(f)
+        out = {}
+        for key in ('yatay', 'tam'):
+            m = man[key]
+            fp = os.path.join(LOGO_DIR, m['dosya'])
+            out[key] = {'src': 'logo/%s?v=%s' % (m['dosya'], _md5_8(fp)), 'w': int(m['w']), 'h': int(m['h'])}
+    except (OSError, ValueError, KeyError) as ex:
+        raise RuntimeError('Logo dosyaları eksik ya da bozuk (gen/static/logo): %r' % (ex,))
+    return out
+
+
+LOGO = _load_logo()
+ICON_V = {n: _md5_8(os.path.join(HERE, 'static', n)) for n in ('apple-touch-icon.png', 'logo/favicon-48.png', 'logo/favicon-192.png')}
+
+
+def logo_img(key, eager=False):
+    m = LOGO[key]
+    return ('<img src="%s" alt="%s" width="%d" height="%d" decoding="async"%s>'
+            % (m['src'], e(LOGO_ALT), m['w'], m['h'], ' fetchpriority="high"' if eager else ' loading="lazy"'))
+
+
+CSS_V =hashlib.md5(open(os.path.join(HERE, 'static', 'site.css'), 'rb').read()).hexdigest()[:8]
 JS_V = hashlib.md5(open(os.path.join(HERE, 'static', 'site.js'), 'rb').read()).hexdigest()[:8]
 
 
@@ -332,13 +369,13 @@ def header(active, base='index.html'):
     return (
         '<a class="skip" href="#main">%s</a>'
         '<header class="hdr"><div class="wrap in">'
-        '<a class="logo" href="%s" aria-label="%s"><i></i><em style="font-style:normal">%s <span>%s</span></em></a>'
+        '<a class="logo" href="%s" aria-label="%s">%s</a>'
         '%s'
         '<div class="hdr-cta"><a class="hdr-tel" href="tel:%s">%s%s</a><a class="btn btn-acc btn-sm" href="%s">%s</a></div>'
         '%s'
         '<button class="burger" type="button" aria-label="%s" aria-expanded="false" aria-controls="drawer">%s%s</button>'
         '</div></header>%s'
-    ) % (e(UI['skip']), href('index'), e(UI['site_name']), e(UI['brand_a']), e(UI['brand_b']), nav,
+    ) % (e(UI['skip']), href('index'), e(UI['site_name']), logo_img('yatay', eager=True), nav,
          PHONE_TEL_E, ic('phone'), ph(), href('iletisim'), e(UI['quote']), lang_switch(base),
          e(UI['menu']), ic('menu', 'm'), ic('x', 'x'), drawer)
 
@@ -355,13 +392,13 @@ def footer():
     col_co += '<li><a href="%s">%s</a></li></ul>' % (href('renk-kartelasi'), e(C.COLORS['h1']))
     return (
         '<footer class="ftr"><div class="wrap"><div class="cols">'
-        '<div class="brand"><a class="logo" href="%s"><i></i><em style="font-style:normal">%s <span>%s</span></em></a><p>%s</p></div>'
+        '<div class="brand"><a class="logo logo-plate" href="%s" aria-label="%s">%s</a><p>%s</p></div>'
         '<div><h4>%s</h4>%s</div><div><h4>%s</h4>%s</div>'
         '<div><h4>%s</h4><a class="tel" href="tel:%s">%s</a><address>%s</address>'
         '<ul><li><a href="%s" target="_blank" rel="noopener">%s</a></li><li><a href="%s">%s</a></li></ul></div>'
         '</div><div class="bottom"><span>%s</span><span>%s</span></div></div></footer>'
         '<a class="wa-float" href="%s" target="_blank" rel="noopener" aria-label="WhatsApp">%s</a>'
-    ) % (href('index'), e(UI['brand_a']), e(UI['brand_b']), e(UI['footer_blurb']),
+    ) % (href('index'), e(UI['site_name']), logo_img('tam'), e(UI['footer_blurb']),
          e(UI['footer_products']), col_prod, e(UI['footer_company']), col_co,
          e(UI['footer_contact']), PHONE_TEL_E, ph(), e(C.ADDRESS),
          wa_link(), WA_LABEL_E, href('iletisim'), e(n['contact']),
@@ -431,13 +468,18 @@ def shell(fname, title, desc, body, active=None, extra_head='', og_img=None, noi
         '%s<title>%s</title>\n<meta name="description" content="%s">\n'
         '<meta name="theme-color" content="#101214">\n'
         '<meta property="og:type" content="website"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:locale" content="%s">\n'
-        '<link rel="icon" href="favicon.svg" type="image/svg+xml">\n'
+        '<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">\n'
+        '<link rel="icon" type="image/png" sizes="48x48" href="logo/favicon-48.png?v=%s">\n'
+        '<link rel="icon" type="image/png" sizes="192x192" href="logo/favicon-192.png?v=%s">\n'
+        '<link rel="apple-touch-icon" href="apple-touch-icon.png?v=%s">\n'
         '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&amp;display=swap">\n'
         '<link rel="stylesheet" href="site.css?v=%s">\n%s'
         '<script>document.documentElement.className+=" js"</script>\n</head>\n<body>\n%s\n<main id="main">\n%s\n</main>\n%s\n'
         '<script src="site.js?v=%s" defer></script>\n</body>\n</html>\n'
-    ) % (C.LANG, C.DIR, robots, e(title), e(desc), e(title), e(desc), C.OG_LOCALE, CSS_V, extra_head, header(active, base), body, footer(), JS_V)
+    ) % (C.LANG, C.DIR, robots, e(title), e(desc), e(title), e(desc), C.OG_LOCALE,
+         ICON_V['logo/favicon-48.png'], ICON_V['logo/favicon-192.png'], ICON_V['apple-touch-icon.png'],
+         CSS_V, extra_head, header(active, base), body, footer(), JS_V)
     if C.DIR == 'rtl':
         doc = doc.replace(' →<', ' ←<')
     with open(os.path.join(OUT, fname), 'w', encoding='utf-8') as f:
@@ -796,8 +838,14 @@ def copy_static():
     for fn in os.listdir(OUT):
         if fn.endswith('.html') or fn in ('sitemap.xml', 'robots.txt'):
             os.remove(os.path.join(OUT, fn))
-    for f in ('site.css', 'site.js', 'favicon.svg'):
+    for f in ('site.css', 'site.js', 'favicon.ico', 'apple-touch-icon.png'):
         shutil.copy(os.path.join(HERE, 'static', f), OUT)
+    ldst = os.path.join(OUT, 'logo')
+    shutil.rmtree(ldst, ignore_errors=True)
+    os.makedirs(ldst)
+    for f in sorted(os.listdir(LOGO_DIR)):
+        if f.endswith(('.webp', '.png')):
+            shutil.copy(os.path.join(LOGO_DIR, f), ldst)
     kdst = os.path.join(OUT, 'kesit')
     shutil.rmtree(kdst, ignore_errors=True)
     if os.path.isdir(KESIT_DIR):

@@ -970,3 +970,145 @@ def test_structured_data_valid(tmp_path):
         assert len(m) == 1, f.name
         types = [n['@type'] for n in json.loads(m[0])['@graph']]
         assert ('BreadcrumbList' in types) == (not f.name.endswith('index.html')), f.name
+
+
+# ------------------------------------------------------------------------------------------------ logo ve şablon güncellemesi
+def forget_template(tmp):
+    """Önceki sürümle yayınlanmış bir siteyi taklit eder: yayın kayıtlarındaki şablon parmak izini siler."""
+    p = tmp / 'data' / 'releases.json'
+    d = json.load(open(p, encoding='utf-8'))
+    for r in d['items']:
+        r.pop('tpl', None)
+    open(p, 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, indent=1) + '\n')
+
+
+def test_logo_assets_are_valid_transparent_images():
+    st = os.path.join(ROOT, 'gen', 'static')
+    man = json.load(open(os.path.join(st, 'logo', 'manifest.json'), encoding='utf-8'))
+    for key in ('yatay', 'tam'):
+        im = Image.open(os.path.join(st, 'logo', man[key]['dosya']))
+        assert im.mode == 'RGBA' and im.size == (man[key]['w'], man[key]['h']), key
+        assert im.getchannel('A').getextrema()[0] == 0 and im.getpixel((0, 0))[3] == 0 and im.getpixel((im.width - 1, 0))[3] == 0, key    # zemin şeffaf
+    assert Image.open(os.path.join(st, 'logo', 'favicon-48.png')).size == (48, 48)
+    assert Image.open(os.path.join(st, 'logo', 'favicon-192.png')).size == (192, 192)
+    ico = Image.open(os.path.join(st, 'favicon.ico'))
+    assert sorted(ico.ico.sizes()) == [(16, 16), (32, 32), (48, 48)]
+    at = Image.open(os.path.join(st, 'apple-touch-icon.png'))
+    assert at.size == (180, 180) and at.mode == 'RGB'
+    assert Image.open(os.path.join(ROOT, 'panel', 'static', 'favicon.png')).size == (96, 96)
+    assert not os.path.exists(os.path.join(st, 'favicon.svg'))                      # eski simge kalmadı
+
+
+def test_every_page_uses_logo_images_and_icons_in_every_language(env):
+    cli, tmp = env
+    cur = tmp / 'site' / 'current'
+    man = json.load(open(os.path.join(ROOT, 'gen', 'static', 'logo', 'manifest.json'), encoding='utf-8'))
+    y, t = man['yatay'], man['tam']
+    for l in LANGS6:
+        pre = '' if l == 'tr' else l + '-'
+        for page in ('index', 'urunler', 'urun-panjur', 'iletisim', '404'):
+            s = read(str(cur / (pre + page + '.html')))
+            assert re.search(r'<a class="logo" href="[^"]+" aria-label="Çizgi Yapı"><img src="logo/cizgi-yapi-yatay\.webp\?v=[0-9a-f]{8}" '
+                             r'alt="Çizgi Yapı — Alüminyum Sistemleri" width="%d" height="%d"' % (y['w'], y['h']), s), pre + page
+            assert re.search(r'<a class="logo logo-plate" href="[^"]+" aria-label="Çizgi Yapı"><img src="logo/cizgi-yapi-tam\.webp\?v=[0-9a-f]{8}" '
+                             r'alt="[^"]+" width="%d" height="%d"' % (t['w'], t['h']), s), pre + page
+            assert '<em style="font-style:normal">' not in s and 'favicon.svg' not in s, pre + page
+            for needle in ('<link rel="icon" href="favicon.ico"', 'logo/favicon-48.png?v=', 'logo/favicon-192.png?v=',
+                           '<link rel="apple-touch-icon" href="apple-touch-icon.png?v='):
+                assert needle in s, (pre + page, needle)
+    for f in ('logo/cizgi-yapi-yatay.webp', 'logo/cizgi-yapi-tam.webp', 'logo/favicon-48.png', 'logo/favicon-192.png',
+              'favicon.ico', 'apple-touch-icon.png'):
+        assert (cur / f).is_file() and (cur / f).stat().st_size > 500, f
+
+
+def test_validate_build_catches_missing_logo_and_icons(env):
+    cli, tmp = env
+    cur = os.path.realpath(str(tmp / 'site' / 'current'))
+    bad = tmp / 'logosuz'
+    shutil.rmtree(bad, ignore_errors=True)
+    shutil.copytree(cur, bad)
+    assert cli.store.validate_build(str(bad), public=True) == []
+    os.unlink(bad / 'logo' / 'cizgi-yapi-yatay.webp')
+    probs = cli.store.validate_build(str(bad), public=True)
+    assert probs and any('logo dosyası eksik (cizgi-yapi-yatay.webp)' in p for p in probs)
+    shutil.copy(os.path.join(cur, 'logo', 'cizgi-yapi-yatay.webp'), bad / 'logo')
+    os.unlink(bad / 'favicon.ico')
+    assert any('favicon.ico eksik' in p for p in cli.store.validate_build(str(bad), public=True))
+
+
+def test_panel_pages_use_the_new_icon(env):
+    cli, _ = env
+    r = cli.get('/yonetim/static/favicon.png')
+    assert r.status_code == 200 and r.mimetype == 'image/png'
+    assert cli.get('/yonetim/static/favicon.svg').status_code == 404
+    for f in ('login.html', 'setup.html', 'index.html'):
+        src = open(os.path.join(ROOT, 'panel', 'static', f), encoding='utf-8').read()
+        assert 'favicon.png' in src and 'favicon.svg' not in src, f
+    assert 'favicon.png' in cli.get('/yonetim/').get_data(as_text=True)               # oturum açık: panel ana sayfası
+
+
+def test_template_fingerprint_follows_generator_inputs(tmp_path):
+    import store as storemod
+    (tmp_path / 'gen' / 'static').mkdir(parents=True)
+    (tmp_path / 'gen' / '__pycache__').mkdir()
+    (tmp_path / 'seed' / 'content').mkdir(parents=True)
+    (tmp_path / 'gen' / 'build.py').write_text('x = 1\n')
+    (tmp_path / 'gen' / 'static' / 'logo.webp').write_bytes(b'abc')
+    (tmp_path / 'seed' / 'content' / 'tr.json').write_text('{}')
+    (tmp_path / 'seed' / 'schema.json').write_text('{}')
+    a = storemod.template_fingerprint(str(tmp_path))
+    assert a == storemod.template_fingerprint(str(tmp_path)) and len(a) == 16
+    (tmp_path / 'gen' / '__pycache__' / 'build.cpython-312.pyc').write_bytes('derleme önbelleği'.encode('utf-8'))
+    assert storemod.template_fingerprint(str(tmp_path)) == a                       # önbellek dosyaları sayılmaz
+    (tmp_path / 'gen' / 'static' / 'logo.webp').write_bytes(b'abd')
+    assert storemod.template_fingerprint(str(tmp_path)) != a                       # statik dosya değişti
+    b = storemod.template_fingerprint(str(tmp_path))
+    (tmp_path / 'gen' / 'build.py').write_text('x = 2\n')
+    assert storemod.template_fingerprint(str(tmp_path)) != b                       # üretici kodu değişti
+
+
+def test_new_template_is_published_automatically_when_nothing_is_pending(tmp_path):
+    import store as storemod
+    cli = Cli(make_app(tmp_path))
+    st = cli.store
+    first = st.releases()[0]
+    assert first['tpl'] == st.template_id()                                       # her yayın şablon parmak izini taşır
+    forget_template(tmp_path)                                                     # canlıdaki site önceki sürümle derlenmişti
+    n_before = len(st.releases())
+    st2 = make_app(tmp_path).extensions['panel']['store']                         # yeniden başlatma = yeni sürüm kodu
+    top = st2.releases()[0]
+    assert len(st2.releases()) == n_before + 1 and st2.current_id() == top['id'] != first['id']
+    assert top['kind'] == 'guncelleme' and top['by'] == 'sistem' and top['note'] == storemod.UPDATE_NOTE and top['tpl'] == st2.template_id()
+    assert st2.summary()['dirty'] is False and 'logo/cizgi-yapi-yatay.webp' in read(str(tmp_path / 'site' / 'current' / 'index.html'))
+    # tekrar başlatmada yeni yayın olmaz
+    st3 = make_app(tmp_path).extensions['panel']['store']
+    assert st3.current_id() == top['id'] and len(st3.releases()) == n_before + 1
+
+
+def test_new_template_does_not_publish_pending_work_but_next_publish_uses_it(tmp_path):
+    cli = Cli(make_app(tmp_path))
+    cli.setup()
+    st = cli.store
+    r = cli.post('/yonetim/api/metin', {'items': [{'ptr': PTR_LEAD, 'lang': 'tr', 'value': 'Yayınlanmamış değişikliğim.'}]})
+    assert r.status_code == 200, r.get_json()
+    live = st.current_id()
+    forget_template(tmp_path)
+    st2 = make_app(tmp_path).extensions['panel']['store']
+    assert st2.current_id() == live and len(st2.releases()) == len(st.releases())     # bekleyen iş otomatik yayınlanmaz
+    assert st2.summary()['dirty'] is True and st2.text('tr', PTR_LEAD) == 'Yayınlanmamış değişikliğim.'
+    rid = st2.publish('test', 'elle yayın')['id']                                    # kullanıcının "Yayınla"sı yeni şablonu uygular
+    assert st2.releases()[0]['id'] == rid and st2.releases()[0]['tpl'] == st2.template_id()
+    assert 'Yayınlanmamış değişikliğim.' in read(str(tmp_path / 'site' / 'current' / 'urun-kis-bahcesi.html'))
+
+
+def test_new_template_does_not_undo_a_rollback(tmp_path):
+    cli = Cli(make_app(tmp_path))
+    cli.setup()
+    st = cli.store
+    old = st.current_id()
+    cli.post('/yonetim/api/metin', {'items': [{'ptr': PTR_LEAD, 'lang': 'tr', 'value': 'Sonraki sürüm.'}]})
+    st.publish('test', 'sonraki')
+    assert cli.post('/yonetim/api/geri-al', {'id': old}).status_code == 200      # kullanıcı bilerek eski sürüme döndü
+    forget_template(tmp_path)
+    st2 = make_app(tmp_path).extensions['panel']['store']
+    assert st2.current_id() == old and len(st2.releases()) == len(st.releases())     # yeniden başlatma geri almayı bozmaz

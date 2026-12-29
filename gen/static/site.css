@@ -47,10 +47,12 @@ button,input,select,textarea{font:inherit;color:inherit}
 .hdr{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.97);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line);transition:box-shadow .25s}
 .hdr.is-scrolled{box-shadow:0 8px 28px rgba(16,18,20,.09)}
 .hdr .in{display:flex;align-items:center;gap:20px;height:var(--hh)}
-.logo{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:.04em;text-decoration:none;color:var(--ink);white-space:nowrap}
-.logo i{width:12px;height:30px;background:var(--acc);border-radius:3px;transform:skewX(-14deg);flex:none}
-.logo span{font-weight:500}
+@media (min-width:1100px){.hdr .in{gap:16px}}
+.logo{display:inline-flex;align-items:center;flex:none;text-decoration:none;line-height:0}
+.logo img{display:block;height:clamp(30px,9.5vw,42px);width:auto;max-width:100%}
 .logo:hover{color:var(--ink)}
+/* koyu alt bilgide logo beyaz plaka üzerinde durur (lacivert yazı koyu zeminde görünmez) */
+.logo-plate{background:#fff;border-radius:14px;padding:16px 20px 14px}
 .nav{display:none;margin-inline-start:auto;align-items:stretch;height:100%}
 .nav>a,.nav>.has-mega>a{height:100%;padding:0 clamp(10px,1.1vw,15px);display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14.5px;text-decoration:none;white-space:nowrap;border-bottom:3px solid transparent;border-top:3px solid transparent}
 .nav>a:hover,.nav>.has-mega:hover>a,.nav>.has-mega:focus-within>a{border-bottom-color:var(--acc);color:var(--ink)}
@@ -303,7 +305,8 @@ body.nav-open{overflow:hidden}
 .ftr a{color:#d7d4ce;text-decoration:none}
 .ftr a:hover{color:#fff}
 .ftr .cols{display:grid;gap:34px;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))}
-.ftr .brand .logo{color:#fff;margin-bottom:16px}
+.ftr .brand .logo{margin-bottom:18px}
+.ftr .brand .logo-plate img{width:232px;height:auto;max-width:100%}
 .ftr .brand p{max-width:320px;line-height:1.7;color:#a9a6a0}
 .ftr h4{font-size:12.5px;letter-spacing:.09em;text-transform:uppercase;color:#fff;margin-bottom:14px}
 .ftr li a{display:inline-flex;min-height:34px;align-items:center}
@@ -522,7 +525,7 @@ body.nav-open{overflow:hidden}
 [dir="rtl"] .mega ul a:hover{transform:translateX(-3px)}
 [dir="rtl"] .hprog i,[dir="rtl"] .gcard::before{transform-origin:right}
 [dir="rtl"] .fld select{background-position:left 16px center}
-[dir="rtl"] .logo,[dir="rtl"] .hdr-tel,[dir="rtl"] .tel{direction:ltr}
+[dir="rtl"] .hdr-tel,[dir="rtl"] .tel{direction:ltr}
 @media (min-width:1101px){
   [dir="rtl"] .hero .shade{background:linear-gradient(270deg,rgba(10,12,16,.9) 0%,rgba(10,12,16,.68) 38%,rgba(10,12,16,.16) 72%,rgba(10,12,16,.06) 100%),linear-gradient(0deg,rgba(10,12,16,.7),rgba(10,12,16,0) 38%)}
 }
