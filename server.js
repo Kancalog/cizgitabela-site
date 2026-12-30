@@ -123,7 +123,9 @@ function kaydet(id, d, kim) {
 // Önceki sürümden taşınan kayıtlar yalnızca ilk açılışta eklenir (base64 JSON; müşteri bilgisi olduğu için depoya yazılmaz).
 if (process.env.ILK_KAYITLAR && !setting('tasindi')) {
   try {
-    for (const d of JSON.parse(Buffer.from(process.env.ILK_KAYITLAR, 'base64').toString('utf8'))) if (!get('SELECT 1 FROM musteri WHERE id=?', d.id)) kaydet(d.id, d, 'Aktarım');
+    const ilk = JSON.parse(Buffer.from(process.env.ILK_KAYITLAR, 'base64').toString('utf8'));
+    if (ilk.ayar) setSetting('ayar', JSON.stringify(ilk.ayar));
+    for (const d of ilk.musteri) if (!get('SELECT 1 FROM musteri WHERE id=?', d.id)) kaydet(d.id, d, 'Aktarım');
     setSetting('tasindi', '1');
     console.log('İlk kayıtlar aktarıldı:', get('SELECT COUNT(*) AS n FROM musteri').n);
   } catch (e) { console.error('İlk kayıtlar aktarılamadı:', e.message); }

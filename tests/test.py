@@ -10,7 +10,7 @@ def bekle(g, js):   # wait_for_function eval kullandığı için güvenlik kural
         time.sleep(.1)
     raise AssertionError(js)
 def baslat():
-    p = subprocess.Popen(['node', '--disable-warning=ExperimentalWarning', 'server.js'], cwd=ROOT, env={**os.environ, 'DATA_DIR': D, 'PORT': '3457', 'SETUP_CODE': 'KOD123', 'INSECURE_COOKIE': '1', 'ILK_KAYITLAR': base64.b64encode(json.dumps(ESKI).encode()).decode()})
+    p = subprocess.Popen(['node', '--disable-warning=ExperimentalWarning', 'server.js'], cwd=ROOT, env={**os.environ, 'DATA_DIR': D, 'PORT': '3457', 'SETUP_CODE': 'KOD123', 'INSECURE_COOKIE': '1', 'ILK_KAYITLAR': base64.b64encode(json.dumps({'musteri': ESKI, 'ayar': {'oad': 'Eski Ortak', 'otel': '0532', 'pesin': '50', 'termin': '7', 'kdv': ''}}).encode()).decode()})
     time.sleep(1.5); return p
 def istek(m, y, b=None, h=None):
     r = urllib.request.Request(U + y, method=m, data=json.dumps(b).encode() if b is not None else None, headers={'x-cizgi': '1', **(h or {})})
@@ -44,7 +44,7 @@ try:
         a.fill('#f-yer', 'Çorlu'); a.click('#f-ok'); a.wait_for_selector('text=başka biri değiştirdi'); a.click('#d-form [data-kapat]'); a.wait_for_timeout(500); assert a.locator('.m', has_text='Ali').locator('[data-p]').input_value() == '65.000'
         a.locator('.m', has_text='Ali').locator('[data-mus]').click(); a.select_option('#m-kdv', 'haric'); a.fill('#m-pesin', '40'); a.fill('#m-termin', '9'); a.press('#m-termin', 'Tab'); a.wait_for_timeout(600)
         assert '65.000 TL' in a.inner_text('#m-mesaj') and a.get_attribute('#m-wa', 'href').startswith('https://wa.me/905330000000'); a.click('#d-must [data-kapat]')
-        a.click('#ortak'); a.wait_for_timeout(300); a.fill('#o-ad', 'Veli'); a.wait_for_timeout(1200)
+        a.click('#ortak'); a.wait_for_timeout(300); assert a.input_value('#o-ad') == 'Eski Ortak'; a.fill('#o-ad', 'Veli'); a.wait_for_timeout(1200)
         if a.locator('#o-sec input').count(): a.locator('#o-sec input').first.check()
         with a.expect_download() as d: a.click('#o-pdf')
         d.value.save_as('/tmp/m.pdf'); assert open('/tmp/m.pdf', 'rb').read(4) == b'%PDF'; a.click('#d-ortak [data-kapat]')
