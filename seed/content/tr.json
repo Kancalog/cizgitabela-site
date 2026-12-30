@@ -357,15 +357,15 @@
   "title": "Projeler | Çizgi Yapı",
   "meta": "Çizgi Yapı projelerinden fotoğraflar: kapı, pencere, cephe, korkuluk ve vitrin uygulamaları. Ücretsiz keşif: {{tel}}",
   "h1": "Projeler",
-  "intro": "Projelerimizden kareler. Büyütmek için bir fotoğrafa tıklayın.",
-  "items": [
-   "Kapı, Pencere ve Cephe Sistemleri",
-   "Alüminyum Kapı ve Pencere Sistemleri",
-   "Pencereler ve Balkon Kapıları",
-   "Merdiven ve Balkon Korkulukları",
-   "Alüminyum Vitrin Sistemleri"
-  ],
-  "note": "Bu sayfadaki fotoğraflar yaptığımız işlerden alınmıştır. Sitenin diğer sayfalarındaki ürün görselleri temsilidir ve proje olarak sunulmaz."
+  "intro": "Tamamladığımız işlerden örnekler. Fotoğrafları görmek için bir projeyi açın.",
+  "note": "Bu sayfadaki fotoğraflar yaptığımız işlerden alınmıştır. Sitenin diğer sayfalarındaki ürün görselleri temsilidir ve proje olarak sunulmaz.",
+  "open": "Projeyi incele",
+  "photos": "Fotoğraf",
+  "all": "Tüm projeler",
+  "prev": "Önceki proje",
+  "next": "Sonraki proje",
+  "hint": "Büyütmek için bir fotoğrafa tıklayın.",
+  "detail_meta": "Çizgi Yapı projelerinden fotoğraflar. Ücretsiz keşif: {{tel}}"
  },
  "DOCS": {
   "title": "Dökümanlar | Çizgi Yapı",

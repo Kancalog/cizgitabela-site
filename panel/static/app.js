@@ -151,6 +151,7 @@
       nav.appendChild(d);
     });
     nav.appendChild(h('hr'));
+    nav.appendChild(navLink('#/projeler', 'Projeler ve fotoğrafları', r.name === 'projeler'));
     nav.appendChild(navLink('#/gorseller', 'Görseller', r.name === 'gorseller'));
     nav.appendChild(navLink('#/ayarlar', 'Telefon, adres ve harita', r.name === 'ayarlar'));
     nav.appendChild(navLink('#/yayin', 'Yayın geçmişi', r.name === 'yayin'));
@@ -174,6 +175,7 @@
     S.view = r.name;
     renderNav();
     if (r.name === 'metin') viewSection(r.sid, r.lang, r.q.get('ptr'));
+    else if (r.name === 'projeler') { if (r.sid) viewProject(r.sid); else viewProjects(); }
     else if (r.name === 'gorseller') viewImages();
     else if (r.name === 'ayarlar') viewSettings();
     else if (r.name === 'yayin') viewReleases();
@@ -378,7 +380,7 @@
       if (S.nav !== tok) return;
       clear(root);
       root.appendChild(h('h1', { text: 'Görseller' }));
-      root.appendChild(h('p', { class: 'lead', text: 'Ürün ve ana sayfa görselleri temsilidir; «Proje» görselleri ise Projeler sayfasındaki gerçek fotoğraflardır. Kendi fotoğraflarınızı yükleyerek değiştirebilirsiniz; görsel alanın oranına göre kırpılır, istediğiniz bölgeyi odak olarak seçebilirsiniz. Yüklediğiniz görsel «Yayınla» deyince sitede görünür.' }));
+      root.appendChild(h('p', { class: 'lead', text: 'Ürün ve ana sayfa görselleri temsilidir (proje fotoğrafları için soldaki «Projeler» bölümüne bakın). Kendi fotoğraflarınızı yükleyerek değiştirebilirsiniz; görsel alanın oranına göre kırpılır, istediğiniz bölgeyi odak olarak seçebilirsiniz. Yüklediğiniz görsel «Yayınla» deyince sitede görünür.' }));
       var hide = h('input', { type: 'checkbox', id: 'hideAll', checked: d.hide_all ? true : null });
       hide.checked = !!d.hide_all;
       hide.addEventListener('change', function () {
@@ -411,7 +413,7 @@
     return h('div', { class: 'ic' },
       h('div', { class: 'pic' + (it.hero ? ' hero' : '') }, img, it.custom ? h('span', { class: 'badge ok', text: 'Sizin yüklediğiniz' }) : null),
       h('div', { class: 'bd' }, h('h3', { text: it.label }), h('div', { class: 'sub', text: it.hint + ' · ' + it.w + '×' + it.h + ' px' }),
-        it.photo ? null : h('label', { class: 'chk', for: fid + 'r' }, real, h('span', { text: 'Gerçek fotoğraf (bu görselde «Temsili görsel» etiketi görünmesin)' })),
+        h('label', { class: 'chk', for: fid + 'r' }, real, h('span', { text: 'Gerçek fotoğraf (bu görselde «Temsili görsel» etiketi görünmesin)' })),
         file, acts));
   }
 
@@ -483,6 +485,219 @@
       if (im.complete) draw(); else im.addEventListener('load', draw);
       draw();
     }, function (e) { toast(e.message, 'bad'); });
+  }
+
+  /* ------------------------------------------------------------------ projeler */
+  function viewProjects() {
+    var root = mount(h('div', null, loading())), tok = S.nav;
+    api('projeler').then(function (d) {
+      if (S.nav !== tok) return;
+      var items = d.items.slice();
+      var list = h('div', { class: 'pj-list' });
+      var info = h('p', { class: 'muted' });
+      function persistOrder() {
+        return api('projeler/sira', { method: 'POST', body: { order: items.map(function (x) { return x.id; }) } }).then(function () { refreshSoon(); }, function (e) { toast(e.message, 'bad'); if (S.nav === tok) viewProjects(); });
+      }
+      function move(i, dir) {
+        var j = i + dir;
+        if (j < 0 || j >= items.length) return;
+        var x = items.splice(i, 1)[0]; items.splice(j, 0, x);
+        draw(); persistOrder();
+      }
+      function remove(p) {
+        confirmBox('«' + p.title.tr + '» projesi silinsin mi?',
+          'Projenin ' + p.photos.length + ' fotoğrafı da silinir ve bu geri alınamaz. Sitede, «Yayınla» dediğinizde kalkar. Yalnızca sitenin ziyaretçiye görünen hâlinden kalkar; eski yayınlara «Yayın geçmişi»nden dönülürse proje geri gelir.',
+          'Projeyi sil', 'bad').then(function (ok) {
+          if (!ok) return;
+          api('proje/' + p.id + '/sil', { method: 'POST', body: {} }).then(function () {
+            items = items.filter(function (x) { return x.id !== p.id; });
+            toast('Proje silindi. Sitede kalkması için «Yayınla» deyin.', 'ok'); refreshSoon(); draw();
+          }, function (e) { toast(e.message, 'bad'); });
+        });
+      }
+      function row(p, i) {
+        var cover = h('div', { class: 'pjc' });
+        if (p.photos.length) cover.appendChild(h('img', { src: BASE + '/api/proje-foto/' + p.photos[0].f + '?t=1', alt: '', loading: 'lazy', width: p.photos[0].w, height: p.photos[0].h }));
+        else cover.appendChild(h('span', { class: 'muted', text: 'Fotoğraf yok' }));
+        var st = p.photos.length ? h('span', { class: 'badge ok', text: 'Sitede görünür' }) : h('span', { class: 'badge', text: 'Fotoğraf eklenene kadar sitede görünmez' });
+        return h('div', { class: 'pj-row' }, cover,
+          h('div', { class: 'bd' }, h('h3', null, h('span', { class: 'pj-n', text: ('0' + (i + 1)).slice(-2) }), p.title.tr),
+            h('div', { class: 'sub', text: p.photos.length + ' fotoğraf' }), st),
+          h('div', { class: 'acts' },
+            h('a', { class: 'btn sm pri', href: '#/projeler/' + p.id, text: 'Aç ve düzenle' }),
+            h('button', { type: 'button', class: 'btn sm', 'aria-label': 'Yukarı taşı', title: 'Yukarı taşı', text: '↑', disabled: i === 0 ? true : null, onclick: function () { move(i, -1); } }),
+            h('button', { type: 'button', class: 'btn sm', 'aria-label': 'Aşağı taşı', title: 'Aşağı taşı', text: '↓', disabled: i === items.length - 1 ? true : null, onclick: function () { move(i, 1); } }),
+            h('button', { type: 'button', class: 'btn sm bad', text: 'Sil', onclick: function () { remove(p); } })));
+      }
+      function draw() {
+        clear(list);
+        if (!items.length) list.appendChild(h('div', { class: 'callout', text: 'Henüz proje yok. «Yeni proje» ile ilk projeyi ekleyin; sitede «Projeler» sayfası bu durumda boş görünür.' }));
+        items.forEach(function (p, i) { list.appendChild(row(p, i)); });
+        var total = items.reduce(function (a, p) { return a + p.photos.length; }, 0);
+        info.textContent = items.length + ' / ' + d.limits.projects + ' proje · ' + total + ' / ' + d.limits.total + ' fotoğraf';
+      }
+      function newProject() {
+        var inp = h('input', { type: 'text', id: 'np_t', maxlength: '80', autocomplete: 'off' });
+        var m = modal({
+          title: 'Yeni proje',
+          body: h('div', { class: 'form' }, h('div', null, h('label', { for: 'np_t', text: 'Proje adı (Türkçe)' }), inp,
+            h('div', { class: 'help', text: 'Örn. «Cam Balkon ve Giydirme Cephe». Diğer dillerdeki adları projeyi açınca yazabilirsiniz; yazmazsanız her dilde Türkçe ad görünür.' }))),
+          buttons: [{ text: 'Vazgeç' }, { text: 'Oluştur', kind: 'pri', busy: 'Oluşturuluyor…', run: function () {
+            return api('projeler', { method: 'POST', body: { title: { tr: inp.value } } }).then(function (j) {
+              toast('Proje oluşturuldu. Şimdi fotoğraflarını ekleyin.', 'ok'); refreshSoon(); location.hash = '#/projeler/' + j.id;
+            }, function (e) {
+              var fs = e.data && e.data.fields;
+              if (fs && fs.tr) throw new Error(fs.tr);
+              throw e;
+            });
+          } }]
+        });
+        inp.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Enter') { ev.preventDefault(); var b = inp.closest('.modal').querySelector('footer button:last-child'); if (b && !b.disabled) b.click(); }
+        });
+      }
+      clear(root);
+      root.appendChild(h('h1', { text: 'Projeler' }));
+      root.appendChild(h('p', { class: 'lead', text: 'Sitedeki «Projeler» sayfasında her proje ayrı bir kart olarak görünür; karta tıklayan ziyaretçi o projenin fotoğraflarını görür. Kartlar aşağıdaki sırayla dizilir. Fotoğrafı olmayan proje sitede görünmez. Yaptığınız değişiklikler «Yayınla» deyince sitede görünür.' }));
+      root.appendChild(h('div', { class: 'row pj-top' }, h('button', { type: 'button', class: 'btn pri', text: '＋ Yeni proje', onclick: newProject }), info));
+      root.appendChild(list);
+      draw();
+    }, function (e) { clear(root); root.appendChild(h('div', { class: 'callout bad', text: e.message })); });
+  }
+
+  function viewProject(id) {
+    var root = mount(h('div', null, loading())), tok = S.nav;
+    api('projeler').then(function (d) {
+      if (S.nav !== tok) return;
+      var p = d.items.filter(function (x) { return String(x.id) === String(id); })[0];
+      clear(root);
+      if (!p) {
+        root.appendChild(h('div', { class: 'callout bad', text: 'Bu proje bulunamadı (silinmiş olabilir).' }));
+        root.appendChild(h('a', { class: 'btn', href: '#/projeler', text: 'Tüm projelere dön' }));
+        return;
+      }
+      root.appendChild(h('p', null, h('a', { href: '#/projeler', text: '← Tüm projeler' })));
+      var title = h('h1', { text: p.title.tr });
+      root.appendChild(title);
+
+      /* ad */
+      var fields = {};
+      var form = h('form', { class: 'form card', novalidate: true }, h('h2', { text: 'Proje adı' }));
+      var cnt = h('span', { class: 'muted' });
+      var more = h('details', { class: 'pj-langs' }, h('summary', null, 'Diğer dillerdeki adlar (isteğe bağlı) ', cnt));
+      function countFilled() {
+        var n = 0, tot = 0;
+        Object.keys(fields).forEach(function (k) { if (k !== 'tr') { tot++; if (fields[k].el.value.trim()) n++; } });
+        cnt.textContent = '· ' + n + ' / ' + tot + ' dolu';
+      }
+      d.langs.forEach(function (l) {
+        var el = h('input', { id: 'pt_' + l.code, type: 'text', maxlength: '80', autocomplete: 'off', lang: l.code, dir: l.code === 'ar' ? 'rtl' : null });
+        el.value = p.title[l.code] || '';
+        fields[l.code] = { el: el, fe: h('div', { class: 'fe', hidden: true }) };
+        var box = h('div', null, h('label', { for: 'pt_' + l.code, text: l.name + (l.code === 'tr' ? ' (zorunlu)' : ' (isteğe bağlı)') }), el, fields[l.code].fe);
+        (l.code === 'tr' ? form : more).appendChild(box);
+      });
+      more.appendChild(h('div', { class: 'help', text: 'Boş bıraktığınız dilde sitede Türkçe ad görünür. Çeviriyi sizin yazmanız gerekmez, ancak yazarsanız o dili okuyan ziyaretçiler için daha doğru olur.' }));
+      form.appendChild(more);
+      countFilled();
+      form.appendChild(h('div', { class: 'row' }, h('button', { class: 'btn pri', type: 'submit', text: 'Adı kaydet' })));
+      form.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        Object.keys(fields).forEach(function (k) { fields[k].fe.hidden = true; });
+        var t = {}; Object.keys(fields).forEach(function (k) { t[k] = fields[k].el.value; });
+        api('proje/' + p.id, { method: 'POST', body: { title: t } }).then(function () {
+          title.textContent = t.tr.replace(/\s+/g, ' ').trim();
+          countFilled();
+          toast('Kaydedildi. Sitede görünmesi için «Yayınla» deyin.', 'ok'); refreshSoon();
+        }, function (e) {
+          var fs = e.data && e.data.fields;
+          if (fs && !Array.isArray(fs)) Object.keys(fs).forEach(function (k) {
+            if (fields[k]) { fields[k].fe.textContent = fs[k]; fields[k].fe.hidden = false; if (k !== 'tr') more.open = true; }
+          });
+          toast(e.message, 'bad');
+        });
+      });
+      root.appendChild(form);
+
+      /* fotoğraflar */
+      var photos = p.photos.slice(), busy = false, statusEl = h('span', { class: 'muted', role: 'status' });
+      var card = h('div', { class: 'card' });
+      root.appendChild(card);
+      function reorder(from, to) {
+        var arr = photos.slice(), x = arr.splice(from, 1)[0];
+        arr.splice(to, 0, x);
+        api('proje/' + p.id + '/foto-sira', { method: 'POST', body: { order: arr.map(function (q) { return q.f; }) } }).then(function () {
+          photos = arr; drawPhotos(); refreshSoon();
+        }, function (e) { toast(e.message, 'bad'); });
+      }
+      function removePhoto(i) {
+        var ph = photos[i];
+        confirmBox('Fotoğraf silinsin mi?', 'Bu fotoğraf projeden kaldırılır ve geri alınamaz. Sitede, «Yayınla» dediğinizde kalkar.', 'Sil', 'bad').then(function (ok) {
+          if (!ok) return;
+          api('proje/' + p.id + '/foto/' + ph.f + '/sil', { method: 'POST', body: {} }).then(function () {
+            photos = photos.filter(function (q) { return q.f !== ph.f; });
+            toast('Fotoğraf silindi. Sitede kalkması için «Yayınla» deyin.', 'ok'); refreshSoon(); drawPhotos();
+          }, function (e) { toast(e.message, 'bad'); });
+        });
+      }
+      function upload(files) {
+        if (busy) return;
+        busy = true; drawPhotos();
+        var i = 0, okN = 0;
+        (function next() {
+          if (i >= files.length || S.nav !== tok) {
+            busy = false; statusEl.textContent = '';
+            if (S.nav === tok) drawPhotos();
+            if (okN) { toast(okN + ' fotoğraf yüklendi. Sitede görünmesi için «Yayınla» deyin.', 'ok'); refreshSoon(); }
+            return;
+          }
+          var f = files[i++];
+          statusEl.textContent = 'Yükleniyor… (' + i + '/' + files.length + ')';
+          prepareFile(f).then(function (pr) {
+            return api('proje/' + p.id + '/foto', { method: 'POST', raw: pr.blob }).then(function (j) {
+              URL.revokeObjectURL(pr.url); photos.push(j.photo); okN++;
+              if (j.warning) toast(f.name + ': ' + j.warning, 'bad');
+            }, function (e) { URL.revokeObjectURL(pr.url); throw e; });
+          }).then(next, function (e) {
+            toast(f.name + ': ' + e.message, 'bad');
+            if (e.status === 409) i = files.length;                      // sınıra ulaşıldı: kalanları deneme
+            next();
+          });
+        })();
+      }
+      function tile(ph, i) {
+        var n = photos.length;
+        function mv(label, aria, dis, fn) { return h('button', { type: 'button', class: 'btn sm', text: label, 'aria-label': aria, title: aria, disabled: dis ? true : null, onclick: fn }); }
+        return h('div', { class: 'ic pj-ph' },
+          h('div', { class: 'pic' }, h('img', { src: BASE + '/api/proje-foto/' + ph.f + '?t=1', alt: (i + 1) + '. fotoğraf', loading: 'lazy', width: ph.w, height: ph.h }),
+            i === 0 ? h('span', { class: 'badge ok', text: 'Kapak' }) : null),
+          h('div', { class: 'bd' }, h('div', { class: 'sub', text: (i + 1) + '. fotoğraf · ' + ph.w + '×' + ph.h + ' px' }),
+            h('div', { class: 'acts' },
+              mv('←', 'Öne al', i === 0, function () { reorder(i, i - 1); }),
+              mv('→', 'Sona al', i === n - 1, function () { reorder(i, i + 1); }),
+              i === 0 ? null : h('button', { type: 'button', class: 'btn sm', text: 'Kapak yap', onclick: function () { reorder(i, 0); } }),
+              h('button', { type: 'button', class: 'btn sm bad', text: 'Sil', onclick: function () { removePhoto(i); } }))));
+      }
+      function drawPhotos() {
+        clear(card);
+        card.appendChild(h('h2', { text: 'Fotoğraflar (' + photos.length + ')' }));
+        card.appendChild(h('p', { class: 'muted', text: 'İlk fotoğraf projenin kartında kapak olarak görünür; ziyaretçi bir fotoğrafa tıklayınca büyütür. Dikey ya da yatay olabilir. En iyi sonuç için uzun kenarı en az 1400 px olan fotoğraflar yükleyin; telefonla çekilmiş orijinal fotoğraflar uygundur. Birden çok fotoğrafı aynı anda seçebilirsiniz; hepsi otomatik küçültülür ve optimize edilir.' }));
+        if (!photos.length) card.appendChild(h('div', { class: 'callout', text: 'Bu projede henüz fotoğraf yok; fotoğraf ekleyene kadar sitede görünmez.' }));
+        var fid = 'pf' + (++uid);
+        var file = h('input', { type: 'file', id: fid, class: 'sr', accept: 'image/jpeg,image/png,image/webp', multiple: true, disabled: busy ? true : null });
+        var lab = h('label', { class: 'btn pri', for: fid, tabindex: busy ? '-1' : '0', role: 'button', 'aria-disabled': busy ? 'true' : null, text: busy ? 'Yükleniyor…' : '＋ Fotoğraf ekle…' });
+        lab.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && !busy) { e.preventDefault(); file.click(); } });
+        file.addEventListener('change', function () { var fl = Array.prototype.slice.call(file.files || []); file.value = ''; if (fl.length) upload(fl); });
+        card.appendChild(h('div', { class: 'row pj-top' }, lab, file, statusEl));
+        if (photos.length) {
+          var grid = h('div', { class: 'imgs pj-grid' });
+          photos.forEach(function (ph, i) { grid.appendChild(tile(ph, i)); });
+          card.appendChild(grid);
+        }
+      }
+      drawPhotos();
+      root.appendChild(h('p', { class: 'muted', text: 'Sitedeki görünümü kontrol etmek için üstteki «Önizle» düğmesini kullanabilirsiniz.' }));
+    }, function (e) { clear(root); root.appendChild(h('div', { class: 'callout bad', text: e.message })); });
   }
 
   /* ------------------------------------------------------------------ ayarlar */

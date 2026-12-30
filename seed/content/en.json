@@ -357,15 +357,15 @@
   "title": "Projects | Çizgi Yapı",
   "meta": "Photos from Çizgi Yapı projects: door, window, facade, railing and shopfront installations. Free site survey: {{tel}}",
   "h1": "Projects",
-  "intro": "Frames from our projects. Click a photo to enlarge it.",
-  "items": [
-   "Door, Window and Facade Systems",
-   "Aluminium Door and Window Systems",
-   "Windows and Balcony Doors",
-   "Stair and Balcony Railings",
-   "Aluminium Shopfront Systems"
-  ],
-  "note": "The photos on this page are from our own work. The product images elsewhere on this site are illustrative and are not presented as projects."
+  "intro": "Examples of the work we have completed. Open a project to see its photos.",
+  "note": "The photos on this page are from our own work. The product images elsewhere on this site are illustrative and are not presented as projects.",
+  "open": "View project",
+  "photos": "Photos",
+  "all": "All projects",
+  "prev": "Previous project",
+  "next": "Next project",
+  "hint": "Click a photo to enlarge it.",
+  "detail_meta": "Photos from Çizgi Yapı projects. Free site survey: {{tel}}"
  },
  "DOCS": {
   "title": "Documents | Çizgi Yapı",

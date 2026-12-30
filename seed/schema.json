@@ -193,12 +193,14 @@
   "/PROJECTS/meta",
   "/PROJECTS/h1",
   "/PROJECTS/intro",
-  "/PROJECTS/items/0",
-  "/PROJECTS/items/1",
-  "/PROJECTS/items/2",
-  "/PROJECTS/items/3",
-  "/PROJECTS/items/4",
   "/PROJECTS/note",
+  "/PROJECTS/open",
+  "/PROJECTS/photos",
+  "/PROJECTS/all",
+  "/PROJECTS/prev",
+  "/PROJECTS/next",
+  "/PROJECTS/hint",
+  "/PROJECTS/detail_meta",
   "/DOCS/title",
   "/DOCS/desc",
   "/DOCS/h1",
@@ -1022,7 +1024,7 @@
  ],
  "pages": {
   "/UI/skip": {
-   "n": 31,
+   "n": 36,
    "files": [
     "404.html",
     "dokumanlar.html",
@@ -1033,7 +1035,7 @@
    ]
   },
   "/UI/nav/home": {
-   "n": 31,
+   "n": 36,
    "files": [
     "404.html",
     "dokumanlar.html",
@@ -1044,7 +1046,7 @@
    ]
   },
   "/UI/nav/about": {
-   "n": 31,
+   "n": 36,
    "files": [
     "404.html",
     "dokumanlar.html",
@@ -1055,7 +1057,7 @@
    ]
   },
   "/UI/nav/products": {
-   "n": 31,
+   "n": 36,
    "files": [
     "404.html",
     "dokumanlar.html",
@@ -1066,7 +1068,7 @@
    ]
   },
   "/UI/nav/projects": {
-   "n": 31,
+   "n": 36,
    "files": [
     "404.html",
     "dokumanlar.html",
@@ -1077,7 +1079,7 @@
    ]
   },
   "/UI/nav/docs": {
-   "n": 31,
+   "n": 36,
    "files": [
     "404.html",
     "dokumanlar.html",
@@ -1088,7 +1090,7 @@
    ]
   },
   "/UI/nav/guide": {
-   "n": 31,
+   "n": 36,
    "files": [
     "404.html",
     "dokumanlar.html",
@@ -1099,7 +1101,7 @@
    ]
   },
   "/UI/nav/contact": {
-   "n": 31,
+   "n": 36,
    "files": [
     "404.html",
     "dokumanlar.html",
@@ -1110,7 +1112,7 @@
    ]
   },
   "/UI/quote": {
-   "n": 31,
+   "n": 36,
    "files": [
     "404.html",
     "dokumanlar.html",
@@ -1121,7 +1123,7 @@
    ]
   },
   "/UI/free_survey": {
-   "n": 31,
+   "n": 36,
    "files": [
     "404.html",
     "dokumanlar.html",
@@ -1132,7 +1134,7 @@
    ]
   },
   "/UI/menu": {
-   "n": 31,
+   "n": 36,
    "files": [
     "404.html",
     "dokumanlar.html",
@@ -1143,9 +1145,13 @@
    ]
   },
   "/UI/close": {
-   "n": 1,
+   "n": 5,
    "files": [
-    "projeler.html"
+    "proje-1.html",
+    "proje-2.html",
+    "proje-3.html",
+    "proje-4.html",
+    "proje-5.html"
    ]
   },
   "/UI/all": {
@@ -1179,7 +1185,7 @@
    ]
   },
   "/UI/view_all_products": {
-   "n": 31,
+   "n": 36,
    "files": [
     "404.html",
     "dokumanlar.html",
@@ -1196,17 +1202,25 @@
    ]
   },
   "/UI/prev": {
-   "n": 2,
+   "n": 6,
    "files": [
     "index.html",
-    "projeler.html"
+    "proje-1.html",
+    "proje-2.html",
+    "proje-3.html",
+    "proje-4.html",
+    "proje-5.html"
    ]
   },
   "/UI/next": {
-   "n": 2,
+   "n": 6,
    "files": [
     "index.html",
-    "projeler.html"
+    "proje-1.html",
+    "proje-2.html",
+    "proje-3.html",
+    "proje-4.html",
+    "proje-5.html"
    ]
   },
   "/UI/slide": {
@@ -1543,14 +1557,14 @@
    ]
   },
   "/UI/breadcrumb_home": {
-   "n": 29,
+   "n": 34,
    "files": [
     "dokumanlar.html",
     "iletisim.html",
     "kesif-listesi.html",
     "kurumsal.html",
-    "projeler.html",
-    "rehber-cam-balkon-mu-kis-bahcesi-mi.html"
+    "proje-1.html",
+    "proje-2.html"
    ]
   },
   "/UI/what_h": {
@@ -1781,18 +1795,18 @@
    ]
   },
   "/UI/cta_h_generic": {
-   "n": 10,
+   "n": 15,
    "files": [
     "dokumanlar.html",
     "kesif-listesi.html",
     "kurumsal.html",
-    "projeler.html",
-    "rehber-cam-balkon-mu-kis-bahcesi-mi.html",
-    "rehber-isicam-nedir.html"
+    "proje-1.html",
+    "proje-2.html",
+    "proje-3.html"
    ]
   },
   "/UI/cta_p": {
-   "n": 31,
+   "n": 36,
    "files": [
     "404.html",
     "dokumanlar.html",
@@ -1803,14 +1817,14 @@
    ]
   },
   "/UI/cta_wa": {
-   "n": 28,
+   "n": 33,
    "files": [
     "dokumanlar.html",
     "kesif-listesi.html",
     "kurumsal.html",
-    "projeler.html",
-    "rehber-cam-balkon-mu-kis-bahcesi-mi.html",
-    "rehber-isicam-nedir.html"
+    "proje-1.html",
+    "proje-2.html",
+    "proje-3.html"
    ]
   },
   "/UI/group_label": {
@@ -1832,7 +1846,7 @@
    ]
   },
   "/UI/footer_blurb": {
-   "n": 31,
+   "n": 36,
    "files": [
     "404.html",
     "dokumanlar.html",
@@ -1843,7 +1857,7 @@
    ]
   },
   "/UI/footer_products": {
-   "n": 31,
+   "n": 36,
    "files": [
     "404.html",
     "dokumanlar.html",
@@ -1854,7 +1868,7 @@
    ]
   },
   "/UI/footer_company": {
-   "n": 31,
+   "n": 36,
    "files": [
     "404.html",
     "dokumanlar.html",
@@ -1865,7 +1879,7 @@
    ]
   },
   "/UI/footer_contact": {
-   "n": 31,
+   "n": 36,
    "files": [
     "404.html",
     "dokumanlar.html",
@@ -1876,7 +1890,7 @@
    ]
   },
   "/UI/footer_note": {
-   "n": 31,
+   "n": 36,
    "files": [
     "404.html",
     "dokumanlar.html",
@@ -1926,7 +1940,7 @@
    ]
   },
   "/UI/nav_label": {
-   "n": 31,
+   "n": 36,
    "files": [
     "404.html",
     "dokumanlar.html",
@@ -1937,18 +1951,18 @@
    ]
   },
   "/UI/crumb_label": {
-   "n": 29,
+   "n": 34,
    "files": [
     "dokumanlar.html",
     "iletisim.html",
     "kesif-listesi.html",
     "kurumsal.html",
-    "projeler.html",
-    "rehber-cam-balkon-mu-kis-bahcesi-mi.html"
+    "proje-1.html",
+    "proje-2.html"
    ]
   },
   "/UI/lang_label": {
-   "n": 31,
+   "n": 36,
    "files": [
     "404.html",
     "dokumanlar.html",
@@ -2043,7 +2057,7 @@
    ]
   },
   "/GROUPS/0/title": {
-   "n": 31,
+   "n": 36,
    "files": [
     "404.html",
     "dokumanlar.html",
@@ -2054,7 +2068,7 @@
    ]
   },
   "/GROUPS/0/short": {
-   "n": 31,
+   "n": 36,
    "files": [
     "404.html",
     "dokumanlar.html",
@@ -2071,7 +2085,7 @@
    ]
   },
   "/GROUPS/1/title": {
-   "n": 31,
+   "n": 36,
    "files": [
     "404.html",
     "dokumanlar.html",
@@ -2082,7 +2096,7 @@
    ]
   },
   "/GROUPS/1/short": {
-   "n": 31,
+   "n": 36,
    "files": [
     "404.html",
     "dokumanlar.html",
@@ -2099,7 +2113,7 @@
    ]
   },
   "/GROUPS/2/title": {
-   "n": 31,
+   "n": 36,
    "files": [
     "404.html",
     "dokumanlar.html",
@@ -2110,7 +2124,7 @@
    ]
   },
   "/GROUPS/2/short": {
-   "n": 31,
+   "n": 36,
    "files": [
     "404.html",
     "dokumanlar.html",
@@ -2127,7 +2141,7 @@
    ]
   },
   "/GROUPS/3/title": {
-   "n": 31,
+   "n": 36,
    "files": [
     "404.html",
     "dokumanlar.html",
@@ -2138,7 +2152,7 @@
    ]
   },
   "/GROUPS/3/short": {
-   "n": 31,
+   "n": 36,
    "files": [
     "404.html",
     "dokumanlar.html",
@@ -2525,8 +2539,13 @@
    ]
   },
   "/PROJECTS/h1": {
-   "n": 1,
+   "n": 6,
    "files": [
+    "proje-1.html",
+    "proje-2.html",
+    "proje-3.html",
+    "proje-4.html",
+    "proje-5.html",
     "projeler.html"
    ]
   },
@@ -2536,40 +2555,75 @@
     "projeler.html"
    ]
   },
-  "/PROJECTS/items/0": {
-   "n": 1,
-   "files": [
-    "projeler.html"
-   ]
-  },
-  "/PROJECTS/items/1": {
-   "n": 1,
-   "files": [
-    "projeler.html"
-   ]
-  },
-  "/PROJECTS/items/2": {
-   "n": 1,
-   "files": [
-    "projeler.html"
-   ]
-  },
-  "/PROJECTS/items/3": {
-   "n": 1,
-   "files": [
-    "projeler.html"
-   ]
-  },
-  "/PROJECTS/items/4": {
-   "n": 1,
-   "files": [
-    "projeler.html"
-   ]
-  },
   "/PROJECTS/note": {
+   "n": 6,
+   "files": [
+    "proje-1.html",
+    "proje-2.html",
+    "proje-3.html",
+    "proje-4.html",
+    "proje-5.html",
+    "projeler.html"
+   ]
+  },
+  "/PROJECTS/open": {
    "n": 1,
    "files": [
     "projeler.html"
+   ]
+  },
+  "/PROJECTS/photos": {
+   "n": 1,
+   "files": [
+    "projeler.html"
+   ]
+  },
+  "/PROJECTS/all": {
+   "n": 5,
+   "files": [
+    "proje-1.html",
+    "proje-2.html",
+    "proje-3.html",
+    "proje-4.html",
+    "proje-5.html"
+   ]
+  },
+  "/PROJECTS/prev": {
+   "n": 4,
+   "files": [
+    "proje-2.html",
+    "proje-3.html",
+    "proje-4.html",
+    "proje-5.html"
+   ]
+  },
+  "/PROJECTS/next": {
+   "n": 4,
+   "files": [
+    "proje-1.html",
+    "proje-2.html",
+    "proje-3.html",
+    "proje-4.html"
+   ]
+  },
+  "/PROJECTS/hint": {
+   "n": 5,
+   "files": [
+    "proje-1.html",
+    "proje-2.html",
+    "proje-3.html",
+    "proje-4.html",
+    "proje-5.html"
+   ]
+  },
+  "/PROJECTS/detail_meta": {
+   "n": 5,
+   "files": [
+    "proje-1.html",
+    "proje-2.html",
+    "proje-3.html",
+    "proje-4.html",
+    "proje-5.html"
    ]
   },
   "/DOCS/title": {
@@ -2659,7 +2713,7 @@
    ]
   },
   "/COLORS/h1": {
-   "n": 31,
+   "n": 36,
    "files": [
     "404.html",
     "dokumanlar.html",
@@ -3438,7 +3492,7 @@
    ]
   },
   "/PRODUCTS/kis-bahcesi/nav": {
-   "n": 31,
+   "n": 36,
    "files": [
     "404.html",
     "dokumanlar.html",
@@ -3669,7 +3723,7 @@
    ]
   },
   "/PRODUCTS/katlanir-cam/nav": {
-   "n": 31,
+   "n": 36,
    "files": [
     "404.html",
     "dokumanlar.html",
@@ -3900,7 +3954,7 @@
    ]
   },
   "/PRODUCTS/surme-cam/nav": {
-   "n": 31,
+   "n": 36,
    "files": [
     "404.html",
     "dokumanlar.html",
@@ -4131,7 +4185,7 @@
    ]
   },
   "/PRODUCTS/cam-korkuluk/nav": {
-   "n": 31,
+   "n": 36,
    "files": [
     "404.html",
     "dokumanlar.html",
@@ -4362,7 +4416,7 @@
    ]
   },
   "/PRODUCTS/ruzgarlik/nav": {
-   "n": 31,
+   "n": 36,
    "files": [
     "404.html",
     "dokumanlar.html",
@@ -4593,7 +4647,7 @@
    ]
   },
   "/PRODUCTS/bioklimatik-pergola/nav": {
-   "n": 31,
+   "n": 36,
    "files": [
     "404.html",
     "dokumanlar.html",
@@ -4830,7 +4884,7 @@
    ]
   },
   "/PRODUCTS/cam-tavan/nav": {
-   "n": 31,
+   "n": 36,
    "files": [
     "404.html",
     "dokumanlar.html",
@@ -5060,7 +5114,7 @@
    ]
   },
   "/PRODUCTS/acilir-kapanir-cam-cati/nav": {
-   "n": 31,
+   "n": 36,
    "files": [
     "404.html",
     "dokumanlar.html",
@@ -5324,7 +5378,7 @@
    ]
   },
   "/PRODUCTS/giyotin-cam/nav": {
-   "n": 31,
+   "n": 36,
    "files": [
     "404.html",
     "dokumanlar.html",
@@ -5553,7 +5607,7 @@
    ]
   },
   "/PRODUCTS/tenteli-sistemler/nav": {
-   "n": 31,
+   "n": 36,
    "files": [
     "404.html",
     "dokumanlar.html",
@@ -5782,7 +5836,7 @@
    ]
   },
   "/PRODUCTS/kapi-pencere/nav": {
-   "n": 31,
+   "n": 36,
    "files": [
     "404.html",
     "dokumanlar.html",
@@ -6013,7 +6067,7 @@
    ]
   },
   "/PRODUCTS/otomatik-kapi/nav": {
-   "n": 31,
+   "n": 36,
    "files": [
     "404.html",
     "dokumanlar.html",
@@ -6241,7 +6295,7 @@
    ]
   },
   "/PRODUCTS/panjur/nav": {
-   "n": 31,
+   "n": 36,
    "files": [
     "404.html",
     "dokumanlar.html",
@@ -6469,7 +6523,7 @@
    ]
   },
   "/PRODUCTS/giydirme-cephe/nav": {
-   "n": 31,
+   "n": 36,
    "files": [
     "404.html",
     "dokumanlar.html",
@@ -6698,7 +6752,7 @@
    ]
   },
   "/PRODUCTS/geleneksel-sistemler/nav": {
-   "n": 31,
+   "n": 36,
    "files": [
     "404.html",
     "dokumanlar.html",
@@ -6928,7 +6982,7 @@
    ]
   },
   "/PRODUCTS/ofis-bolme/nav": {
-   "n": 31,
+   "n": 36,
    "files": [
     "404.html",
     "dokumanlar.html",
@@ -7158,7 +7212,7 @@
    ]
   },
   "/PRODUCTS/cam-kombinasyonlari/nav": {
-   "n": 31,
+   "n": 36,
    "files": [
     "404.html",
     "dokumanlar.html",
@@ -7514,7 +7568,7 @@
    ]
   },
   "/PRODUCTS/mesh-panel/nav": {
-   "n": 31,
+   "n": 36,
    "files": [
     "404.html",
     "dokumanlar.html",

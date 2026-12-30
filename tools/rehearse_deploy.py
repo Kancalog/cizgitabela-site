@@ -86,7 +86,7 @@ def main():
     check(ok, 'sağlık adresi 200 döndü')
     check('[bootstrap] kod hazır' in text and '[boot] bağımlılıklar kuruldu' in text, 'indirme ve bağımlılık kurulumu günlükte')
     check('yetkisiz kullanıcıya geçildi (uid 10001)' in text, 'yetkisiz kullanıcıya geçildi')
-    check('SELFTEST OK pages=186' in text, 'açılış kendi kendine testi geçti (186 sayfa)')
+    check('SELFTEST OK pages=216' in text, 'açılış kendi kendine testi geçti (216 sayfa: 186 + 30 proje sayfası)')
     check('KURULUM BAĞLANTISI' in text, 'kurulum bağlantısı günlüğe yazıldı')
     try:
         uid = subprocess.run(['ps', '-o', 'uid=', '-p', str(p.pid)], capture_output=True, text=True).stdout.strip()

@@ -130,6 +130,18 @@ PAIR = {  # liste elemanı çift ise sütun adları
 }
 TOP_PAIR = {'VALUES': ('Başlık', 'Açıklama'), 'PROCESS': ('Başlık', 'Açıklama'), 'FAQ': ('Soru', 'Cevap')}
 
+# Projeler sayfasının metinleri (projelerin kendisi — ad ve fotoğraflar — panelde «Projeler ve fotoğrafları» bölümünden yönetilir)
+PROJECTS_KEY = {
+    'note': ('Sayfa metinleri', 'Kartların altındaki not (genel bakış sayfası) ve fotoğrafların altındaki not (proje sayfaları)'),
+    'open': ('Proje sayfası ve kartlar', 'Kartın düğme yazısı (Projeyi incele)'),
+    'photos': ('Proje sayfası ve kartlar', 'Kartta fotoğraf sayısının yanındaki sözcük (Fotoğraf)'),
+    'hint': ('Proje sayfası ve kartlar', 'Proje sayfasında başlığın altındaki ipucu'),
+    'all': ('Proje sayfası ve kartlar', 'Proje sayfasında «Tüm projeler» düğmesi'),
+    'prev': ('Proje sayfası ve kartlar', 'Proje sayfasında önceki proje bağlantısı'),
+    'next': ('Proje sayfası ve kartlar', 'Proje sayfasında sonraki proje bağlantısı'),
+    'detail_meta': ('Proje sayfası ve kartlar', 'Proje sayfalarının Google açıklamasının devamı (proje adından sonra gelir)'),
+}
+
 PAGE_SECTIONS = [  # (bölüm kimliği, başlık, kaynak ad alanı)
     ('kurumsal', 'Kurumsal sayfası', 'ABOUT'), ('projeler', 'Projeler sayfası', 'PROJECTS'),
     ('dokumanlar', 'Dökümanlar sayfası', 'DOCS'), ('renk', 'Renk kartelası sayfası', 'COLORS'),
@@ -223,12 +235,10 @@ def describe(ptr, tr):
             continue
         f = t[1]
         if len(t) == 2:
-            if name == 'PROJECTS' and f == 'note':
-                return (sid, stitle, 'Sayfalar', 'Sayfa metinleri', 'Fotoğrafların altındaki not')
+            if name == 'PROJECTS' and f in PROJECTS_KEY:
+                return (sid, stitle, 'Sayfalar', PROJECTS_KEY[f][0], PROJECTS_KEY[f][1])
             return (sid, stitle, 'Sayfalar', 'Sayfa metinleri', KEY.get(f, f))
         n = int(t[2]) + 1
-        if name == 'PROJECTS' and f == 'items':
-            return (sid, stitle, 'Sayfalar', 'Proje başlıkları', 'Proje %d başlığı' % n)
         if name == 'DOCS' and f == 'cards':
             return (sid, stitle, 'Sayfalar', 'Kartlar', 'Kart %d — %s' % (n, {1: 'başlık', 2: 'açıklama'}[int(t[3])]))
         if name == 'COLORS' and f == 'swatches':

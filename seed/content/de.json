@@ -357,15 +357,15 @@
   "title": "Projekte | Çizgi Yapı",
   "meta": "Fotos aus Projekten von Çizgi Yapı: Türen, Fenster, Fassaden, Geländer und Schaufenster. Kostenlose Besichtigung: {{tel}}",
   "h1": "Projekte",
-  "intro": "Einblicke in unsere Projekte. Klicken Sie auf ein Foto, um es zu vergrößern.",
-  "items": [
-   "Tür-, Fenster- und Fassadensysteme",
-   "Aluminium-Tür- und Fenstersysteme",
-   "Fenster und Balkontüren",
-   "Treppen- und Balkongeländer",
-   "Aluminium-Schaufenstersysteme"
-  ],
-  "note": "Die Fotos auf dieser Seite stammen aus unseren eigenen Arbeiten. Die Produktbilder auf den übrigen Seiten sind Beispielbilder und werden nicht als Projekte dargestellt."
+  "intro": "Beispiele unserer abgeschlossenen Arbeiten. Öffnen Sie ein Projekt, um die Fotos zu sehen.",
+  "note": "Die Fotos auf dieser Seite stammen aus unseren eigenen Arbeiten. Die Produktbilder auf den übrigen Seiten sind Beispielbilder und werden nicht als Projekte dargestellt.",
+  "open": "Projekt ansehen",
+  "photos": "Fotos",
+  "all": "Alle Projekte",
+  "prev": "Vorheriges Projekt",
+  "next": "Nächstes Projekt",
+  "hint": "Klicken Sie auf ein Foto, um es zu vergrößern.",
+  "detail_meta": "Fotos aus Projekten von Çizgi Yapı. Kostenlose Besichtigung: {{tel}}"
  },
  "DOCS": {
   "title": "Dokumente | Çizgi Yapı",

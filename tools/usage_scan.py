@@ -78,7 +78,8 @@ def main():
             if translatable(val):
                 setp(doc, path, 'Q%sx%dq' % (lang, i))
         json.dump(doc, open(os.path.join(mdir, lang + '.json'), 'w', encoding='utf-8'), ensure_ascii=False)
-    env = dict(os.environ, CONTENT_DIR=mdir, OUT_DIR=odir, SITE_URL='https://example.test')
+    env = dict(os.environ, CONTENT_DIR=mdir, OUT_DIR=odir, SITE_URL='https://example.test',
+               EXTRA_IMG_DIR=os.path.join(ROOT, 'seed', 'projects', 'img'))      # proje sayfaları (tohum projeler) de taransın
     subprocess.run([sys.executable, os.path.join(ROOT, 'gen', 'build.py')], env=env, check=True, stdout=subprocess.DEVNULL)
 
     pat = re.compile(r'q([a-z]{2})x(\d+)q', re.I)

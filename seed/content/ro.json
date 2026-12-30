@@ -357,15 +357,15 @@
   "title": "Proiecte | Çizgi Yapı",
   "meta": "Fotografii din proiectele Çizgi Yapı: uși, ferestre, fațade, balustrade și vitrine. Vizită gratuită: {{tel}}",
   "h1": "Proiecte",
-  "intro": "Imagini din proiectele noastre. Faceți clic pe o fotografie pentru a o mări.",
-  "items": [
-   "Sisteme de uși, ferestre și fațade",
-   "Sisteme de uși și ferestre din aluminiu",
-   "Ferestre și uși de balcon",
-   "Balustrade pentru scări și balcoane",
-   "Sisteme de vitrine din aluminiu"
-  ],
-  "note": "Fotografiile de pe această pagină provin din lucrările noastre. Imaginile produselor de pe celelalte pagini ale site-ului sunt ilustrative și nu sunt prezentate ca proiecte."
+  "intro": "Exemple din lucrările noastre finalizate. Deschideți un proiect pentru a vedea fotografiile.",
+  "note": "Fotografiile de pe această pagină provin din lucrările noastre. Imaginile produselor de pe celelalte pagini ale site-ului sunt ilustrative și nu sunt prezentate ca proiecte.",
+  "open": "Vezi proiectul",
+  "photos": "Fotografii",
+  "all": "Toate proiectele",
+  "prev": "Proiectul anterior",
+  "next": "Proiectul următor",
+  "hint": "Faceți clic pe o fotografie pentru a o mări.",
+  "detail_meta": "Fotografii din proiectele Çizgi Yapı. Vizită gratuită: {{tel}}"
  },
  "DOCS": {
   "title": "Documente | Çizgi Yapı",

@@ -22,6 +22,10 @@ import content
 CONTENT_DIR = os.environ.get('CONTENT_DIR') or os.path.join(ROOT, 'seed', 'content')
 SETTINGS_FILE = os.environ.get('SETTINGS_FILE') or os.path.join(ROOT, 'seed', 'settings.json')
 IMG_DIR = os.environ.get('IMG_DIR') or os.path.join(ROOT, 'seed', 'img')
+# Projeler (panelde eklenir/silinir): proje listesi ve fotoğrafları. Fotoğraflar panel taslağında IMG_DIR içindedir;
+# tohumla derlemede ayrı klasördedir (EXTRA_IMG_DIR) ve çıktıdaki img/ klasörüne birlikte kopyalanır.
+PROJECTS_FILE = os.environ.get('PROJECTS_FILE') or os.path.join(ROOT, 'seed', 'projects', 'projects.json')
+EXTRA_IMG_DIR = os.environ.get('EXTRA_IMG_DIR', '').strip()
 DEFAULTS_DIR = os.path.join(ROOT, 'seed', 'content')        # taslakta olmayan yeni metin anahtarları buradan tamamlanır
 SETTINGS = content.read_settings(SETTINGS_FILE)
 C = content.load(LANG, CONTENT_DIR, SETTINGS, DEFAULTS_DIR)
@@ -455,7 +459,7 @@ def ld_script(fname, nodes):
     return '<script type="application/ld+json">%s</script>\n' % js.replace('<', '\\u003c')
 
 
-def shell(fname, title, desc, body, active=None, extra_head='', og_img=None, noindex=False, ld=()):
+def shell(fname, title, desc, body, active=None, extra_head='', og_img=None, noindex=False, ld=(), og_size=None):
     global _CRUMB
     base = fname[len(PREFIX):]
     if SITE_URL:
@@ -463,7 +467,7 @@ def shell(fname, title, desc, body, active=None, extra_head='', og_img=None, noi
         if not noindex:                                # canlıda 404 sayfaları canonical/hreflang taşımaz
             name = og_img or 'hero-' + C.HERO_SLIDES[0]
             img = img_url(name)
-            w, h = (2000, 1000) if name.startswith('hero-') else (1200, 900)
+            w, h = og_size or ((2000, 1000) if name.startswith('hero-') else (1200, 900))
             seo = '<link rel="canonical" href="%s">\n' % abs_url(fname)
             seo += ''.join('<link rel="alternate" hreflang="%s" href="%s">\n' % (x['code'], abs_url(x['prefix'] + base)) for x in LANGS)
             seo += '<link rel="alternate" hreflang="x-default" href="%s">\n' % abs_url(base)
@@ -753,33 +757,63 @@ def jpeg_size(path):
         return None
 
 
-PJ_SHOTS = 4                       # her projede 1 büyük + 3 küçük fotoğraf (görsel adları: proje-<proje>-<sıra>)
-PJ_FALLBACK = {1: (900, 1200), 2: (480, 480)}
+# ----------------------------------------------------------------- projeler
+THUMB_EDGE = 720                   # proje küçük görselinin uzun kenarı (panel/images.py FIT_THUMB ile aynı)
 
 
-def project_block(n, title):
-    """Tek proje bölümü: sıra numarası, başlık ve fotoğraf mozaiği. Fotoğrafı olmayan proje gösterilmez."""
-    shots = []
-    for k in range(1, PJ_SHOTS + 1):
-        name = 'proje-%d-%d' % (n, k)
-        fp = os.path.join(IMG_DIR, name + '.jpg')
-        if os.path.isfile(fp):
-            shots.append((name, jpeg_size(fp) or PJ_FALLBACK[min(k, 2)]))
-    if not shots:
-        return ''
-    wide = shots[0][1][0] > shots[0][1][1]                       # geniş (2:1) ana fotoğraf: küçükler altta sıralanır
-    links = []
-    for j, (name, (w, h)) in enumerate(shots, 1):
-        first = (n == 1 and j == 1)
-        links.append(
-            '<a class="%s" href="%s" data-lb data-w="%d" data-h="%d"><img src="%s" width="%d" height="%d" alt="%s"%s decoding="async"></a>' % (
-                'pj-main' if j == 1 else 'pj-th', e(img_url(name)), w, h, e(img_url(name)), w, h, e('%s (%d/%d)' % (title, j, len(shots))),
-                ' fetchpriority="high"' if first else ' loading="lazy"'))
+def _img_path(fname):
+    for d in (IMG_DIR, EXTRA_IMG_DIR):
+        if d and os.path.isfile(os.path.join(d, fname)):
+            return os.path.join(d, fname)
+    return None
+
+
+def load_projects():
+    """Yayınlanacak projeler (sıralı). Her proje: id, başlık (bu dildeki; boşsa Türkçesi), fotoğraflar [(ad, genişlik, yükseklik)].
+    Dosyası bulunmayan fotoğraf atlanır; fotoğrafı kalmayan proje yayınlanmaz (panel ve doğrulama da aynı kuralı uygular)."""
+    try:
+        doc = content.read_json(PROJECTS_FILE)
+    except (OSError, ValueError):
+        return []
+    out = []
+    for it in doc.get('items') or []:
+        titles = it.get('title') or {}
+        title = (titles.get(LANG) or '').strip() or (titles.get('tr') or '').strip()
+        photos = []
+        for ph in it.get('photos') or []:
+            f = ph.get('f', '')
+            if not re.fullmatch(r'p\d+-[0-9a-f]{8}', f) or not _img_path(f + '.jpg') or not _img_path(f + '-t.jpg'):
+                continue
+            w, h = int(ph.get('w') or 0), int(ph.get('h') or 0)
+            if w <= 0 or h <= 0:
+                w, h = jpeg_size(_img_path(f + '.jpg')) or (1086, 1448)
+            photos.append((f, w, h))
+        if title and photos:
+            out.append({'id': int(it['id']), 'title': title, 'photos': photos})
+    return out
+
+
+def thumb_size(w, h):
+    k = min(1.0, THUMB_EDGE / max(w, h))
+    return max(1, round(w * k)), max(1, round(h * k))
+
+
+def proj_href(pid):
+    return href('proje-%d' % pid)
+
+
+def project_card(n, p):
+    """Genel bakış kartı: kapak fotoğrafı, sıra numarası, başlık ve «Projeyi incele» düğmesi (tüm kart tıklanır)."""
+    P = C.PROJECTS
+    f, w, h = p['photos'][0]
+    tw, th = thumb_size(w, h)
     return (
-        '<section class="sec pj-sec%s" id="proje-%d" aria-labelledby="pj-h%d"><div class="wrap">'
-        '<article class="pj %s%s rv"><header class="pj-h"><span class="pj-n" aria-hidden="true">%02d</span><h2 id="pj-h%d">%s</h2></header>'
-        '<div class="pj-grid" data-gal data-t="%s">%s</div></article></div></section>'
-    ) % (' alt' if n % 2 == 0 else '', n, n, 'pj-wide' if wide else 'pj-tall', ' flip' if n % 2 == 0 else '', n, n, e(title), e(title), ''.join(links))
+        '<article class="pjc rv"><div class="pjc-ph"><img src="%s" width="%d" height="%d" alt=""%s decoding="async"></div>'
+        '<span class="pjc-n" aria-hidden="true">%02d</span><span class="pjc-cnt">%s: %d</span>'
+        '<div class="pjc-bd"><h2><a class="pjc-t" href="%s">%s</a></h2>'
+        '<span class="pjc-go" aria-hidden="true">%s %s</span></div></article>'
+    ) % (e('img/%s-t.jpg' % f), tw, th, '' if n <= 3 else ' loading="lazy"', n, e(P['photos']), len(p['photos']),
+         proj_href(p['id']), e(p['title']), e(P['open']), ic('arrow'))
 
 
 def lightbox_template():
@@ -794,14 +828,61 @@ def lightbox_template():
 
 
 def page_projects():
+    """Projeler: her projeye ayrı giriş kartı (genel bakış). Fotoğraflar her projenin kendi sayfasındadır."""
     P = C.PROJECTS
-    blocks = ''.join(project_block(n, t) for n, t in enumerate(P['items'], 1))
+    plist = load_projects()
+    cards = ''.join(project_card(n, p) for n, p in enumerate(plist, 1))
+    grid = '<section class="sec pjc-sec"><div class="wrap"><div class="pjc-grid">%s</div></div></section>' % cards if cards else ''
     body = (
         '<section class="phead"><div class="wrap">%s<h1>%s</h1><p class="lead">%s</p></div></section>%s'
         '<section class="sec pj-end"><div class="wrap"><p class="pnote">%s</p></div></section>'
-    ) % (crumb([(UI['breadcrumb_home'], href('index')), (P['h1'], None)]), e(P['h1']), e(P['intro']), blocks, e(P['note']))
-    body += cta_band() + (lightbox_template() if blocks else '')
-    shell(href('projeler'), P['title'], P['meta'], body, 'projects')
+    ) % (crumb([(UI['breadcrumb_home'], href('index')), (P['h1'], None)]), e(P['h1']), e(P['intro']), grid, e(P['note']))
+    body += cta_band()
+    cover = plist[0]['photos'][0][0] if plist else None
+    shell(href('projeler'), P['title'], P['meta'], body, 'projects', og_img=cover, og_size=plist[0]['photos'][0][1:] if plist else None)
+
+
+def project_nav(k, plist):
+    """Önceki / tüm projeler / sonraki bağlantıları."""
+    P = C.PROJECTS
+    prev = ('<a class="pj-pn" rel="prev" href="%s"><span class="k">%s %s</span><b>%s</b></a>'
+            % (proj_href(plist[k - 1]['id']), ic('arrow-l'), e(P['prev']), e(plist[k - 1]['title']))) if k > 0 else '<span></span>'
+    nxt = ('<a class="pj-pn nx" rel="next" href="%s"><span class="k">%s %s</span><b>%s</b></a>'
+           % (proj_href(plist[k + 1]['id']), e(P['next']), ic('arrow'), e(plist[k + 1]['title']))) if k + 1 < len(plist) else '<span></span>'
+    return ('<nav class="pj-nav" aria-label="%s">%s<a class="btn btn-line" href="%s">%s</a>%s</nav>'
+            % (e(P['h1']), prev, href('projeler'), e(P['all']), nxt))
+
+
+def page_project(k, plist):
+    """Tek projenin fotoğraf sayfası: numara + başlık, fotoğraf mozaiği (tıklayınca büyür), önceki/sonraki proje."""
+    P = C.PROJECTS
+    p = plist[k]
+    n = len(p['photos'])
+    links = []
+    for j, (f, w, h) in enumerate(p['photos'], 1):
+        tw, th = thumb_size(w, h)
+        links.append(
+            '<a href="%s" data-lb data-w="%d" data-h="%d"><img src="%s" width="%d" height="%d" alt="%s"%s decoding="async"></a>' % (
+                e('img/%s.jpg' % f), w, h, e('img/%s-t.jpg' % f), tw, th, e('%s (%d/%d)' % (p['title'], j, n)),
+                ' fetchpriority="high"' if j == 1 else ('' if j <= 3 else ' loading="lazy"')))
+    layout = 'pj-' + {1: 'n1', 2: 'n2', 4: 'n4'}.get(n, 'nf')
+    body = (
+        '<section class="phead"><div class="wrap">%s<div class="pj-hd"><span class="pj-n" aria-hidden="true">%02d</span><h1>%s</h1></div>'
+        '<p class="lead">%s</p></div></section>'
+        '<section class="sec pj-sec"><div class="wrap"><div class="pj-gal %s" data-gal data-t="%s">%s</div>%s</div></section>'
+        '<section class="sec pj-end"><div class="wrap"><p class="pnote">%s</p></div></section>'
+    ) % (crumb([(UI['breadcrumb_home'], href('index')), (P['h1'], href('projeler')), (p['title'], None)]), k + 1, e(p['title']),
+         e(P['hint']), layout, e(p['title']), ''.join(links), project_nav(k, plist) if len(plist) > 1 else '', e(P['note']))
+    body += cta_band() + lightbox_template()
+    shell(proj_href(p['id']), p['title'] + ' | ' + UI['site_name'], p['title'] + ' — ' + P['detail_meta'], body, 'projects',
+          og_img=p['photos'][0][0], og_size=p['photos'][0][1:])
+
+
+def build_projects():
+    plist = load_projects()
+    page_projects()
+    for k in range(len(plist)):
+        page_project(k, plist)
 
 
 def page_docs():
@@ -939,13 +1020,18 @@ def copy_static():
     if os.path.isdir(imgs):
         shutil.rmtree(dst, ignore_errors=True)
         shutil.copytree(imgs, dst)
+    if EXTRA_IMG_DIR and os.path.isdir(EXTRA_IMG_DIR):
+        os.makedirs(dst, exist_ok=True)
+        for f in sorted(os.listdir(EXTRA_IMG_DIR)):
+            if f.endswith('.jpg'):
+                shutil.copy(os.path.join(EXTRA_IMG_DIR, f), dst)
 
 
 def build_lang():
     page_home(); page_products_index()
     for s in PRODUCTS:
         page_product(s)
-    page_about(); page_projects(); page_docs(); page_colors(); page_survey()
+    page_about(); build_projects(); page_docs(); page_colors(); page_survey()
     page_guide_index()
     for g in C.GUIDES:
         page_guide(g)

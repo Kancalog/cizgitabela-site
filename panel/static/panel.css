@@ -136,6 +136,24 @@ table.t th{color:var(--mut);font-weight:600;font-size:12.5px;text-transform:uppe
 .crop .win{position:absolute;border:2px solid var(--acc);box-shadow:0 0 0 9999px rgba(0,0,0,.52);pointer-events:none}
 .crop canvas{width:100%;height:auto;border-radius:var(--r-s);border:1px solid var(--line);background:var(--soft)}
 
+/* ---------- projeler */
+.pj-top{margin:0 0 14px}
+.pj-list{display:grid;gap:12px;margin:0 0 16px}
+.pj-row{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px;flex-wrap:wrap}
+.pj-row .pjc{width:84px;height:112px;border-radius:var(--r-s);background:var(--soft);overflow:hidden;flex:none;display:grid;place-items:center;font-size:12px;text-align:center}
+.pj-row .pjc img{width:100%;height:100%;object-fit:cover;display:block}
+.pj-row .bd{flex:1;min-width:200px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.pj-row h3{margin:0;font-size:16px;line-height:1.35}
+.pj-row .sub{font-size:13px;color:var(--mut)}
+.pj-row .acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pj-n{font-weight:800;color:var(--acc-d);margin-right:8px}
+.pj-langs{border-top:1px solid var(--line);padding-top:6px}
+.pj-langs>summary{cursor:pointer;font-weight:600;padding:8px 0}
+.pj-langs>div{margin-top:12px}
+.pj-grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+.pj-ph .pic{aspect-ratio:1/1}
+.pj-ph .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+
 /* ---------- formlar */
 .form{display:grid;gap:14px;max-width:640px}
 .form label{display:block;font-weight:700;font-size:13.5px;margin-bottom:4px}
@@ -189,5 +207,6 @@ table.t th{color:var(--mut);font-weight:600;font-size:12.5px;text-transform:uppe
   .chip .lg{display:none}
   .chip .sm{display:inline}
   .imgs{grid-template-columns:1fr}
+  .imgs.pj-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media print{.top,.side{display:none}.main{margin:0;padding:0}}

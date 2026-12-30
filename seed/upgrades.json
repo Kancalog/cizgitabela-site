@@ -66,5 +66,31 @@
    "الصور في الموقع توضيحية.",
    "الصور توضيحية باستثناء صور المشاريع."
   ]
+ },
+ "/PROJECTS/intro": {
+  "tr": [
+   "Projelerimizden kareler. Büyütmek için bir fotoğrafa tıklayın.",
+   "Tamamladığımız işlerden örnekler. Fotoğrafları görmek için bir projeyi açın."
+  ],
+  "en": [
+   "Frames from our projects. Click a photo to enlarge it.",
+   "Examples of the work we have completed. Open a project to see its photos."
+  ],
+  "de": [
+   "Einblicke in unsere Projekte. Klicken Sie auf ein Foto, um es zu vergrößern.",
+   "Beispiele unserer abgeschlossenen Arbeiten. Öffnen Sie ein Projekt, um die Fotos zu sehen."
+  ],
+  "ru": [
+   "Кадры из наших проектов. Нажмите на фото, чтобы увеличить его.",
+   "Примеры наших выполненных работ. Откройте проект, чтобы посмотреть фотографии."
+  ],
+  "ro": [
+   "Imagini din proiectele noastre. Faceți clic pe o fotografie pentru a o mări.",
+   "Exemple din lucrările noastre finalizate. Deschideți un proiect pentru a vedea fotografiile."
+  ],
+  "ar": [
+   "لقطات من مشاريعنا. انقر على الصورة لتكبيرها.",
+   "أمثلة من أعمالنا المنجزة. افتح مشروعًا لمشاهدة صوره."
+  ]
  }
 }

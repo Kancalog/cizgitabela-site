@@ -388,6 +388,57 @@ def create_app(cfg=None):
         store.set_image_flags(hide_all=bool(d.get('hide_all')), who=current_user(), ip=ip())
         return ok()
 
+    # ------------------------------------------------------------------ projeler
+    @app.get(BASE + '/api/projeler')
+    def a_projects():
+        return ok(**store.projects_view())
+
+    @app.post(BASE + '/api/projeler')
+    def a_project_create():
+        d = body()
+        return ok(**store.project_create(d.get('title'), current_user(), ip()))
+
+    @app.post(BASE + '/api/projeler/sira')
+    def a_projects_order():
+        d = body()
+        store.projects_reorder(d.get('order'), current_user(), ip())
+        return ok()
+
+    @app.post(BASE + '/api/proje/<int:pid>')
+    def a_project_update(pid):
+        d = body()
+        store.project_update(pid, d.get('title'), current_user(), ip())
+        return ok()
+
+    @app.post(BASE + '/api/proje/<int:pid>/sil')
+    def a_project_delete(pid):
+        store.project_delete(pid, current_user(), ip())
+        return ok()
+
+    @app.post(BASE + '/api/proje/<int:pid>/foto')
+    def a_photo_upload(pid):
+        ct = (request.mimetype or '').lower()
+        if ct not in ('application/octet-stream', 'image/jpeg', 'image/png', 'image/webp'):
+            raise PanelError('Geçersiz dosya türü.')
+        return ok(**store.photo_add(pid, request.get_data(cache=False), current_user(), ip()))
+
+    @app.post(BASE + '/api/proje/<int:pid>/foto/<f>/sil')
+    def a_photo_delete(pid, f):
+        return ok(**store.photo_delete(pid, f, current_user(), ip()))
+
+    @app.post(BASE + '/api/proje/<int:pid>/foto-sira')
+    def a_photos_order(pid):
+        d = body()
+        store.photos_reorder(pid, d.get('order'), current_user(), ip())
+        return ok()
+
+    @app.get(BASE + '/api/proje-foto/<f>')
+    def a_photo_file(f):
+        p = store.photo_path(f, thumb=bool(request.args.get('t')))
+        r = send_file(p, mimetype='image/jpeg', conditional=True, max_age=0)
+        r.headers['Cache-Control'] = 'private, max-age=3600'      # dosya adı her yüklemede yenidir; değişmez
+        return r
+
     # ------------------------------------------------------------------ ayarlar, yayın
     @app.get(BASE + '/api/ayarlar')
     def a_settings():

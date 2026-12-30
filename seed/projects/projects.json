@@ -1,0 +1,145 @@
+{
+ "next_id": 6,
+ "items": [
+  {
+   "id": 1,
+   "title": {
+    "tr": "Kapı, Pencere ve Cephe Sistemleri",
+    "en": "Door, Window and Facade Systems",
+    "de": "Tür-, Fenster- und Fassadensysteme",
+    "ru": "Системы дверей, окон и фасадов",
+    "ro": "Sisteme de uși, ferestre și fațade",
+    "ar": "أنظمة الأبواب والنوافذ والواجهات"
+   },
+   "photos": [
+    {
+     "f": "p1-ea0b48a1",
+     "w": 1448,
+     "h": 1086
+    },
+    {
+     "f": "p1-2f49f739",
+     "w": 1448,
+     "h": 1086
+    },
+    {
+     "f": "p1-22cad329",
+     "w": 1448,
+     "h": 1086
+    },
+    {
+     "f": "p1-abb6e7dc",
+     "w": 1448,
+     "h": 1086
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "title": {
+    "tr": "Alüminyum Kapı ve Pencere Sistemleri",
+    "en": "Aluminium Door and Window Systems",
+    "de": "Aluminium-Tür- und Fenstersysteme",
+    "ru": "Алюминиевые системы дверей и окон",
+    "ro": "Sisteme de uși și ferestre din aluminiu",
+    "ar": "أنظمة أبواب ونوافذ الألمنيوم"
+   },
+   "photos": [
+    {
+     "f": "p2-a47f24c6",
+     "w": 1086,
+     "h": 1448
+    },
+    {
+     "f": "p2-e52cd897",
+     "w": 1086,
+     "h": 1448
+    },
+    {
+     "f": "p2-bd3d725f",
+     "w": 1086,
+     "h": 1448
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "title": {
+    "tr": "Pencereler ve Balkon Kapıları",
+    "en": "Windows and Balcony Doors",
+    "de": "Fenster und Balkontüren",
+    "ru": "Окна и балконные двери",
+    "ro": "Ferestre și uși de balcon",
+    "ar": "النوافذ وأبواب الشرفات"
+   },
+   "photos": [
+    {
+     "f": "p3-7c0b29f1",
+     "w": 1086,
+     "h": 1448
+    },
+    {
+     "f": "p3-daa6a7be",
+     "w": 1086,
+     "h": 1448
+    },
+    {
+     "f": "p3-76d0fb38",
+     "w": 1086,
+     "h": 1448
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "title": {
+    "tr": "Merdiven ve Balkon Korkulukları",
+    "en": "Stair and Balcony Railings",
+    "de": "Treppen- und Balkongeländer",
+    "ru": "Ограждения лестниц и балконов",
+    "ro": "Balustrade pentru scări și balcoane",
+    "ar": "درابزين السلالم والشرفات"
+   },
+   "photos": [
+    {
+     "f": "p4-f7c6f6f2",
+     "w": 1086,
+     "h": 1448
+    },
+    {
+     "f": "p4-f197b9d5",
+     "w": 1086,
+     "h": 1448
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "title": {
+    "tr": "Alüminyum Vitrin Sistemleri",
+    "en": "Aluminium Shopfront Systems",
+    "de": "Aluminium-Schaufenstersysteme",
+    "ru": "Алюминиевые системы витрин",
+    "ro": "Sisteme de vitrine din aluminiu",
+    "ar": "أنظمة واجهات العرض من الألمنيوم"
+   },
+   "photos": [
+    {
+     "f": "p5-c6a5ef56",
+     "w": 1086,
+     "h": 1448
+    },
+    {
+     "f": "p5-22cad329",
+     "w": 1448,
+     "h": 1086
+    },
+    {
+     "f": "p5-abb6e7dc",
+     "w": 1448,
+     "h": 1086
+    }
+   ]
+  }
+ ]
+}

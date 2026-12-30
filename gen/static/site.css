@@ -409,31 +409,56 @@ body.nav-open{overflow:hidden}
 .two p{font-size:1.06rem;line-height:1.8;color:var(--ink2)}
 .two p+p{margin-top:16px}
 
-/* ---------- projeler: fotoğraf galerisi ---------- */
-.pj-sec{padding-block:clamp(44px,6vw,84px)}
-.pj{display:grid;gap:clamp(18px,3vw,34px)}
-.pj-h{display:flex;align-items:center;gap:16px;min-width:0}
+/* ---------- projeler: genel bakış kartları ---------- */
+.pjc-sec{padding-block:clamp(36px,5vw,72px) clamp(20px,3vw,40px)}
+.pjc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr));gap:clamp(18px,2.4vw,30px)}
+@media (min-width:1000px){.pjc-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pjc{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:transform .3s,box-shadow .3s,border-color .3s}
+.pjc:hover,.pjc:focus-within{transform:translateY(-5px);box-shadow:var(--sh);border-color:transparent}
+.pjc-ph{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--soft2)}
+.pjc-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.pjc-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,12,16,.4) 0,rgba(10,12,16,0) 34%)}
+.pjc:hover .pjc-ph img{transform:scale(1.045)}
+.pjc-n{position:absolute;z-index:2;inset-block-start:14px;inset-inline-start:18px;font-size:clamp(1.9rem,3.2vw,2.5rem);font-weight:800;line-height:1;letter-spacing:-.04em;color:#fff;font-variant-numeric:tabular-nums}
+.pjc-cnt{position:absolute;z-index:2;inset-block-start:16px;inset-inline-end:14px;font-size:12px;font-weight:700;color:#fff;background:rgba(10,12,16,.6);padding:4px 11px;border-radius:99px;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.pjc-bd{display:flex;flex-direction:column;gap:16px;padding:20px 22px 22px;flex:1}
+.pjc-bd h2{font-size:clamp(1.15rem,1.7vw,1.4rem);line-height:1.25}
+.pjc-t{text-decoration:none;color:inherit}
+.pjc-t:hover{color:inherit}
+.pjc-t::after{content:"";position:absolute;inset:0;z-index:3}
+.pjc-t:focus-visible{outline:none}
+.pjc-t:focus-visible::after{outline:3px solid var(--acc);outline-offset:3px;border-radius:var(--r)}
+.pjc-go{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px;border-radius:99px;background:var(--ink);color:#fff;font-weight:700;font-size:14.5px;transition:background .2s,color .2s}
+.pjc-go .ico{font-size:18px;transition:transform .2s}
+.pjc:hover .pjc-go,.pjc:focus-within .pjc-go{background:var(--acc);color:var(--ink)}
+.pjc:hover .pjc-go .ico{transform:translateX(4px)}
+
+/* ---------- projeler: tek projenin fotoğraf sayfası ---------- */
+.pj-hd{display:flex;align-items:center;gap:clamp(14px,2.4vw,24px);margin-bottom:18px}
+.phead .pj-hd h1{margin-bottom:0;max-width:none}
 .pj-n{font-size:clamp(2.2rem,5.4vw,3.6rem);font-weight:800;line-height:1;letter-spacing:-.04em;color:var(--acc);font-variant-numeric:tabular-nums}
-.pj-h h2{font-size:clamp(1.45rem,2.6vw,2.15rem);line-height:1.18;max-width:520px}
-.pj-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.2vw,14px)}
-.pj-grid a{display:block;position:relative;overflow:hidden;border-radius:var(--r-s);background:var(--soft2);cursor:zoom-in;line-height:0}
-.pj-grid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
-.pj-grid a:hover img,.pj-grid a:focus-visible img{transform:scale(1.04)}
-.pj-main{grid-column:1/-1;aspect-ratio:3/4}
-.pj-wide .pj-main{aspect-ratio:2/1}
-.pj-th{aspect-ratio:1}
+.pj-sec{padding-block:clamp(32px,4.5vw,64px) clamp(16px,2vw,28px)}
+.pj-gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1.2vw,14px)}
+.pj-gal a{display:block;position:relative;width:100%;overflow:hidden;border-radius:var(--r-s);background:var(--soft2);cursor:zoom-in;line-height:0;aspect-ratio:4/5}
+.pj-gal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.pj-gal a:hover img,.pj-gal a:focus-visible img{transform:scale(1.04)}
+.pj-nf a:first-child{grid-column:1/-1}
+.pj-n1{grid-template-columns:minmax(0,1fr);max-width:760px}
+.pj-n1 a{aspect-ratio:auto}
+.pj-n1 img{position:static;height:auto}
 @media (min-width:720px){
-  /* dik ana fotoğraf solda, üç küçük fotoğraf sağda alt alta; ana fotoğraf küçüklerin toplam yüksekliğine uzar */
-  .pj-tall .pj-grid{grid-template-columns:minmax(0,3fr) minmax(0,1.3fr)}
-  .pj-tall .pj-main{grid-column:1;grid-row:1/4;aspect-ratio:auto}
-  .pj-tall .pj-th{grid-column:2}
+  /* ilk fotoğraf büyük (2×2 hücre), diğerleri yanında ve altında sıralanır */
+  .pj-nf{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .pj-nf a:first-child{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
 }
-@media (min-width:1000px){
-  .pj{grid-template-columns:minmax(0,4fr) minmax(0,8fr);align-items:center;gap:clamp(32px,5vw,72px)}
-  .pj.flip{grid-template-columns:minmax(0,8fr) minmax(0,4fr)}
-  .pj.flip .pj-h{order:2}
-  .pj-h{flex-direction:column;align-items:flex-start;gap:14px}
-}
+.pj-nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;margin-top:clamp(28px,4vw,48px);padding-top:clamp(20px,3vw,32px);border-top:1px solid var(--line)}
+.pj-pn{display:flex;flex-direction:column;gap:2px;text-decoration:none;min-width:0}
+.pj-pn .k{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--mut)}
+.pj-pn .k .ico{color:var(--acc);font-size:16px}
+.pj-pn b{font-size:15.5px;line-height:1.3}
+.pj-pn.nx{text-align:end;align-items:flex-end}
+.pj-pn:hover b{color:var(--acc-d)}
+@media (max-width:700px){.pj-nav{grid-template-columns:1fr 1fr}.pj-nav .btn{grid-column:1/-1;order:3}}
 .pj-end{padding-block:8px 0}
 .pnote{max-width:760px;color:var(--mut);font-size:14.5px;line-height:1.7}
 
@@ -561,7 +586,7 @@ html.lb-open{overflow:hidden}
 [dir="rtl"] *{letter-spacing:0!important}
 [dir="rtl"] body{line-height:1.8}
 [dir="rtl"] .ico.dir{transform:scaleX(-1)}
-[dir="rtl"] .link-arrow:hover .ico.dir,[dir="rtl"] .hname a:hover .ico.dir,[dir="rtl"] .pcard:hover .more .ico.dir{transform:scaleX(-1) translateX(4px)}
+[dir="rtl"] .pjc:hover .pjc-go .ico.dir,[dir="rtl"] .link-arrow:hover .ico.dir,[dir="rtl"] .hname a:hover .ico.dir,[dir="rtl"] .pcard:hover .more .ico.dir{transform:scaleX(-1) translateX(4px)}
 [dir="rtl"] .mega ul a:hover{transform:translateX(-3px)}
 [dir="rtl"] .hprog i,[dir="rtl"] .gcard::before{transform-origin:right}
 [dir="rtl"] .fld select{background-position:left 16px center}

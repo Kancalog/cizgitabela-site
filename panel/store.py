@@ -26,17 +26,19 @@ RELEASE_RE = re.compile(r'^\d{8}-\d{6}-[0-9a-f]{4}$')
 PREVIEW_RE = re.compile(r'^[0-9a-f]{10}$')
 # Her yeni sürümde, yayınlanmamış değişiklik yoksa otomatik yapılan «Sistem» yayınının geçmişte görünen açıklaması
 UPDATE_NOTE = 'Site yeni sürüme geçirildi (otomatik güncelleme)'
-PROJECT_SLOT = re.compile(r'^proje-(\d+)-(\d+)$')         # Projeler sayfasındaki fotoğraf alanları (gerçek fotoğraf; «Temsili görsel» etiketi yok)
+LEGACY_PROJECT_SLOT = re.compile(r'^proje-(\d+)-(\d+)$')  # eski sürümün sabit proje fotoğrafı alanları (yalnızca taşıma için)
+PROJECT_PHOTO_RE = re.compile(r'^p(\d{1,6})-([0-9a-f]{8})$')   # panelden yönetilen proje fotoğrafı (dosya: <ad>.jpg ve <ad>-t.jpg)
+PROJECT_FILE_RE = re.compile(r'^p\d{1,6}-[0-9a-f]{8}(-t)?\.jpg$')
+MAX_PROJECTS = 30            # panelden eklenebilecek en çok proje
+MAX_PROJECT_PHOTOS = 24      # bir projedeki en çok fotoğraf
+MAX_TOTAL_PHOTOS = 200       # tüm projelerde toplam fotoğraf (her yayın bunların kopyasını taşır)
 
 
 def _slot_order(x):
-    """Görsel listesi sırası: önce ana sayfa kaydırıcısı, sonra proje fotoğrafları (proje ve sıra numarasıyla), sonra ürünler."""
-    m = PROJECT_SLOT.match(x['name'])
+    """Görsel listesi sırası: önce ana sayfa kaydırıcısı, sonra ürünler."""
     if x['hero']:
-        return (0, 0, 0, x['label'])
-    if m:
-        return (1, int(m.group(1)), int(m.group(2)), '')
-    return (2, 0, 0, x['label'])
+        return (0, x['label'])
+    return (1, x['label'])
 
 
 MAPS_HOSTS = {'www.google.com', 'maps.google.com', 'google.com', 'www.google.com.tr', 'goo.gl', 'maps.app.goo.gl'}
@@ -259,6 +261,7 @@ class Store:
         self.sfile = os.path.join(self.draft, 'settings.json')
         self.mfile = os.path.join(self.draft, 'meta.json')
         self.imgdir = os.path.join(self.draft, 'img')
+        self.pfile = os.path.join(self.draft, 'projects.json')
         self.relfile = os.path.join(data_dir, 'releases.json')
         self.lock = threading.RLock()
         self.build_lock = threading.Lock()
@@ -302,6 +305,10 @@ class Store:
             shutil.copytree(os.path.join(self.seed, 'content'), os.path.join(tmp, 'content'))
             shutil.copy(os.path.join(self.seed, 'settings.json'), os.path.join(tmp, 'settings.json'))
             shutil.copytree(os.path.join(self.seed, 'img'), os.path.join(tmp, 'img'))
+            sproj = os.path.join(self.seed, 'projects')                        # projeler: tohum projeler ve fotoğrafları taslağa gelir
+            shutil.copy(os.path.join(sproj, 'projects.json'), os.path.join(tmp, 'projects.json'))
+            for fn in sorted(os.listdir(os.path.join(sproj, 'img'))):
+                shutil.copy(os.path.join(sproj, 'img', fn), os.path.join(tmp, 'img', fn))
             tr = read_json(os.path.join(tmp, 'content', 'tr.json'))
             th = {l: {p: h12(get_value(tr, labels.tokens(p))) for p in self.editable} for l in LANGS[1:]}
             write_atomic(os.path.join(tmp, 'meta.json'), dump_json({'th': th, 'rev': 0, 'seeded': now_iso()}))
@@ -320,6 +327,7 @@ class Store:
         with self.lock:
             added_n, docs, th_new = 0, {}, False
             added_n += self._add_missing_images()
+            added_n += self._migrate_projects()
             meta = copy.deepcopy(self.meta())
             th = meta.setdefault('th', {})
             for l in LANGS:
@@ -389,6 +397,7 @@ class Store:
                 meta['rev'] = int(meta.get('rev', 0)) + 1
                 write_atomic(self.mfile, dump_json(meta))
                 log('taslak yeni sürümün metinleriyle tamamlandı (%d alan)' % added_n)
+            self._sweep_project_files()
             return added_n
 
     def _add_missing_images(self):
@@ -405,6 +414,308 @@ class Store:
         if n:
             log('taslağa %d yeni görsel eklendi' % n)
         return n
+
+    # ------------------------------------------------------------------ projeler (panelden eklenir / silinir)
+    def projects_doc(self):
+        """Taslaktaki proje listesi: {'next_id': n, 'items': [{'id', 'title': {dil: metin}, 'photos': [{'f', 'w', 'h'}]}]}.
+        Dosya henüz yoksa (ilk açılıştan önce) boş liste döner. Dönen nesne önbellektedir; değiştirmeden önce kopyalanmalıdır."""
+        try:
+            return self._read_cached(self.pfile)
+        except (OSError, ValueError):
+            return {'next_id': 1, 'items': []}
+
+    def _save_projects(self, doc):
+        write_atomic(self.pfile, dump_json(doc))
+
+    def _write_img(self, name, data):
+        write_atomic(os.path.join(self.imgdir, name), data)
+
+    def _copy_into_draft(self, src, name):
+        dst = os.path.join(self.imgdir, name)
+        if os.path.isfile(dst):
+            return False
+        tmp = os.path.join(self.imgdir, '.tmp-' + name)
+        shutil.copy(src, tmp)
+        os.replace(tmp, dst)
+        return True
+
+    def _migrate_projects(self):
+        """Projeler panelden yönetilir (draft/projects.json). Dosya yoksa (ilk kez yeni sürüme geçiş ya da eski sürüme dönüşten sonra)
+        tohum projelerle oluşturulur: başlıklar, taslakta (eski «Proje başlıkları» alanında) sahibinin yazdığı varsa o, yoksa tohumdan;
+        eski sürümde sahibin panelden değiştirdiği sabit proje fotoğrafları da ilgili projenin sonuna eklenir. Sonra eski sabit
+        alanlar (proje-N-K) temizlenir. Tekrar çalıştırılabilir. Oluşturulan proje + fotoğraf sayısını döndürür."""
+        n = 0
+        os.makedirs(self.imgdir, exist_ok=True)
+        if not os.path.isfile(self.pfile):
+            seed_doc = read_json(os.path.join(self.seed, 'projects', 'projects.json'))
+            simg = os.path.join(self.seed, 'projects', 'img')
+            legacy = {}
+            for l in LANGS:
+                try:
+                    legacy[l] = (self.doc(l).get('PROJECTS') or {}).get('items')
+                except (OSError, ValueError):
+                    legacy[l] = None
+            doc = {'next_id': int(seed_doc['next_id']), 'items': []}
+            for i, it in enumerate(seed_doc['items']):
+                title = {}
+                for l in LANGS:
+                    cur = legacy[l]
+                    v = cur[i].strip() if isinstance(cur, list) and i < len(cur) and isinstance(cur[i], str) else ''
+                    title[l] = v or (it['title'].get(l) or '')
+                photos = []
+                for ph in it['photos']:
+                    for suf in ('.jpg', '-t.jpg'):
+                        self._copy_into_draft(os.path.join(simg, ph['f'] + suf), ph['f'] + suf)
+                    photos.append({'f': ph['f'], 'w': int(ph['w']), 'h': int(ph['h'])})
+                    n += 1
+                doc['items'].append({'id': int(it['id']), 'title': title, 'photos': photos})
+                n += 1
+            # eski sürümde sahibinin panelden yüklediği sabit proje fotoğrafları (proje-N-K) kaybolmasın
+            vers = ((self.settings().get('images') or {}).get('versions')) or {}
+            custom = sorted((int(m.group(1)), int(m.group(2)), nm) for nm in vers for m in [LEGACY_PROJECT_SLOT.match(nm)] if m)
+            for pn, _k, nm in custom:
+                proj = next((x for x in doc['items'] if x['id'] == pn), None)
+                src = os.path.join(self.imgdir, nm + '.jpg')
+                if proj is None or not os.path.isfile(src) or len(proj['photos']) >= MAX_PROJECT_PHOTOS:
+                    continue
+                try:
+                    with open(src, 'rb') as fh:
+                        full, thumb, (w, h), _src, _warn = imgmod.process_fit(fh.read())
+                except Exception as ex:                       # tek bir bozuk dosya geçişi durdurmasın
+                    log('eski proje fotoğrafı taşınamadı:', nm, repr(ex))
+                    continue
+                f = 'p%d-%s' % (pn, secrets.token_hex(4))
+                self._write_img(f + '.jpg', full)
+                self._write_img(f + '-t.jpg', thumb)
+                proj['photos'].append({'f': f, 'w': w, 'h': h})
+                n += 1
+            self._save_projects(doc)
+            self._cache.pop(self.pfile, None)
+            log('projeler tohumdan oluşturuldu (%d kayıt)' % n)
+        self._drop_legacy_project_slots()
+        return n
+
+    def _drop_legacy_project_slots(self):
+        """Eski sürümün sabit proje görsel alanlarını (proje-N-K) taslaktan ve ayarlardan kaldırır."""
+        try:
+            for fn in os.listdir(self.imgdir):
+                m = LEGACY_PROJECT_SLOT.match(fn[:-4]) if fn.endswith('.jpg') else None
+                if m:
+                    os.unlink(os.path.join(self.imgdir, fn))
+        except OSError:
+            pass
+        s = self.settings()
+        im = s.get('images') or {}
+        vers, real = im.get('versions') or {}, im.get('real') or []
+        if any(LEGACY_PROJECT_SLOT.match(k) for k in vers) or any(LEGACY_PROJECT_SLOT.match(k) for k in real):
+            s = copy.deepcopy(s)
+            im = s['images']
+            im['versions'] = {k: v for k, v in vers.items() if not LEGACY_PROJECT_SLOT.match(k)}
+            im['real'] = [k for k in real if not LEGACY_PROJECT_SLOT.match(k)]
+            write_atomic(self.sfile, dump_json(s))
+
+    def _prune_missing_project_photos(self):
+        try:
+            doc = copy.deepcopy(self._read_cached(self.pfile))
+        except (OSError, ValueError):
+            return
+        changed = False
+        for it in doc.get('items') or []:
+            keep = [ph for ph in it.get('photos') or []
+                    if os.path.isfile(os.path.join(self.imgdir, ph['f'] + '.jpg')) and os.path.isfile(os.path.join(self.imgdir, ph['f'] + '-t.jpg'))]
+            if len(keep) != len(it.get('photos') or []):
+                it['photos'] = keep
+                changed = True
+        if changed:
+            self._save_projects(doc)
+
+    def _sweep_project_files(self):
+        """Hiçbir projenin kullanmadığı proje fotoğrafı dosyalarını (yarım kalmış yükleme, geri alma artığı) siler."""
+        try:
+            doc = self._read_cached(self.pfile)
+        except (OSError, ValueError):
+            return
+        keep = set()
+        for it in doc.get('items') or []:
+            for ph in it.get('photos') or []:
+                keep.add(ph['f'] + '.jpg')
+                keep.add(ph['f'] + '-t.jpg')
+        try:
+            names = os.listdir(self.imgdir)
+        except OSError:
+            return
+        for fn in names:
+            if PROJECT_FILE_RE.match(fn) and fn not in keep:
+                try:
+                    os.unlink(os.path.join(self.imgdir, fn))
+                except OSError:
+                    pass
+
+    # ------------------------------------------------------------------ proje yönetimi (panel)
+    @staticmethod
+    def _pid(pid):
+        try:
+            return int(pid)
+        except (TypeError, ValueError):
+            raise PanelError('Proje bulunamadı.', 404)
+
+    @staticmethod
+    def _find_project(doc, pid):
+        for it in doc.get('items') or []:
+            if it['id'] == pid:
+                return it
+        raise PanelError('Proje bulunamadı.', 404)
+
+    @staticmethod
+    def _clean_titles(titles):
+        if not isinstance(titles, dict):
+            raise PanelError('Geçersiz istek.')
+        out, errors = {}, {}
+        for l in LANGS:
+            v = titles.get(l)
+            if v is None:
+                v = ''
+            if not isinstance(v, str):
+                errors[l] = 'Geçersiz başlık.'
+                continue
+            v = re.sub(r'\s+', ' ', v.strip())
+            if re.search(r'[<>{}\x00-\x1f\x7f]', v):
+                errors[l] = 'Başlık <, >, { } karakterlerini içermemeli.'
+            elif l == 'tr' and not 2 <= len(v) <= 80:
+                errors[l] = 'Türkçe başlık 2–80 karakter olmalı.'
+            elif v and not 2 <= len(v) <= 80:
+                errors[l] = 'Başlık 2–80 karakter olmalı (boş bırakırsanız Türkçe başlık gösterilir).'
+            out[l] = v
+        if errors:
+            raise PanelError('Başlık kaydedilemedi.', 422, fields=errors)
+        return out
+
+    def projects_view(self):
+        doc = self.projects_doc()
+        items = []
+        for it in doc.get('items') or []:
+            items.append({'id': it['id'], 'title': {l: ((it.get('title') or {}).get(l) or '') for l in LANGS},
+                          'photos': [{'f': ph['f'], 'w': ph['w'], 'h': ph['h']} for ph in it.get('photos') or []]})
+        return {'items': items, 'langs': [{'code': l, 'name': LANG_NAMES[l]} for l in LANGS],
+                'limits': {'projects': MAX_PROJECTS, 'photos': MAX_PROJECT_PHOTOS, 'total': MAX_TOTAL_PHOTOS},
+                'total_photos': sum(len(i['photos']) for i in items)}
+
+    def project_create(self, titles, who, ip=''):
+        titles = self._clean_titles(titles)
+        with self.lock:
+            doc = copy.deepcopy(self.projects_doc())
+            doc.setdefault('items', [])
+            if len(doc['items']) >= MAX_PROJECTS:
+                raise PanelError('En fazla %d proje eklenebilir.' % MAX_PROJECTS, 409)
+            pid = max(int(doc.get('next_id') or 1), max([it['id'] for it in doc['items']] or [0]) + 1)
+            doc['next_id'] = pid + 1
+            doc['items'].append({'id': pid, 'title': titles, 'photos': []})
+            self._save_projects(doc)
+        self.audit(who, 'proje-ekle', '%d %s' % (pid, titles['tr'][:60]), ip)
+        return {'id': pid}
+
+    def project_update(self, pid, titles, who, ip=''):
+        pid = self._pid(pid)
+        titles = self._clean_titles(titles)
+        with self.lock:
+            doc = copy.deepcopy(self.projects_doc())
+            self._find_project(doc, pid)['title'] = titles
+            self._save_projects(doc)
+        self.audit(who, 'proje-başlık', '%d %s' % (pid, titles['tr'][:60]), ip)
+
+    def _remove_photo_files(self, photos):
+        for ph in photos:
+            for suf in ('.jpg', '-t.jpg'):
+                try:
+                    os.unlink(os.path.join(self.imgdir, ph['f'] + suf))
+                except OSError:
+                    pass
+
+    def project_delete(self, pid, who, ip=''):
+        pid = self._pid(pid)
+        with self.lock:
+            doc = copy.deepcopy(self.projects_doc())
+            proj = self._find_project(doc, pid)
+            doc['items'] = [it for it in doc['items'] if it['id'] != pid]
+            self._save_projects(doc)
+            self._remove_photo_files(proj.get('photos') or [])      # yayınlanmış sürümler kendi kopyasını taşır
+        self.audit(who, 'proje-sil', '%d %s (%d fotoğraf)' % (pid, ((proj.get('title') or {}).get('tr') or '')[:60], len(proj.get('photos') or [])), ip)
+
+    def projects_reorder(self, order, who, ip=''):
+        with self.lock:
+            doc = copy.deepcopy(self.projects_doc())
+            ids = [it['id'] for it in doc['items']]
+            if (not isinstance(order, list) or not all(isinstance(i, int) and not isinstance(i, bool) for i in order)
+                    or sorted(order) != sorted(ids) or len(set(order)) != len(order)):
+                raise PanelError('Sıralama geçersiz; sayfayı yenileyip tekrar deneyin.', 409)
+            by = {it['id']: it for it in doc['items']}
+            doc['items'] = [by[i] for i in order]
+            self._save_projects(doc)
+        self.audit(who, 'proje-sıra', ','.join(str(i) for i in order), ip)
+
+    def photo_add(self, pid, data, who, ip=''):
+        pid = self._pid(pid)
+        try:
+            full, thumb, (w, h), src, warn = imgmod.process_fit(data)
+        except imgmod.ImageError as e:
+            raise PanelError(e.msg, e.status)
+        with self.lock:
+            doc = copy.deepcopy(self.projects_doc())
+            proj = self._find_project(doc, pid)
+            if len(proj['photos']) >= MAX_PROJECT_PHOTOS:
+                raise PanelError('Bir projeye en fazla %d fotoğraf eklenebilir.' % MAX_PROJECT_PHOTOS, 409)
+            if sum(len(it['photos']) for it in doc['items']) >= MAX_TOTAL_PHOTOS:
+                raise PanelError('Toplam fotoğraf sınırına (%d) ulaşıldı; kullanmadığınız fotoğrafları silin.' % MAX_TOTAL_PHOTOS, 409)
+            f = 'p%d-%s' % (pid, secrets.token_hex(4))
+            try:
+                self._write_img(f + '.jpg', full)
+                self._write_img(f + '-t.jpg', thumb)
+                proj['photos'].append({'f': f, 'w': w, 'h': h})
+                self._save_projects(doc)
+            except BaseException:
+                self._remove_photo_files([{'f': f}])
+                raise
+            n = len(proj['photos'])
+        self.audit(who, 'proje-foto', '%d %s (%dx%d → %dx%d)' % (pid, f, src[0], src[1], w, h), ip)
+        return {'photo': {'f': f, 'w': w, 'h': h}, 'warning': warn, 'count': n}
+
+    def photo_delete(self, pid, f, who, ip=''):
+        pid = self._pid(pid)
+        with self.lock:
+            doc = copy.deepcopy(self.projects_doc())
+            proj = self._find_project(doc, pid)
+            gone = [ph for ph in proj['photos'] if ph['f'] == f]
+            if not gone:
+                raise PanelError('Fotoğraf bulunamadı.', 404)
+            proj['photos'] = [ph for ph in proj['photos'] if ph['f'] != f]
+            self._save_projects(doc)
+            self._remove_photo_files(gone)
+        self.audit(who, 'proje-foto-sil', '%d %s' % (pid, f), ip)
+        return {'count': len(proj['photos'])}
+
+    def photos_reorder(self, pid, order, who, ip=''):
+        """Fotoğraf sırası; ilk fotoğraf projenin kapağıdır."""
+        pid = self._pid(pid)
+        with self.lock:
+            doc = copy.deepcopy(self.projects_doc())
+            proj = self._find_project(doc, pid)
+            fs = [ph['f'] for ph in proj['photos']]
+            if not isinstance(order, list) or not all(isinstance(x, str) for x in order) or sorted(order) != sorted(fs) or len(set(order)) != len(order):
+                raise PanelError('Sıralama geçersiz; sayfayı yenileyip tekrar deneyin.', 409)
+            by = {ph['f']: ph for ph in proj['photos']}
+            proj['photos'] = [by[x] for x in order]
+            self._save_projects(doc)
+        self.audit(who, 'proje-foto-sıra', '%d' % pid, ip)
+
+    def photo_path(self, f, thumb=False):
+        if not isinstance(f, str) or not PROJECT_PHOTO_RE.match(f):
+            raise PanelError('Fotoğraf bulunamadı.', 404)
+        if not any(ph['f'] == f for it in self.projects_doc().get('items') or [] for ph in it.get('photos') or []):
+            raise PanelError('Fotoğraf bulunamadı.', 404)
+        p = os.path.join(self.imgdir, f + ('-t' if thumb else '') + '.jpg')
+        if not os.path.isfile(p):
+            raise PanelError('Fotoğraf bulunamadı.', 404)
+        return p
 
     def draft_published(self):
         """Taslak, şu an yayındaki sürümle birebir aynı mı (yayınlanmamış değişiklik yok mu)?"""
@@ -694,13 +1005,6 @@ class Store:
             return p['title'] if p else slug
         if name.startswith('hero-'):
             return 'Ana sayfa kaydırıcısı — ' + title(name[5:]), 'Ana sayfanın üstündeki büyük görsel'
-        m = PROJECT_SLOT.match(name)
-        if m:
-            n, k = int(m.group(1)), int(m.group(2))
-            items = (tr.get('PROJECTS') or {}).get('items') or []
-            ttl = items[n - 1] if 0 < n <= len(items) else 'Proje %d' % n
-            return ('Proje %d — %s — %s' % (n, ttl, 'büyük fotoğraf' if k == 1 else 'küçük fotoğraf %d' % (k - 1)),
-                    'Projeler sayfasındaki fotoğraf')
         for suf, lab in (('-acik', 'açık konum'), ('-kapali', 'kapalı konum')):
             if name.endswith(suf):
                 return title(name[:-len(suf)]) + ' — ' + lab, 'Ürün sayfasındaki durum görseli'
@@ -716,8 +1020,7 @@ class Store:
             lab, hint = self._slot_label(n, tr)
             w, h = self.slot_size[n]
             out.append({'name': n, 'label': lab, 'hint': hint, 'w': w, 'h': h, 'custom': n in vers,
-                        'real': n in real, 'v': vers.get(n) or 'o', 'hero': n.startswith('hero-'),
-                        'photo': bool(PROJECT_SLOT.match(n))})
+                        'real': n in real, 'v': vers.get(n) or 'o', 'hero': n.startswith('hero-')})
         out.sort(key=lambda x: _slot_order(x))
         return {'items': out, 'hide_all': bool(im.get('hide_tags_all'))}
 
@@ -800,6 +1103,10 @@ class Store:
                 h.update(f.read())
         with open(self.sfile, 'rb') as f:
             h.update(f.read())
+        if os.path.isfile(self.pfile):               # dosya yokken özet, proje özelliğinden önceki yayınlarınkiyle aynıdır
+            h.update(b'\0projeler\0')
+            with open(self.pfile, 'rb') as f:
+                h.update(f.read())
         return h.hexdigest()[:16]
 
     # ------------------------------------------------------------------ derleme
@@ -807,11 +1114,14 @@ class Store:
         os.makedirs(dst)
         shutil.copytree(self.cdir, os.path.join(dst, 'content'))
         shutil.copy(self.sfile, os.path.join(dst, 'settings.json'))
+        if os.path.isfile(self.pfile):
+            shutil.copy(self.pfile, os.path.join(dst, 'projects.json'))
 
     def _run_build(self, snap, out, site_url):
         env = {'PATH': os.environ.get('PATH', '/usr/local/bin:/usr/bin:/bin'), 'CONTENT_DIR': os.path.join(snap, 'content'),
                'SETTINGS_FILE': os.path.join(snap, 'settings.json'), 'IMG_DIR': self.imgdir, 'OUT_DIR': out,
-               'SITE_URL': site_url, 'PYTHONIOENCODING': 'utf-8', 'LC_ALL': 'C.UTF-8', 'PYTHONHASHSEED': '0'}
+               'SITE_URL': site_url, 'PYTHONIOENCODING': 'utf-8', 'LC_ALL': 'C.UTF-8', 'PYTHONHASHSEED': '0',
+               'PROJECTS_FILE': os.path.join(snap, 'projects.json')}          # yoksa proje sayfası üretilmez
         self._exec_build(env)
 
     def _exec_build(self, env):
@@ -827,16 +1137,37 @@ class Store:
         env = {'PATH': os.environ.get('PATH', '/usr/local/bin:/usr/bin:/bin'),
                'CONTENT_DIR': os.path.join(self.seed, 'content'), 'SETTINGS_FILE': os.path.join(self.seed, 'settings.json'),
                'IMG_DIR': os.path.join(self.seed, 'img'), 'OUT_DIR': out, 'SITE_URL': self.public_url,
+               'PROJECTS_FILE': os.path.join(self.seed, 'projects', 'projects.json'),
+               'EXTRA_IMG_DIR': os.path.join(self.seed, 'projects', 'img'),
                'PYTHONIOENCODING': 'utf-8', 'LC_ALL': 'C.UTF-8', 'PYTHONHASHSEED': '0'}
         self._exec_build(env)
 
-    def validate_build(self, out, public=True):
+    @staticmethod
+    def _project_ids(doc):
+        """Yayınlanacak (Türkçe başlığı ve en az bir fotoğrafı olan) projelerin kimlikleri; üretici de aynı kuralı uygular."""
+        ids = []
+        for it in (doc or {}).get('items') or []:
+            if it.get('photos') and ((it.get('title') or {}).get('tr') or '').strip():
+                ids.append(int(it['id']))
+        return ids
+
+    def _snapshot_project_ids(self, snap):
+        try:
+            return self._project_ids(read_json(os.path.join(snap, 'projects.json')))
+        except (OSError, ValueError):
+            return []
+
+    def expected_pages(self, project_ids):
+        px = ['' if l == 'tr' else l + '-' for l in LANGS]
+        return sorted(list(self.expected['pages']) + ['%sproje-%d.html' % (p, i) for p in px for i in project_ids])
+
+    def validate_build(self, out, public=True, project_ids=()):
         problems = []
         try:
             files = sorted(f for f in os.listdir(out) if f.endswith('.html'))
         except OSError:
             return ['Derleme klasörü okunamadı.']
-        exp = self.expected['pages']
+        exp = self.expected_pages(project_ids)
         if files != exp:
             miss, extra = sorted(set(exp) - set(files)), sorted(set(files) - set(exp))
             problems.append('Sayfa listesi beklenenden farklı (eksik: %s; fazla: %s).' % (miss[:3], extra[:3]))
@@ -876,7 +1207,7 @@ class Store:
             try:
                 root = ET.parse(os.path.join(out, 'sitemap.xml')).getroot()
                 locs = [e.text for e in root.iter() if e.tag.endswith('}loc')]
-                if len(locs) != self.expected['sitemap_urls'] or not all(u.startswith(self.public_url + '/') for u in locs):
+                if len(locs) != self.expected['sitemap_urls'] + len(LANGS) * len(project_ids) or not all(u.startswith(self.public_url + '/') for u in locs):
                     problems.append('sitemap.xml beklenenden farklı (%d adres).' % len(locs))
                 with open(os.path.join(out, 'robots.txt'), encoding='utf-8') as fh:
                     if 'Sitemap: %s/sitemap.xml' % self.public_url not in fh.read():
@@ -938,7 +1269,7 @@ class Store:
                 shutil.copy(self.mfile, os.path.join(snap, 'meta.json'))
             out = os.path.join(self.site, 'releases', '.build-' + rid)
             self._run_build(snap, out, self.public_url)
-            problems = self.validate_build(out, public=True)
+            problems = self.validate_build(out, public=True, project_ids=self._snapshot_project_ids(snap))
             if problems:
                 log('yayın doğrulaması başarısız:', problems[:5])
                 raise PanelError('Derleme doğrulaması başarısız; yayın yapılmadı.', 500, problems=problems[:8])
@@ -997,6 +1328,10 @@ class Store:
                 for l in LANGS:
                     write_atomic(os.path.join(self.cdir, l + '.json'), open(os.path.join(sdir, 'content', l + '.json'), 'rb').read())
                 write_atomic(self.sfile, open(os.path.join(sdir, 'settings.json'), 'rb').read())
+                if os.path.isfile(os.path.join(sdir, 'projects.json')):
+                    write_atomic(self.pfile, open(os.path.join(sdir, 'projects.json'), 'rb').read())
+                elif os.path.isfile(self.pfile):          # proje özelliğinden önceki sürüm: taslak projeleri geçişle yeniden kurulur
+                    os.unlink(self.pfile)
                 if os.path.isfile(os.path.join(sdir, 'meta.json')):
                     m = read_json(os.path.join(sdir, 'meta.json'))
                     m['rev'] = int(self.meta().get('rev', 0)) + 1
@@ -1006,6 +1341,8 @@ class Store:
                 os.replace(self.imgdir, old)
                 os.replace(tmpimg, self.imgdir)
                 shutil.rmtree(old, ignore_errors=True)
+                self._cache.clear()
+                self._prune_missing_project_photos()     # o sürümün yayınında bulunmayan fotoğraf kayıtları (nadir) ayıklanır
                 self.migrate()                  # eski sürümde bulunmayan yeni alanlar taslağa tekrar eklenir (düzenleme bozulmasın)
             # 2) yayını o sürüme çevir (yeniden derleme gerekmez)
             self._switch_current(rid)
@@ -1028,7 +1365,7 @@ class Store:
             out = os.path.join(self.data, 'previews', pid)
             os.makedirs(os.path.dirname(out), exist_ok=True)
             self._run_build(snap, out, '')
-            problems = self.validate_build(out, public=False)
+            problems = self.validate_build(out, public=False, project_ids=self._snapshot_project_ids(snap))
             if problems:
                 shutil.rmtree(out, ignore_errors=True)
                 raise PanelError('Önizleme derlemesinde sorun var.', 500, problems=problems[:8])
@@ -1064,6 +1401,13 @@ class Store:
                 z.write(os.path.join(self.cdir, l + '.json'), 'icerik/%s.json' % l)
             z.write(self.sfile, 'ayarlar.json')
             z.write(self.mfile, 'ceviri-durumu.json')
+            if os.path.isfile(self.pfile):
+                z.write(self.pfile, 'projeler.json')
+                for it in self.projects_doc().get('items') or []:
+                    for ph in it.get('photos') or []:
+                        pp = os.path.join(self.imgdir, ph['f'] + '.jpg')
+                        if os.path.isfile(pp):
+                            z.write(pp, 'projeler/%s.jpg' % ph['f'])
             for n in sorted(vers):
                 p = os.path.join(self.imgdir, n + '.jpg')
                 if os.path.isfile(p):
@@ -1071,7 +1415,8 @@ class Store:
             z.writestr('BENI-OKU.txt', 'Çizgi Yapı site paneli yedeği\nOluşturulma: %s\n\n'
                        'icerik/ : her dil için metin dosyaları (tr.json asıl metindir)\n'
                        'ayarlar.json : telefon, adres, harita ve görsel ayarları\n'
-                       'gorseller/ : panelden yüklediğiniz görseller (yüklemediyseniz klasör boştur)\n' % now_iso())
+                       'gorseller/ : panelden yüklediğiniz görseller (yüklemediyseniz klasör boştur)\n'
+                       'projeler.json ve projeler/ : proje listesi (başlıklar, fotoğraf sırası) ve proje fotoğrafları\n' % now_iso())
         return buf.getvalue()
 
     # ------------------------------------------------------------------ açılış
@@ -1099,7 +1444,8 @@ class Store:
             shutil.rmtree(out)
             t0 = time.time()
             self.build_seed(out)
-            problems = self.validate_build(out, public=True)
+            seed_ids = self._project_ids(read_json(os.path.join(self.seed, 'projects', 'projects.json')))
+            problems = self.validate_build(out, public=True, project_ids=seed_ids)
             n = len([f for f in os.listdir(out) if f.endswith('.html')])
             if problems:
                 log('SELFTEST FAIL', problems[:5])
