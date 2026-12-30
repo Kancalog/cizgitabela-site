@@ -208,7 +208,7 @@ const TUR = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; char
 const dosyaOku = (yol, f) => { const b = fs.readFileSync(f); return [yol, { b, tur: TUR[path.extname(f)], etag: '"' + crypto.createHash('sha256').update(b).digest('hex').slice(0, 20) + '"' }]; };
 const klasor = (d, on) => fs.readdirSync(path.join(__dirname, d)).filter(f => TUR[path.extname(f)]).map(f => dosyaOku(on + f, path.join(__dirname, d, f)));
 const DOSYA = new Map([...klasor('public', '/'), ...klasor('teklif/img', '/teklif/img/'), dosyaOku('/teklif', path.join(__dirname, 'teklif', 'index.html')),
-  dosyaOku('/teklif/aydinlatma', path.join(__dirname, 'teklif', 'aydinlatma.html')), dosyaOku('/teklif/branslar.js', path.join(__dirname, 'public', 'branslar.js'))]);
+  dosyaOku('/teklif/aydinlatma', path.join(__dirname, 'teklif', 'aydinlatma.html')), dosyaOku('/teklif/olcum.js', path.join(__dirname, 'teklif', 'olcum.js')), dosyaOku('/teklif/branslar.js', path.join(__dirname, 'public', 'branslar.js'))]);
 const SEC_HEADERS = {
   'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'DENY', 'Referrer-Policy': 'same-origin', 'X-Robots-Tag': 'noindex, nofollow',
   'Strict-Transport-Security': 'max-age=15552000',
@@ -220,6 +220,10 @@ async function handle(req, res) {
   const url = new URL(req.url, 'http://x');
   const p = url.pathname, m = req.method;
 
+  // Meta pikseli yalnızca reklam formunda izinlidir; müşteri takibinde dış betik çalışmaz.
+  if (p === '/teklif' || p === '/teklif/') res.setHeader('Content-Security-Policy', SEC_HEADERS['Content-Security-Policy']
+    .replace("script-src 'self'", "script-src 'self' https://connect.facebook.net").replace("connect-src 'self'", "connect-src 'self' https://www.facebook.com https://connect.facebook.net").replace("img-src 'self'", "img-src 'self' https://www.facebook.com"));
+  if (p.startsWith('/teklif')) res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
   const f = (m === 'GET' || m === 'HEAD') && DOSYA.get(p === '/' ? '/index.html' : p === '/teklif/' ? '/teklif' : p);
   if (f) {
     const h = { 'Content-Type': f.tur, 'Cache-Control': p.startsWith('/teklif/img/') ? 'public, max-age=86400' : 'no-cache', ETag: f.etag };
