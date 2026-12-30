@@ -122,7 +122,7 @@ function kaydet(id, d, kim) {
   return { _v: v, sira };
 }
 /* ---------- reklam formu (/teklif): girişsiz, yalnızca yeni talep ekler ---------- */
-const { BR, HARF } = new Function(fs.readFileSync(path.join(__dirname, 'public', 'branslar.js'), 'utf8') + ';return {BR, HARF:"ABCDEFGHJKLMNPRSTUVYZ"}')();
+const { BR, CAMRENK, RAL, bas, ayikla, HARF } = new Function(fs.readFileSync(path.join(__dirname, 'public', 'branslar.js'), 'utf8') + ';return {BR, CAMRENK, RAL, bas, ayikla, HARF:"ABCDEFGHJKLMNPRSTUVYZ"}')();
 const formSayac = new Map(); let gunSayac = { g: '', n: 0 };
 function talepEkle(b, ip) {
   if (str(b.site, 10)) return { sira: 0 };                       // bot tuzağı: görünmeyen alan doldurulmuş
@@ -138,14 +138,17 @@ function talepEkle(b, ip) {
   if (k.length >= 6 || gunSayac.n >= 200) fail(429, 'Çok fazla deneme yapıldı. Lütfen 0541 264 35 50 numarasını arayın.');
   const brans = Object.hasOwn(BR, String(b.brans)) ? String(b.brans) : '', br = BR[brans];
   const sy = (v, ust) => { const n = Math.round(Number(v)); return n > 0 && n <= ust ? String(n) : ''; };
-  const olculer = (Array.isArray(b.olculer) ? b.olculer : []).slice(0, 6).map(o => ({ en: sy(o?.en, 20000), boy: sy(o?.boy, 20000), yuk: '', adet: sy(o?.adet, 999) || '1' })).filter(o => o.en && o.boy);
-  const gr = br && br.s.find(z => z[0] === b.soru && Array.isArray(z[1])), sec = gr && gr[1].includes(b.cevap) ? { [gr[0]]: b.cevap } : {};
-  const camRenk = !br || !br.r ? [] : b.renk === 'Kararsızım' ? ['Düz cam', 'Renkli cam'] : ['Düz cam', 'Renkli cam'].includes(b.renk) ? [b.renk] : [];
+  const olculer = (Array.isArray(b.olculer) ? b.olculer : []).slice(0, 6).map(o => ({ en: sy(o?.en, 20000), boy: sy(o?.boy, 20000), yuk: br && br.o === 'cati' ? sy(o?.yuk, 3000) : '', adet: sy(o?.adet, 999) || '1' })).filter(o => o.en && o.boy);
+  // Yalnızca branşın kendi seçenekleri kabul edilir; ayikla() listede olmayan ve o seçimde geçersiz kalan değerleri siler.
+  const gelen = b.sec && typeof b.sec === 'object' ? b.sec : {}, sec = {};
+  for (const [g, , cok] of br ? br.s : []) if (Object.hasOwn(gelen, g)) { const v = [].concat(gelen[g]).filter(z => typeof z === 'string').slice(0, 10); if (v.length) sec[g] = cok ? [...new Set(v)] : v[0]; }
+  if (br) ayikla({ brans, sec });
+  const camRenk = br && br.r && Array.isArray(b.camRenk) ? CAMRENK.filter(z => b.camRenk.includes(z)) : [], renk = br && RAL.includes(b.renk) ? b.renk : '';
   const ayar = JSON.parse(setting('ayar') || '{}'), kid = 'f' + id.slice(-10), kod = {};
   (camRenk.length ? camRenk : ['Fiyat']).forEach((l, i) => { kod[kid + '|' + l] = HARF[i]; });
   const kaynak = [{ facebook: 'Facebook', fb: 'Facebook', instagram: 'Instagram', ig: 'Instagram', google: 'Google' }[str(b.kaynak, 30).toLowerCase()] || str(b.kaynak, 30), str(b.kampanya, 60)].filter(Boolean).join(', ');
   const r = kaydet(id, { id, sira: 0, acildi: simdi, asama: simdi, durum: 'yeni', ad, tel, yer: str(b.yer, 80), kdv: ayar.kdv || '', pesin: ayar.pesin ?? '50', termin: ayar.termin ?? '7', kod, form: 1, kaynak,
-    kalemler: [{ id: kid, brans, sec, camRenk, renk: '', notu: str(b.notu, 400).replace(/\s+/g, ' '), olculer: olculer.length ? olculer : [{ en: '', boy: '', yuk: '', adet: '1' }], fiyat: {} }] }, 'Form');
+    kalemler: [{ id: kid, brans, sec, camRenk, renk, notu: str(b.notu, 400).replace(/\s+/g, ' '), olculer: olculer.length ? olculer : [{ en: '', boy: '', yuk: '', adet: '1' }], fiyat: {} }] }, 'Form');
   k.push(simdi); formSayac.set(ip, k); gunSayac.n++;
   bildir().catch(() => {});
   return { sira: r.sira };
