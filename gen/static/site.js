@@ -222,6 +222,66 @@
     });
   });
 
+  /* proje galerisi: fotoğrafa tıklayınca büyütme penceresi (<dialog>). JS ya da <dialog> desteği yoksa bağlantı görseli doğrudan açar */
+  var lbTpl = d.getElementById('lb-tpl');
+  if (lbTpl && lbTpl.content && typeof w.HTMLDialogElement === 'function') {
+    var dlg = lbTpl.content.firstElementChild.cloneNode(true);
+    d.body.appendChild(dlg);
+    var lbImg = dlg.querySelector('img'), lbT = dlg.querySelector('[data-lb-t]'), lbC = dlg.querySelector('[data-lb-c]');
+    var shots = [], cur = 0, rtl = d.documentElement.dir === 'rtl';
+    /* görsel, pencereye sığar; kaynak çözünürlüğü düşük olduğundan en fazla 1,5 kat büyütülür */
+    var fitImg = function () {
+      var a = shots[cur]; if (!a) return;
+      var iw = +a.getAttribute('data-w'), ih = +a.getAttribute('data-h');
+      var s = Math.min(w.innerWidth * 0.94 / iw, w.innerHeight * (w.innerWidth < 640 ? 0.66 : 0.78) / ih, 1.5);
+      lbImg.style.width = Math.round(iw * s) + 'px'; lbImg.style.height = Math.round(ih * s) + 'px';
+    };
+    lbImg.addEventListener('load', fitImg);
+    var show = function (k) {
+      cur = (k + shots.length) % shots.length;
+      var a = shots[cur], im = a.querySelector('img'), url = a.getAttribute('href');
+      if (lbImg.getAttribute('src') !== url) lbImg.src = url;
+      lbImg.alt = im ? im.alt : '';
+      lbC.textContent = (cur + 1) + ' / ' + shots.length;
+      fitImg();
+      [1, -1].forEach(function (o) { new Image().src = shots[(cur + o + shots.length) % shots.length].getAttribute('href'); });
+    };
+    d.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[data-lb]');
+      if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var gal = a.closest('[data-gal]');
+      if (!gal) return;
+      e.preventDefault();
+      shots = [].slice.call(gal.querySelectorAll('a[data-lb]'));
+      lbT.textContent = gal.getAttribute('data-t') || '';
+      dlg.setAttribute('aria-label', lbT.textContent);
+      show(shots.indexOf(a));
+      d.documentElement.classList.add('lb-open');
+      dlg.showModal();
+    });
+    dlg.addEventListener('close', function () { d.documentElement.classList.remove('lb-open'); });
+    dlg.addEventListener('click', function (e) {
+      var t = e.target;
+      if (t === dlg || t.closest('[data-lb-x]')) dlg.close();
+      else if (t.closest('[data-lb-p]')) show(cur - 1);
+      else if (t.closest('[data-lb-n]')) show(cur + 1);
+    });
+    /* oklar yazı yönüne göre: sağdan sola dillerde sol ok "sonraki"dir */
+    dlg.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault(); show(cur + ((e.key === 'ArrowRight') !== rtl ? 1 : -1));
+    });
+    var px = null, py = 0;
+    dlg.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') { px = e.clientX; py = e.clientY; } });
+    dlg.addEventListener('pointercancel', function () { px = null; });
+    dlg.addEventListener('pointerup', function (e) {
+      if (px === null) return;
+      var dx = e.clientX - px, dy = e.clientY - py; px = null;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) show(cur + ((dx < 0) !== rtl ? 1 : -1));
+    });
+    w.addEventListener('resize', function () { if (dlg.open) fitImg(); });
+  }
+
   /* yazdır */
   d.querySelectorAll('[data-print]').forEach(function (b) { b.addEventListener('click', function () { w.print(); }); });
 

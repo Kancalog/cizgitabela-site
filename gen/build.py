@@ -727,19 +727,81 @@ def page_about():
     shell(href('kurumsal'), A['title'], A['desc'], body, 'about')
 
 
+def jpeg_size(path):
+    """JPEG başlığından (genişlik, yükseklik); dosya okunamazsa ya da JPEG değilse None. (Pillow gerekmez.)"""
+    try:
+        with open(path, 'rb') as f:
+            if f.read(2) != b'\xff\xd8':
+                return None
+            while True:
+                b = f.read(1)
+                while b and b != b'\xff':
+                    b = f.read(1)
+                while b == b'\xff':
+                    b = f.read(1)
+                if not b:
+                    return None
+                m = b[0]
+                if m == 0x01 or 0xD0 <= m <= 0xD8:             # uzunluk taşımayan işaretler
+                    continue
+                n = int.from_bytes(f.read(2), 'big')
+                if 0xC0 <= m <= 0xCF and m not in (0xC4, 0xC8, 0xCC):    # SOFn: duyarlık, yükseklik, genişlik
+                    seg = f.read(5)
+                    return int.from_bytes(seg[3:5], 'big'), int.from_bytes(seg[1:3], 'big')
+                f.seek(n - 2, 1)
+    except (OSError, IndexError):
+        return None
+
+
+PJ_SHOTS = 4                       # her projede 1 büyük + 3 küçük fotoğraf (görsel adları: proje-<proje>-<sıra>)
+PJ_FALLBACK = {1: (900, 1200), 2: (480, 480)}
+
+
+def project_block(n, title):
+    """Tek proje bölümü: sıra numarası, başlık ve fotoğraf mozaiği. Fotoğrafı olmayan proje gösterilmez."""
+    shots = []
+    for k in range(1, PJ_SHOTS + 1):
+        name = 'proje-%d-%d' % (n, k)
+        fp = os.path.join(IMG_DIR, name + '.jpg')
+        if os.path.isfile(fp):
+            shots.append((name, jpeg_size(fp) or PJ_FALLBACK[min(k, 2)]))
+    if not shots:
+        return ''
+    wide = shots[0][1][0] > shots[0][1][1]                       # geniş (2:1) ana fotoğraf: küçükler altta sıralanır
+    links = []
+    for j, (name, (w, h)) in enumerate(shots, 1):
+        first = (n == 1 and j == 1)
+        links.append(
+            '<a class="%s" href="%s" data-lb data-w="%d" data-h="%d"><img src="%s" width="%d" height="%d" alt="%s"%s decoding="async"></a>' % (
+                'pj-main' if j == 1 else 'pj-th', e(img_url(name)), w, h, e(img_url(name)), w, h, e('%s (%d/%d)' % (title, j, len(shots))),
+                ' fetchpriority="high"' if first else ' loading="lazy"'))
+    return (
+        '<section class="sec pj-sec%s" id="proje-%d" aria-labelledby="pj-h%d"><div class="wrap">'
+        '<article class="pj %s%s rv"><header class="pj-h"><span class="pj-n" aria-hidden="true">%02d</span><h2 id="pj-h%d">%s</h2></header>'
+        '<div class="pj-grid" data-gal data-t="%s">%s</div></article></div></section>'
+    ) % (' alt' if n % 2 == 0 else '', n, n, 'pj-wide' if wide else 'pj-tall', ' flip' if n % 2 == 0 else '', n, n, e(title), e(title), ''.join(links))
+
+
+def lightbox_template():
+    """Fotoğraf büyütme penceresi şablonu (site.js kopyalayıp <dialog> olarak açar; JS yoksa bağlantılar görseli doğrudan açar)."""
+    return (
+        '<template id="lb-tpl"><dialog class="lb" aria-label="">'
+        '<button type="button" class="lb-b lb-x" data-lb-x aria-label="%s">%s</button>'
+        '<button type="button" class="lb-b lb-p" data-lb-p aria-label="%s">%s</button>'
+        '<button type="button" class="lb-b lb-n" data-lb-n aria-label="%s">%s</button>'
+        '<figure><img alt=""><figcaption><b data-lb-t></b><span data-lb-c></span></figcaption></figure></dialog></template>'
+    ) % (e(UI['close']), ic('x'), e(UI['prev']), ic('arrow-l'), e(UI['next']), ic('arrow'))
+
+
 def page_projects():
     P = C.PROJECTS
-    helps = '<ul class="prin">' + ''.join(
-        '<li class="rv"><b>%02d</b><h3>%s</h3><p>%s</p></li>' % (i, e(t), e(d)) for i, (t, d) in enumerate(P['help_items'], 1)) + '</ul>'
+    blocks = ''.join(project_block(n, t) for n, t in enumerate(P['items'], 1))
     body = (
-        '<section class="phead"><div class="wrap">%s<h1>%s</h1><p class="lead">%s</p></div></section>'
-        '<section class="sec"><div class="wrap"><div class="empty rv"><span class="ei">%s</span><h2>%s</h2><p>%s</p>'
-        '<a class="btn btn-ink" href="%s">%s</a></div></div></section>'
-        '<section class="sec alt"><div class="wrap">%s%s</div></section>'
-    ) % (crumb([(UI['breadcrumb_home'], href('index')), (P['h1'], None)]), e(P['h1']), e(P['lead']),
-         ic('camera'), e(P['empty_h']), e(P['empty_p']), href('urunler'), e(UI['view_all_products']),
-         sec_head(UI['process_kicker'], P['help_h']), helps) + cta_band()
-    shell(href('projeler'), P['title'], P['desc'], body, 'projects')
+        '<section class="phead"><div class="wrap">%s<h1>%s</h1><p class="lead">%s</p></div></section>%s'
+        '<section class="sec pj-end"><div class="wrap"><p class="pnote">%s</p></div></section>'
+    ) % (crumb([(UI['breadcrumb_home'], href('index')), (P['h1'], None)]), e(P['h1']), e(P['intro']), blocks, e(P['note']))
+    body += cta_band() + (lightbox_template() if blocks else '')
+    shell(href('projeler'), P['title'], P['meta'], body, 'projects')
 
 
 def page_docs():

@@ -378,7 +378,7 @@
       if (S.nav !== tok) return;
       clear(root);
       root.appendChild(h('h1', { text: 'Görseller' }));
-      root.appendChild(h('p', { class: 'lead', text: 'Sitedeki görseller temsilidir. Kendi fotoğraflarınızı yükleyerek değiştirebilirsiniz; görsel alanın oranına göre kırpılır, istediğiniz bölgeyi odak olarak seçebilirsiniz. Yüklediğiniz görsel «Yayınla» deyince sitede görünür.' }));
+      root.appendChild(h('p', { class: 'lead', text: 'Ürün ve ana sayfa görselleri temsilidir; «Proje» görselleri ise Projeler sayfasındaki gerçek fotoğraflardır. Kendi fotoğraflarınızı yükleyerek değiştirebilirsiniz; görsel alanın oranına göre kırpılır, istediğiniz bölgeyi odak olarak seçebilirsiniz. Yüklediğiniz görsel «Yayınla» deyince sitede görünür.' }));
       var hide = h('input', { type: 'checkbox', id: 'hideAll', checked: d.hide_all ? true : null });
       hide.checked = !!d.hide_all;
       hide.addEventListener('change', function () {
@@ -411,7 +411,7 @@
     return h('div', { class: 'ic' },
       h('div', { class: 'pic' + (it.hero ? ' hero' : '') }, img, it.custom ? h('span', { class: 'badge ok', text: 'Sizin yüklediğiniz' }) : null),
       h('div', { class: 'bd' }, h('h3', { text: it.label }), h('div', { class: 'sub', text: it.hint + ' · ' + it.w + '×' + it.h + ' px' }),
-        h('label', { class: 'chk', for: fid + 'r' }, real, h('span', { text: 'Gerçek fotoğraf (bu görselde «Temsili görsel» etiketi görünmesin)' })),
+        it.photo ? null : h('label', { class: 'chk', for: fid + 'r' }, real, h('span', { text: 'Gerçek fotoğraf (bu görselde «Temsili görsel» etiketi görünmesin)' })),
         file, acts));
   }
 

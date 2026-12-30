@@ -26,6 +26,19 @@ RELEASE_RE = re.compile(r'^\d{8}-\d{6}-[0-9a-f]{4}$')
 PREVIEW_RE = re.compile(r'^[0-9a-f]{10}$')
 # Her yeni sürümde, yayınlanmamış değişiklik yoksa otomatik yapılan «Sistem» yayınının geçmişte görünen açıklaması
 UPDATE_NOTE = 'Site yeni sürüme geçirildi (otomatik güncelleme)'
+PROJECT_SLOT = re.compile(r'^proje-(\d+)-(\d+)$')         # Projeler sayfasındaki fotoğraf alanları (gerçek fotoğraf; «Temsili görsel» etiketi yok)
+
+
+def _slot_order(x):
+    """Görsel listesi sırası: önce ana sayfa kaydırıcısı, sonra proje fotoğrafları (proje ve sıra numarasıyla), sonra ürünler."""
+    m = PROJECT_SLOT.match(x['name'])
+    if x['hero']:
+        return (0, 0, 0, x['label'])
+    if m:
+        return (1, int(m.group(1)), int(m.group(2)), '')
+    return (2, 0, 0, x['label'])
+
+
 MAPS_HOSTS = {'www.google.com', 'maps.google.com', 'google.com', 'www.google.com.tr', 'goo.gl', 'maps.app.goo.gl'}
 
 
@@ -306,6 +319,7 @@ class Store:
         Eklenen alan sayısını döndürür."""
         with self.lock:
             added_n, docs, th_new = 0, {}, False
+            added_n += self._add_missing_images()
             meta = copy.deepcopy(self.meta())
             th = meta.setdefault('th', {})
             for l in LANGS:
@@ -315,26 +329,32 @@ class Store:
                 if add_missing(doc, read_json(os.path.join(self.seed, 'content', l + '.json')), [], added):
                     docs[l] = doc
                     added_n += len(added)
-            # 3) Varsayılanı değişen Türkçe metinler: yalnızca sahibi hiç dokunmamışsa (hâlâ eski varsayılan) ve bir kez yükseltilir.
+            # 3) Varsayılanı değişen metinler: yalnızca sahibi hiç dokunmamışsa (hâlâ eski varsayılan) ve bir kez yükseltilir.
+            #    Kayıt iki biçimde olabilir: [eski, yeni] (yalnızca Türkçe; çeviriler geçerliliğini korur) ya da
+            #    {dil: [eski, yeni], ...} (her dil kendi eski metniyle karşılaştırılır; sahibin değiştirdiği dile dokunulmaz).
             done = meta.setdefault('upgraded', [])
-            for p, (old, new) in self.upgrades.items():
+            for p, spec in self.upgrades.items():
                 if p in done:
                     continue
                 done.append(p)
                 th_new = True
-                doc = docs.get('tr') or copy.deepcopy(self.doc('tr'))
+                only_tr = isinstance(spec, list)
+                per = {'tr': spec} if only_tr else spec
                 toks = labels.tokens(p)
-                if get_value(doc, toks) != old:
-                    continue
-                o = doc
-                for t in toks[:-1]:
-                    o = o[t]
-                o[toks[-1]] = new
-                docs['tr'] = doc
-                added_n += 1
-                for l in LANGS[1:]:                      # çeviriler geçerliliğini korur
-                    if th.get(l, {}).get(p) == h12(old):
-                        th[l][p] = h12(new)
+                changed = set()
+                for lang, (old, new) in per.items():
+                    doc = docs.get(lang) or copy.deepcopy(self.doc(lang))
+                    if get_value(doc, toks) != old:
+                        continue
+                    set_value(doc, toks, new)
+                    docs[lang] = doc
+                    changed.add(lang)
+                    added_n += 1
+                if 'tr' in changed:
+                    old_tr, new_tr = per['tr']
+                    for l in LANGS[1:]:                  # çeviriler geçerliliğini korur
+                        if th.get(l, {}).get(p) == h12(old_tr) and (only_tr or l in changed):
+                            th[l][p] = h12(new_tr)
             # 4) Sözcük düzeltmeleri (seed/text_fixes.json, ör. İngilizce metinde façade → facade): her düzeltme bir kez, ilgili dilin
             #    TÜM metinlerinde yalnızca belirtilen sözcük biçimlerini değiştirir; cümlenin geri kalanına dokunmaz, çeviri durumu
             #    (meta.th) değişmez. Uygulandı kaydı meta.json'dadır; yayın anlık görüntüsüyle birlikte saklandığı için eski bir
@@ -370,6 +390,21 @@ class Store:
                 write_atomic(self.mfile, dump_json(meta))
                 log('taslak yeni sürümün metinleriyle tamamlandı (%d alan)' % added_n)
             return added_n
+
+    def _add_missing_images(self):
+        """Yeni sürümle gelen görsel alanlarının (seed/img) tohum görselini taslağa kopyalar (ör. proje fotoğrafları).
+        Var olan görsellere (sahibin yüklediklerine dahil) dokunmaz; eski bir sürüme dönüldüğünde de eksikler tamamlanır."""
+        n = 0
+        os.makedirs(self.imgdir, exist_ok=True)
+        for name in self.slots:
+            dst = os.path.join(self.imgdir, name + '.jpg')
+            if not os.path.isfile(dst):
+                shutil.copy(os.path.join(self.seed, 'img', name + '.jpg'), os.path.join(self.imgdir, '.tmp-' + name))
+                os.replace(os.path.join(self.imgdir, '.tmp-' + name), dst)
+                n += 1
+        if n:
+            log('taslağa %d yeni görsel eklendi' % n)
+        return n
 
     def draft_published(self):
         """Taslak, şu an yayındaki sürümle birebir aynı mı (yayınlanmamış değişiklik yok mu)?"""
@@ -659,6 +694,13 @@ class Store:
             return p['title'] if p else slug
         if name.startswith('hero-'):
             return 'Ana sayfa kaydırıcısı — ' + title(name[5:]), 'Ana sayfanın üstündeki büyük görsel'
+        m = PROJECT_SLOT.match(name)
+        if m:
+            n, k = int(m.group(1)), int(m.group(2))
+            items = (tr.get('PROJECTS') or {}).get('items') or []
+            ttl = items[n - 1] if 0 < n <= len(items) else 'Proje %d' % n
+            return ('Proje %d — %s — %s' % (n, ttl, 'büyük fotoğraf' if k == 1 else 'küçük fotoğraf %d' % (k - 1)),
+                    'Projeler sayfasındaki fotoğraf')
         for suf, lab in (('-acik', 'açık konum'), ('-kapali', 'kapalı konum')):
             if name.endswith(suf):
                 return title(name[:-len(suf)]) + ' — ' + lab, 'Ürün sayfasındaki durum görseli'
@@ -674,8 +716,9 @@ class Store:
             lab, hint = self._slot_label(n, tr)
             w, h = self.slot_size[n]
             out.append({'name': n, 'label': lab, 'hint': hint, 'w': w, 'h': h, 'custom': n in vers,
-                        'real': n in real, 'v': vers.get(n) or 'o', 'hero': n.startswith('hero-')})
-        out.sort(key=lambda x: (not x['hero'], x['label']))
+                        'real': n in real, 'v': vers.get(n) or 'o', 'hero': n.startswith('hero-'),
+                        'photo': bool(PROJECT_SLOT.match(n))})
+        out.sort(key=lambda x: _slot_order(x))
         return {'items': out, 'hide_all': bool(im.get('hide_tags_all'))}
 
     def _check_slot(self, name):

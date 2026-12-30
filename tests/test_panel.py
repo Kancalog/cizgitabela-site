@@ -228,7 +228,7 @@ def test_menu_and_section(env):
     assert titles == ['Sayfalar', 'Ürünler', 'Rehber yazıları', 'Ortak metinler']
     ids = [i['id'] for m in j['menu'] for i in m['items']]
     assert len(ids) == 36 and 'urun-kis-bahcesi' in ids and 'ui-menu' in ids
-    assert sum(i['count'] for m in j['menu'] for i in m['items']) == 1015
+    assert sum(i['count'] for m in j['menu'] for i in m['items']) == 1013                 # 1015 − 11 eski Projeler alanı + 9 yeni (galeri) alan
     s = cli.get('/yonetim/api/bolum/urun-kis-bahcesi').get_json()
     flds = [f for g in s['groups'] for f in g['fields']]
     assert len(flds) == 36 and flds[0]['ptr'] == PTR_TITLE and flds[0]['v'].startswith('Kış Bahçesi')
@@ -474,7 +474,7 @@ def test_image_upload_and_reset(env):
     cli, tmp = env
     name = 'kis-bahcesi'
     lst = cli.get('/yonetim/api/gorseller').get_json()
-    assert len(lst['items']) == 25 and all(not i['custom'] for i in lst['items'])
+    assert len(lst['items']) == 45 and all(not i['custom'] for i in lst['items'])           # 25 ürün/ana sayfa + 20 proje fotoğrafı
     assert lst['items'][0]['hero'] is True and 'Ana sayfa kaydırıcısı' in lst['items'][0]['label']
     row = next(i for i in lst['items'] if i['name'] == name)
     assert (row['w'], row['h']) == (1200, 900) and 'Kış Bahçesi' in row['label']
@@ -1227,3 +1227,230 @@ def test_form_offers_glass_balcony_and_folding_door_separately(tmp_path):
         for (val, name), tr in zip(opts, ('Cam Balkon', 'Katlanır Kapı')):
             assert val == (tr if lang == 'tr' else '%s (%s)' % (name, tr)), lang
         assert 'Cam Balkon ve Katlanır Kapı Sistemleri"' not in ''.join(v + '"' for v, _ in opts)
+
+
+# ------------------------------------------------------------------------------------------------ proje galerisi
+PROJECT_SHOTS = [(n, k) for n in range(1, 6) for k in range(1, 5)]       # 5 proje × (1 büyük + 3 küçük fotoğraf)
+PROJ_NEW = ('meta', 'intro', 'items', 'note')                            # galeriyle gelen PROJECTS alanları
+PROJ_OLD = ('desc', 'lead', 'empty_h', 'empty_p', 'help_h', 'help_items')
+
+
+def seed_doc(lang):
+    return json.load(open(os.path.join(ROOT, 'seed', 'content', lang + '.json'), encoding='utf-8'))
+
+
+def projects_html(cur, lang):
+    return read(str(cur / (('' if lang == 'tr' else lang + '-') + 'projeler.html')))
+
+
+def attrs(tag):
+    return dict(re.findall(r'([\w-]+)="([^"]*)"', tag))
+
+
+def jpeg_bytes(w, h, color):
+    b = io.BytesIO()
+    Image.new('RGB', (w, h), color).save(b, 'JPEG', quality=80)
+    return b.getvalue()
+
+
+def test_project_photo_slots_are_clean_web_images():
+    """20 proje fotoğrafı: boyutlar sabit (büyük 900×1200, ilk proje 1200×600, küçükler 480×480), hafif, üst veri yok."""
+    d = os.path.join(ROOT, 'seed', 'img')
+    for n, k in PROJECT_SHOTS:
+        p = os.path.join(d, 'proje-%d-%d.jpg' % (n, k))
+        assert os.path.isfile(p), p
+        im = Image.open(p)
+        want = (1200, 600) if (n, k) == (1, 1) else (900, 1200) if k == 1 else (480, 480)
+        assert im.format == 'JPEG' and im.mode == 'RGB' and im.size == want and not im.info.get('exif'), (p, im.size)
+        assert os.path.getsize(p) < 260 * 1024, p
+    assert sorted(f for f in os.listdir(d) if f.startswith('proje-')) == sorted('proje-%d-%d.jpg' % nk for nk in PROJECT_SHOTS)
+
+
+def test_projects_page_is_a_real_photo_gallery_in_every_language(tmp_path):
+    """Projeler sayfası 6 dilde gerçek fotoğraf galerisidir: 5 proje × 4 fotoğraf, doğru boyut ve alt metin, büyütme şablonu;
+    «yakında» içeriği kalkmıştır ve altbilgi notu sayfadaki gerçek fotoğraflarla çelişmez."""
+    import html as H
+    cli = Cli(make_app(tmp_path))
+    cur = tmp_path / 'site' / 'current'
+    for l in LANGS6:
+        seed = seed_doc(l)
+        P, UI = seed['PROJECTS'], seed['UI']
+        s = projects_html(cur, l)
+        assert not [k for k in PROJ_OLD if k in P] and all(k in P for k in PROJ_NEW), l
+        assert len(P['items']) == 5 and all(t.strip() for t in P['items']), l
+        assert s.count('<h1>') == 1 and '<h1>%s</h1>' % H.escape(P['h1']) in s, l
+        assert re.search(r'<html lang="%s"%s' % (l, ' dir="rtl"' if l == 'ar' else ''), s), l
+        assert H.escape(P['intro']) in s and H.escape(P['note']) in s and '{{' not in s, l
+        desc = H.unescape(re.search(r'<meta name="description" content="([^"]*)"', s).group(1))
+        assert desc and len(desc) <= 160 and '{{tel}}' not in desc, (l, len(desc))
+        assert H.escape(P['title']) in re.search(r'<title>(.*?)</title>', s).group(1), l
+        assert len(re.findall(r'<article class="pj ', s)) == 5 and s.count('data-lb ') == 20, l
+        main = s[s.index('<section class="phead">'):s.index('</main>')]
+        assert main.count('fetchpriority="high"') == 1 and main.count('loading="lazy"') == 19, l      # yalnızca ilk görsel öncelikli, kalanlar tembel
+        for n, title in enumerate(P['items'], 1):
+            blk = re.search(r'<section class="sec pj-sec[^"]*" id="proje-%d".*?</section>' % n, s, re.S).group(0)
+            assert '<h2 id="pj-h%d">%s</h2>' % (n, H.escape(title)) in blk and 'aria-hidden="true">%02d</span>' % n in blk, (l, n)
+            anchors = re.findall(r'<a class="pj-(?:main|th)"[^>]*>.*?</a>', blk, re.S)
+            assert [re.match(r'<a class="(pj-\w+)"', a).group(1) for a in anchors] == ['pj-main', 'pj-th', 'pj-th', 'pj-th'], (l, n)
+            for k, a in enumerate(anchors, 1):
+                at, it = attrs(re.match(r'<a [^>]*>', a).group(0)), attrs(re.search(r'<img [^>]*>', a).group(0))
+                name = 'proje-%d-%d' % (n, k)
+                assert at['href'] == it['src'] and at['href'].split('?')[0] == 'img/%s.jpg' % name, (l, name)
+                w, h = Image.open(cur / 'img' / (name + '.jpg')).size
+                assert (int(it['width']), int(it['height'])) == (w, h) == (int(at['data-w']), int(at['data-h'])), (l, name)
+                assert H.unescape(it['alt']) == '%s (%d/4)' % (title, k), (l, name)
+        tpl = re.search(r'<template id="lb-tpl">(.*?)</template>', s, re.S).group(1)
+        for key in ('close', 'prev', 'next'):
+            assert 'aria-label="%s"' % H.escape(UI[key]) in tpl, (l, key)
+        assert tpl.count('<dialog class="lb"') == 1 and 'data-lb-t' in tpl and 'data-lb-c' in tpl, l
+        assert 'class="tag"' not in s, l                                                        # gerçek fotoğrafta «Temsili görsel» etiketi yok
+        # altbilgi notu: eski «sitedeki tüm görseller temsilidir» cümlesi gerçek fotoğraflarla çelişirdi
+        assert H.escape(UI['footer_note']) in s and UI['footer_note'] != json.load(open(os.path.join(ROOT, 'seed', 'upgrades.json'), encoding='utf-8'))['/UI/footer_note'][l][0], l
+    assert '<template id="lb-tpl">' not in read(str(cur / 'index.html'))                       # büyütme şablonu yalnızca galeri sayfasında
+
+
+def test_panel_image_list_puts_project_photos_after_hero_with_clear_labels(env):
+    cli, tmp = env
+    items = cli.get('/yonetim/api/gorseller').get_json()['items']
+    names = [i['name'] for i in items]
+    heroes = [i for i in items if i['hero']]
+    assert len(items) == 45 and items[0]['hero'] is True and items[:len(heroes)] == heroes
+    h = len(heroes)
+    assert names[h:h + 20] == ['proje-%d-%d' % nk for nk in PROJECT_SHOTS]                # ana sayfa kaydırıcısından hemen sonra, proje ve sıra numarasıyla
+    by = {i['name']: i for i in items}
+    assert all(by[n]['photo'] for n in names[h:h + 20]) and not any(i['photo'] for i in items if not i['name'].startswith('proje-'))
+    assert not any(i['hero'] for i in items[h:])
+    assert by['proje-1-1']['label'].startswith('Proje 1 — Kapı, Pencere ve Cephe Sistemleri — büyük fotoğraf')
+    assert by['proje-3-4']['label'].startswith('Proje 3 — Pencereler ve Balkon Kapıları — küçük fotoğraf 3')
+    assert (by['proje-1-1']['w'], by['proje-1-1']['h']) == (1200, 600) and (by['proje-4-1']['w'], by['proje-4-1']['h']) == (900, 1200)
+    assert (by['proje-5-3']['w'], by['proje-5-3']['h']) == (480, 480)
+
+
+def test_project_texts_get_clear_panel_labels():
+    import labels
+    tr = seed_doc('tr')
+    assert labels.describe('/PROJECTS/note', tr)[2:] == ('Sayfalar', 'Sayfa metinleri', 'Fotoğrafların altındaki not')
+    assert labels.describe('/PROJECTS/items/4', tr)[2:] == ('Sayfalar', 'Proje başlıkları', 'Proje 5 başlığı')
+    assert labels.describe('/UI/close', tr)[2:] == ('Ortak metinler', 'Menü ve üst çubuk', 'Fotoğraf penceresi: kapat düğmesi')
+    assert labels.soft_limit('/PROJECTS/meta') == 160
+
+
+def test_schema_pointers_exist_in_every_language_seed():
+    """seed/schema.json (usage_scan çıktısı) güncel: her düzenlenebilir alan her dilin tohumunda var ve panelde etiketi var."""
+    import labels
+    from store import get_value
+    sc = json.load(open(os.path.join(ROOT, 'seed', 'schema.json'), encoding='utf-8'))
+    seeds = {l: seed_doc(l) for l in LANGS6}
+    assert len(sc['editable']) == len(set(sc['editable']))
+    for p in sc['editable']:
+        for l in LANGS6:
+            v = get_value(seeds[l], labels.tokens(p))
+            assert isinstance(v, str) and (v.strip() or p in sc['optional']), (l, p)
+        labels.describe(p, seeds['tr'])
+        assert p in sc['shared'] or sc['pages'][p]['n'] >= 1, p                                  # ya ortak metin ya da en az bir sayfada kullanılır
+    assert set(sc['pages']) | set(sc['shared']) == set(sc['editable'])
+    need = ['/PROJECTS/meta', '/PROJECTS/intro', '/PROJECTS/note', '/UI/close'] + ['/PROJECTS/items/%d' % i for i in range(5)]
+    assert all(p in sc['editable'] for p in need)
+    assert not [p for p in sc['editable'] if re.match(r'^/PROJECTS/(%s)' % '|'.join(PROJ_OLD), p)]
+    assert sc['pages']['/PROJECTS/note']['files'] == ['projeler.html']
+
+
+def test_every_upgrade_matches_the_seed_it_upgrades_to():
+    """Varsayılan metin değiştirilirken yükseltme kaydı da eklenmelidir: «yeni» metin tohumdaki güncel metindir, «eski» ondan farklıdır."""
+    import labels
+    from store import get_value
+    up = json.load(open(os.path.join(ROOT, 'seed', 'upgrades.json'), encoding='utf-8'))
+    seeds = {l: seed_doc(l) for l in LANGS6}
+    assert {'/ABOUT/paras/1', '/UI/footer_note'} <= set(up)
+    for p, spec in up.items():
+        per = {'tr': spec} if isinstance(spec, list) else spec
+        for l, (old, new) in per.items():
+            assert old != new and old.strip() and new.strip(), (p, l)
+            assert get_value(seeds[l], labels.tokens(p)) == new, (p, l)
+
+
+def test_gallery_reaches_an_existing_draft_without_touching_owner_photos(tmp_path):
+    """Galeriden önceki sürümle kurulmuş taslak: yeni sürümle proje fotoğrafları ve yeni PROJECTS alanları eklenir (sahibin yüklediği
+    fotoğraf ve metinler olduğu gibi kalır), bekleyen iş yoksa site kendiliğinden güncellenir; tekrar açılışta bir şey değişmez;
+    eski sürüme dönülünce eksikler yeniden tamamlanır."""
+    cli = Cli(make_app(tmp_path))
+    st = cli.store
+    draft = tmp_path / 'data' / 'draft'
+    seed_img = os.path.join(ROOT, 'seed', 'img')
+    # galeriden önceki taslağı taklit et: fotoğraflar yok (biri sahibin kendi yüklemesi), yeni alanlar yok, eski alan duruyor
+    for f in (draft / 'img').glob('proje-*.jpg'):
+        f.unlink()
+    custom = jpeg_bytes(900, 1200, (0, 90, 0))
+    (draft / 'img' / 'proje-2-1.jpg').write_bytes(custom)
+    for l in LANGS6:
+        p = draft / 'content' / (l + '.json')
+        d = json.load(open(p, encoding='utf-8'))
+        for k in PROJ_NEW:
+            d['PROJECTS'].pop(k)
+        d['PROJECTS']['lead'] = 'Eski giriş metni'
+        open(p, 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, indent=1) + '\n')
+    mp = draft / 'meta.json'
+    m = json.load(open(mp, encoding='utf-8'))
+    for thl in m['th'].values():
+        for k in [k for k in thl if re.match(r'^/PROJECTS/(meta|intro|items/\d|note)$', k)]:
+            del thl[k]
+    open(mp, 'w', encoding='utf-8').write(json.dumps(m, ensure_ascii=False, indent=1) + '\n')
+    st._cache.clear()
+    old_id = st.publish('test', 'galeri öncesi')['id']
+    assert read(str(tmp_path / 'site' / 'current' / 'projeler.html')).count('data-lb ') == 1          # yalnızca sahibin tek fotoğrafı
+    n_before = len(st.releases())
+    # yeni sürüm kodu ile yeniden başlat
+    st2 = make_app(tmp_path).extensions['panel']['store']
+    top = st2.releases()[0]
+    assert len(st2.releases()) == n_before + 1 and top['kind'] == 'guncelleme' and top['by'] == 'sistem' and top['current']
+    photos = sorted(f.name for f in (draft / 'img').glob('proje-*.jpg'))
+    assert photos == sorted('proje-%d-%d.jpg' % nk for nk in PROJECT_SHOTS)
+    assert (draft / 'img' / 'proje-2-1.jpg').read_bytes() == custom                                    # sahibin fotoğrafına dokunulmadı
+    for n, k in PROJECT_SHOTS:
+        if (n, k) != (2, 1):
+            assert (draft / 'img' / ('proje-%d-%d.jpg' % (n, k))).read_bytes() == open(os.path.join(seed_img, 'proje-%d-%d.jpg' % (n, k)), 'rb').read()
+    for l in LANGS6:
+        seed = seed_doc(l)['PROJECTS']
+        assert [st2.text(l, '/PROJECTS/items/%d' % i) for i in range(5)] == seed['items']
+        assert st2.text(l, '/PROJECTS/intro') == seed['intro'] and st2.text(l, '/PROJECTS/note') == seed['note']
+    live = read(str(tmp_path / 'site' / 'current' / 'projeler.html'))
+    assert live.count('data-lb ') == 20 and 'Eski giriş metni' not in live
+    assert st2.summary()['dirty'] is False and st2.summary()['stale'] == {l: 0 for l in LANGS6[1:]}
+    # ikinci açılışta yeni yayın ya da değişiklik olmaz
+    st3 = make_app(tmp_path).extensions['panel']['store']
+    assert st3.current_id() == top['id'] and len(st3.releases()) == n_before + 1 and st3.migrate() == 0
+    # fotoğrafsız eski sürüme dönülürse eksik fotoğraflar taslağa yeniden eklenir, sahibinki yine olduğu gibi kalır
+    st3.rollback(old_id, 'test')
+    assert sorted(f.name for f in (draft / 'img').glob('proje-*.jpg')) == photos
+    assert (draft / 'img' / 'proje-2-1.jpg').read_bytes() == custom
+    assert st3.text('tr', '/PROJECTS/items/0') == seed_doc('tr')['PROJECTS']['items'][0]
+
+
+def test_about_and_footer_upgrades_apply_per_language_only_to_untouched_texts(tmp_path):
+    """Dile özel yükseltme: her dil kendi eski varsayılanıyla karşılaştırılır; sahibin değiştirdiği dile dokunulmaz, o dil «çeviri
+    güncel değil» olarak işaretlenir; Türkçe yükselen dillerin çevirisi güncel sayılır; ikinci kez uygulanmaz."""
+    import labels
+    import store as storemod
+    st = storemod.Store(str(tmp_path / 'd'), str(tmp_path / 's'), ROOT, 'https://example.test')
+    st.ensure_seeded()
+    mine = {'/ABOUT/paras/1': {'de': 'Unser eigener Absatz.', 'ro': 'Paragraful nostru.'}, '/UI/footer_note': {'ru': 'Наша заметка.'}}
+    m = json.load(open(st.mfile, encoding='utf-8'))
+    for p in mine:
+        toks = labels.tokens(p)
+        for l in LANGS6:
+            f = os.path.join(st.cdir, l + '.json')
+            d = json.load(open(f, encoding='utf-8'))
+            storemod.set_value(d, toks, mine[p].get(l, st.upgrades[p][l][0]))                          # taslak: eski varsayılan ya da sahibin metni
+            json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False)
+            if l != 'tr':
+                m['th'][l][p] = storemod.h12(st.upgrades[p]['tr'][0])                                  # çeviri, eski Türkçe metne göre güncel
+    json.dump(m, open(st.mfile, 'w', encoding='utf-8'), ensure_ascii=False)
+    st._cache.clear()
+    assert st.migrate() == (6 - 2) + (6 - 1)
+    for p in mine:
+        for l in LANGS6:
+            want = mine[p].get(l, st.upgrades[p][l][1])
+            assert st.text(l, p) == want, (p, l)
+        for l in LANGS6[1:]:
+            assert (p in st.stale_set(l)) == (l in mine[p]), (p, l)                                    # yalnızca sahibin dokunduğu dil eskimiş görünür
+    assert st.migrate() == 0

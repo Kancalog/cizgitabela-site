@@ -110,7 +110,7 @@
   "footer_company": "About Us",
   "footer_contact": "Contact",
   "footer_copy": "© 2026 Çizgi Yapı",
-  "footer_note": "Images on this site are illustrative.",
+  "footer_note": "Images other than the project photos are illustrative.",
   "wa_label": "WhatsApp",
   "address_label": "Address",
   "phone_label": "Phone",
@@ -329,7 +329,7 @@
   "lead": "Çizgi Yapı is a newly established company based in Süleymanpaşa / Tekirdağ, providing site survey, pricing, manufacturing and installation of glass and aluminium systems for terraces, balconies, facades and office spaces.",
   "paras": [
    "Enclosing a space properly is more than fitting glass. Orientation, wind, snow, the supporting structure, intended use and budget must be considered together, and only then should the system that fits them be chosen. That is why every job starts with an on-site survey.",
-   "As a newly established company, we will complete our first projects with care and publish them on this site. Until then, all we do is put what we say in writing: the quote clearly states what we will do, which materials we will use and when we will deliver."
+   "As a newly established company, we share photos from our first projects on the Projects page. What matters to us is putting what we say in writing: the quote clearly states what we will do, which materials we will use and when we will deliver."
   ],
   "principles_h": "How do we work?",
   "principles": [
@@ -355,26 +355,17 @@
  },
  "PROJECTS": {
   "title": "Projects | Çizgi Yapı",
-  "desc": "Çizgi Yapı projects: completed work will be published on this page as it is finished.",
+  "meta": "Photos from Çizgi Yapı projects: door, window, facade, railing and shopfront installations. Free site survey: {{tel}}",
   "h1": "Projects",
-  "lead": "As a newly established company, we will publish our first projects here as we complete them.",
-  "empty_h": "Project photos coming soon",
-  "empty_p": "This page will only be filled with photos of work we have actually completed. The product images on this site are illustrative and are not presented as projects.",
-  "help_h": "What can you do in the meantime?",
-  "help_items": [
-   [
-    "Explore the systems",
-    "On the product pages you can find what each system is for, which options it comes with and what to watch out for."
-   ],
-   [
-    "Request a free site survey",
-    "We see your space on site and choose the right system together."
-   ],
-   [
-    "Read the guides",
-    "Glass balcony or winter garden? What is insulated glass? What to look for when choosing a pergola? We answered in short articles."
-   ]
-  ]
+  "intro": "Frames from our projects. Click a photo to enlarge it.",
+  "items": [
+   "Door, Window and Facade Systems",
+   "Aluminium Door and Window Systems",
+   "Windows and Balcony Doors",
+   "Stair and Balcony Railings",
+   "Aluminium Shopfront Systems"
+  ],
+  "note": "The photos on this page are from our own work. The product images elsewhere on this site are illustrative and are not presented as projects."
  },
  "DOCS": {
   "title": "Documents | Çizgi Yapı",

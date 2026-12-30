@@ -36,7 +36,8 @@ UI_MAP = {
     'menu': ('menu', 'Telefondaki menü düğmesinin adı'), 'skip': ('menu', 'Ekran okuyucular için "içeriğe geç" bağlantısı'),
     'nav_label': ('menu', 'Ana menünün erişilebilirlik adı'), 'lang_label': ('menu', 'Dil seçicinin erişilebilirlik adı'),
     'crumb_label': ('menu', 'Sayfa yolu (kırıntı) erişilebilirlik adı'), 'breadcrumb_home': ('menu', 'Sayfa yolunda "Ana Sayfa"'),
-    'prev': ('menu', 'Kaydırıcı: önceki'), 'next': ('menu', 'Kaydırıcı: sonraki'), 'slide': ('menu', 'Kaydırıcı: "Slayt" sözcüğü'),
+    'prev': ('menu', 'Kaydırıcı ve fotoğraf penceresi: önceki'), 'next': ('menu', 'Kaydırıcı ve fotoğraf penceresi: sonraki'),
+    'close': ('menu', 'Fotoğraf penceresi: kapat düğmesi'), 'slide': ('menu', 'Kaydırıcı: "Slayt" sözcüğü'),
     'all': ('menu', 'Filtre: Tümü'), 'group_label': ('menu', 'Sistem grubu filtresinin erişilebilirlik adı'),
     # --- ana sayfa
     'home_title': ('ana', 'Ana sayfa sekme başlığı (Google\'da başlık olarak görünür)'),
@@ -222,8 +223,12 @@ def describe(ptr, tr):
             continue
         f = t[1]
         if len(t) == 2:
+            if name == 'PROJECTS' and f == 'note':
+                return (sid, stitle, 'Sayfalar', 'Sayfa metinleri', 'Fotoğrafların altındaki not')
             return (sid, stitle, 'Sayfalar', 'Sayfa metinleri', KEY.get(f, f))
         n = int(t[2]) + 1
+        if name == 'PROJECTS' and f == 'items':
+            return (sid, stitle, 'Sayfalar', 'Proje başlıkları', 'Proje %d başlığı' % n)
         if name == 'DOCS' and f == 'cards':
             return (sid, stitle, 'Sayfalar', 'Kartlar', 'Kart %d — %s' % (n, {1: 'başlık', 2: 'açıklama'}[int(t[3])]))
         if name == 'COLORS' and f == 'swatches':

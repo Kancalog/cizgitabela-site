@@ -127,7 +127,7 @@ with sync_playwright() as pw:
     # ---- 7) görseller
     page.goto(BASE + '/yonetim/#/gorseller')
     page.wait_for_selector('.ic')
-    check(page.locator('.ic').count() == 25, '25 görsel kartı')
+    check(page.locator('.ic').count() == 45, '45 görsel kartı (25 ürün/ana sayfa + 20 proje fotoğrafı)')
     for i in range(page.locator('.ic').count()):                                  # tembel yükleme: sırayla görünür yap
         page.locator('.ic').nth(i).scroll_into_view_if_needed()
     ok_imgs = False

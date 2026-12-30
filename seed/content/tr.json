@@ -110,7 +110,7 @@
   "footer_company": "Kurumsal",
   "footer_contact": "İletişim",
   "footer_copy": "© 2026 Çizgi Yapı",
-  "footer_note": "Sitedeki görseller temsilidir.",
+  "footer_note": "Proje fotoğrafları dışındaki görseller temsilidir.",
   "wa_label": "WhatsApp",
   "address_label": "Adres",
   "phone_label": "Telefon",
@@ -329,7 +329,7 @@
   "lead": "Çizgi Yapı; teras, balkon, cephe ve ofis alanları için cam ve alüminyum sistemlerinde keşif, fiyatlandırma, üretim ve montaj hizmeti veren, Süleymanpaşa / Tekirdağ merkezli yeni kurulan bir firmadır.",
   "paras": [
    "Bir mekânı doğru kapatmak, yalnızca cam takmak değildir. Bakı, rüzgâr, kar, taşıyıcı yapı, kullanım amacı ve bütçe birlikte düşünülmeli; sonra bunlara uyan sistem seçilmelidir. Bu yüzden her işe yerinde keşifle başlıyoruz.",
-   "Yeni kurulan bir firma olarak ilk projelerimizi özenle tamamlayıp bu sitede yayınlayacağız. O zamana kadar yaptığımız tek şey, söylediklerimizi yazılı hale getirmek: ne yapacağımızı, hangi malzemeyi kullanacağımızı ve ne zaman teslim edeceğimizi teklifte açıkça belirtiyoruz."
+   "Yeni kurulan bir firma olarak ilk projelerimizden fotoğrafları Projeler sayfasında paylaşıyoruz. Bizim için önemli olan, söylediklerimizi yazılı hale getirmek: ne yapacağımızı, hangi malzemeyi kullanacağımızı ve ne zaman teslim edeceğimizi teklifte açıkça belirtiyoruz."
   ],
   "principles_h": "Nasıl çalışırız?",
   "principles": [
@@ -355,26 +355,17 @@
  },
  "PROJECTS": {
   "title": "Projeler | Çizgi Yapı",
-  "desc": "Çizgi Yapı projeleri: tamamlanan işler tamamlandıkça bu sayfada yayınlanacak.",
+  "meta": "Çizgi Yapı projelerinden fotoğraflar: kapı, pencere, cephe, korkuluk ve vitrin uygulamaları. Ücretsiz keşif: {{tel}}",
   "h1": "Projeler",
-  "lead": "Yeni kurulan bir firma olarak ilk projelerimizi tamamladıkça burada yayınlayacağız.",
-  "empty_h": "Proje fotoğrafları yakında",
-  "empty_p": "Bu sayfa, yalnızca gerçekten tamamladığımız işlerin fotoğraflarıyla dolacak. Sitedeki ürün görselleri temsilidir ve proje olarak sunulmaz.",
-  "help_h": "Bu arada ne yapabilirsiniz?",
-  "help_items": [
-   [
-    "Sistemleri inceleyin",
-    "Ürün sayfalarında her sistemin ne işe yaradığını, hangi seçeneklerle geldiğini ve nelere dikkat edilmesi gerektiğini bulabilirsiniz."
-   ],
-   [
-    "Ücretsiz keşif isteyin",
-    "Mekânınızı yerinde görür, size uygun sistemi birlikte seçeriz."
-   ],
-   [
-    "Rehberleri okuyun",
-    "Cam balkon mu kış bahçesi mi, ısıcam nedir, pergola seçerken nelere dikkat edilir? Kısa yazılarla yanıtladık."
-   ]
-  ]
+  "intro": "Projelerimizden kareler. Büyütmek için bir fotoğrafa tıklayın.",
+  "items": [
+   "Kapı, Pencere ve Cephe Sistemleri",
+   "Alüminyum Kapı ve Pencere Sistemleri",
+   "Pencereler ve Balkon Kapıları",
+   "Merdiven ve Balkon Korkulukları",
+   "Alüminyum Vitrin Sistemleri"
+  ],
+  "note": "Bu sayfadaki fotoğraflar yaptığımız işlerden alınmıştır. Sitenin diğer sayfalarındaki ürün görselleri temsilidir ve proje olarak sunulmaz."
  },
  "DOCS": {
   "title": "Dökümanlar | Çizgi Yapı",

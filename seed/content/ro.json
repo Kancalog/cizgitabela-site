@@ -110,7 +110,7 @@
   "footer_company": "Despre noi",
   "footer_contact": "Contact",
   "footer_copy": "© 2026 Çizgi Yapı",
-  "footer_note": "Imaginile de pe site sunt ilustrative.",
+  "footer_note": "Imaginile, cu excepția fotografiilor de proiect, sunt ilustrative.",
   "wa_label": "WhatsApp",
   "address_label": "Adresă",
   "phone_label": "Telefon",
@@ -329,7 +329,7 @@
   "lead": "Çizgi Yapı este o firmă nou-înființată, cu sediul în Süleymanpaşa / Tekirdağ, care oferă vizită, calcul de preț, fabricație și montaj pentru sisteme din sticlă și aluminiu destinate teraselor, balcoanelor, fațadelor și spațiilor de birouri.",
   "paras": [
    "A închide corect un spațiu nu înseamnă doar a monta sticlă. Orientarea, vântul, zăpada, structura portantă, scopul utilizării și bugetul trebuie luate în calcul împreună, iar apoi trebuie ales sistemul potrivit. De aceea începem fiecare lucrare cu o vizită la fața locului.",
-   "Fiind o firmă nou-înființată, vom finaliza cu grijă primele proiecte și le vom publica pe acest site. Până atunci, facem un singur lucru: punem în scris ce spunem. Oferta precizează clar ce vom face, ce materiale vom folosi și când vom livra."
+   "Fiind o firmă nou-înființată, publicăm pe pagina „Proiecte” fotografii din primele noastre proiecte. Pentru noi contează să punem în scris ce spunem: oferta precizează clar ce vom face, ce materiale vom folosi și când vom livra."
   ],
   "principles_h": "Cum lucrăm?",
   "principles": [
@@ -355,26 +355,17 @@
  },
  "PROJECTS": {
   "title": "Proiecte | Çizgi Yapı",
-  "desc": "Proiectele Çizgi Yapı: lucrările finalizate vor fi publicate pe această pagină pe măsură ce sunt terminate.",
+  "meta": "Fotografii din proiectele Çizgi Yapı: uși, ferestre, fațade, balustrade și vitrine. Vizită gratuită: {{tel}}",
   "h1": "Proiecte",
-  "lead": "Fiind o firmă nou-înființată, vom publica aici primele proiecte pe măsură ce le finalizăm.",
-  "empty_h": "Fotografiile proiectelor vor apărea în curând",
-  "empty_p": "Această pagină va fi completată doar cu fotografii ale lucrărilor pe care le-am finalizat cu adevărat. Imaginile produselor de pe site sunt ilustrative și nu sunt prezentate ca proiecte.",
-  "help_h": "Ce puteți face între timp?",
-  "help_items": [
-   [
-    "Explorați sistemele",
-    "Pe paginile de produs găsiți la ce folosește fiecare sistem, ce opțiuni are și la ce trebuie să fiți atenți."
-   ],
-   [
-    "Solicitați o vizită gratuită",
-    "Vedem spațiul dumneavoastră la fața locului și alegem împreună sistemul potrivit."
-   ],
-   [
-    "Citiți ghidurile",
-    "Balcon din sticlă sau grădină de iarnă? Ce este geamul termoizolant? La ce să fiți atenți când alegeți o pergolă? Am răspuns în articole scurte."
-   ]
-  ]
+  "intro": "Imagini din proiectele noastre. Faceți clic pe o fotografie pentru a o mări.",
+  "items": [
+   "Sisteme de uși, ferestre și fațade",
+   "Sisteme de uși și ferestre din aluminiu",
+   "Ferestre și uși de balcon",
+   "Balustrade pentru scări și balcoane",
+   "Sisteme de vitrine din aluminiu"
+  ],
+  "note": "Fotografiile de pe această pagină provin din lucrările noastre. Imaginile produselor de pe celelalte pagini ale site-ului sunt ilustrative și nu sunt prezentate ca proiecte."
  },
  "DOCS": {
   "title": "Documente | Çizgi Yapı",

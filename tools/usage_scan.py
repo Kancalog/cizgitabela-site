@@ -15,11 +15,26 @@ Ayrıca her metnin hangi sayfalarda göründüğü kaydedilir (panelde "Nerede g
 import copy, json, os, re, shutil, subprocess, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(ROOT, 'legacy'))
 sys.path.insert(0, os.path.join(ROOT, 'gen'))
-from i18n import translatable          # noqa: E402
 from langs import CODES, LANGS         # noqa: E402
 from content import TEXT_NS            # noqa: E402
+
+# Çevrilmeyen (her dilde aynı kalan) değerler: marka adları, bağlantılar, dosya adları, renk kodları, teknik kimlikler.
+KEEP_SET = {'ÇİZGİ', 'YAPI', 'Çizgi Yapı', '© 2026 Çizgi Yapı', 'WhatsApp', 'Çizgi Yapı · Tekirdağ'}
+KEEP_RE = [re.compile(p) for p in (
+    r'^[a-z0-9]+(?:[-_.][a-z0-9]+)*$',
+    r'^#[0-9a-fA-F]{3,8}$',
+    r'^RAL \d{4}$',
+    r'^https?://',
+    r'^[\w./-]+\.(?:html|jpg|png|svg|css|js)$',
+)]
+
+
+def translatable(s):
+    """Metin çevrilecek bir cümle/söz mü? (Harf içermeyen, marka adı ya da teknik değer olanlar çevrilmez.)"""
+    if s in KEEP_SET or not re.search(r'[^\W\d_]', s):
+        return False
+    return not any(r.match(s) for r in KEEP_RE)
 
 SHARED_EXTRA = ['/UI/footer_copy']      # çevrilmez ama sahibi düzenleyebilsin (yıl değişimi gibi)
 OPTIONAL = ['/UI/footer_note']          # boş bırakılırsa alt bilgideki not kalkar

@@ -11,6 +11,7 @@
   "/UI/quote",
   "/UI/free_survey",
   "/UI/menu",
+  "/UI/close",
   "/UI/all",
   "/UI/view_system",
   "/UI/explore_products",
@@ -189,18 +190,15 @@
   "/ABOUT/areas_h",
   "/ABOUT/areas_p",
   "/PROJECTS/title",
-  "/PROJECTS/desc",
+  "/PROJECTS/meta",
   "/PROJECTS/h1",
-  "/PROJECTS/lead",
-  "/PROJECTS/empty_h",
-  "/PROJECTS/empty_p",
-  "/PROJECTS/help_h",
-  "/PROJECTS/help_items/0/0",
-  "/PROJECTS/help_items/0/1",
-  "/PROJECTS/help_items/1/0",
-  "/PROJECTS/help_items/1/1",
-  "/PROJECTS/help_items/2/0",
-  "/PROJECTS/help_items/2/1",
+  "/PROJECTS/intro",
+  "/PROJECTS/items/0",
+  "/PROJECTS/items/1",
+  "/PROJECTS/items/2",
+  "/PROJECTS/items/3",
+  "/PROJECTS/items/4",
+  "/PROJECTS/note",
   "/DOCS/title",
   "/DOCS/desc",
   "/DOCS/h1",
@@ -1144,6 +1142,12 @@
     "kurumsal.html"
    ]
   },
+  "/UI/close": {
+   "n": 1,
+   "files": [
+    "projeler.html"
+   ]
+  },
   "/UI/all": {
    "n": 2,
    "files": [
@@ -1192,15 +1196,17 @@
    ]
   },
   "/UI/prev": {
-   "n": 1,
+   "n": 2,
    "files": [
-    "index.html"
+    "index.html",
+    "projeler.html"
    ]
   },
   "/UI/next": {
-   "n": 1,
+   "n": 2,
    "files": [
-    "index.html"
+    "index.html",
+    "projeler.html"
    ]
   },
   "/UI/slide": {
@@ -1271,11 +1277,10 @@
    ]
   },
   "/UI/process_kicker": {
-   "n": 3,
+   "n": 2,
    "files": [
     "index.html",
-    "kurumsal.html",
-    "projeler.html"
+    "kurumsal.html"
    ]
   },
   "/UI/process_h": {
@@ -2513,7 +2518,7 @@
     "projeler.html"
    ]
   },
-  "/PROJECTS/desc": {
+  "/PROJECTS/meta": {
    "n": 1,
    "files": [
     "projeler.html"
@@ -2525,61 +2530,43 @@
     "projeler.html"
    ]
   },
-  "/PROJECTS/lead": {
+  "/PROJECTS/intro": {
    "n": 1,
    "files": [
     "projeler.html"
    ]
   },
-  "/PROJECTS/empty_h": {
+  "/PROJECTS/items/0": {
    "n": 1,
    "files": [
     "projeler.html"
    ]
   },
-  "/PROJECTS/empty_p": {
+  "/PROJECTS/items/1": {
    "n": 1,
    "files": [
     "projeler.html"
    ]
   },
-  "/PROJECTS/help_h": {
+  "/PROJECTS/items/2": {
    "n": 1,
    "files": [
     "projeler.html"
    ]
   },
-  "/PROJECTS/help_items/0/0": {
+  "/PROJECTS/items/3": {
    "n": 1,
    "files": [
     "projeler.html"
    ]
   },
-  "/PROJECTS/help_items/0/1": {
+  "/PROJECTS/items/4": {
    "n": 1,
    "files": [
     "projeler.html"
    ]
   },
-  "/PROJECTS/help_items/1/0": {
-   "n": 1,
-   "files": [
-    "projeler.html"
-   ]
-  },
-  "/PROJECTS/help_items/1/1": {
-   "n": 1,
-   "files": [
-    "projeler.html"
-   ]
-  },
-  "/PROJECTS/help_items/2/0": {
-   "n": 1,
-   "files": [
-    "projeler.html"
-   ]
-  },
-  "/PROJECTS/help_items/2/1": {
+  "/PROJECTS/note": {
    "n": 1,
    "files": [
     "projeler.html"
@@ -3671,14 +3658,14 @@
    ]
   },
   "/PRODUCTS/katlanir-cam/title": {
-   "n": 9,
+   "n": 8,
    "files": [
-    "iletisim.html",
     "index.html",
     "rehber-cam-balkon-mu-kis-bahcesi-mi.html",
     "urun-cam-korkuluk.html",
     "urun-giyotin-cam.html",
-    "urun-katlanir-cam.html"
+    "urun-katlanir-cam.html",
+    "urun-ruzgarlik.html"
    ]
   },
   "/PRODUCTS/katlanir-cam/nav": {
