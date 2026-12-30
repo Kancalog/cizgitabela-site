@@ -34,7 +34,12 @@ try:
         ch = lambda g, v: g.click(f'#form button[data-v="{v}"]')
         a.click('#yeni'); a.fill('#f-ad', 'Ali <b>Bey</b>'); a.fill('#f-tel', '05330000000'); ch(a, 'Cam Balkon'); a.keyboard.type('400'); a.fill('#o0-boy', '250'); ch(a, 'Sürgülü (sürme)'); a.reload(); a.wait_for_selector('#d-form[open]')
         assert a.input_value('#f-ad') == 'Ali <b>Bey</b>' and a.input_value('#o0-en') == '400'
-        a.click('#f-ok'); bekle(a, "document.querySelectorAll('.m').length==2"); assert '2. Ali <b>Bey</b>' in a.inner_text('#liste')
+        a.click('#f-ok'); a.wait_for_selector('#d-kayit[open]'); a.wait_for_selector('#k-pdf:enabled'); a.screenshot(path='/tmp/m4.png')
+        with a.expect_download() as d: a.click('#k-pdf')
+        assert d.value.suggested_filename == 'Talep 2 Ali b Bey b.pdf', d.value.suggested_filename
+        d.value.save_as('/tmp/t1.pdf'); a.click('#k-ortak'); a.wait_for_selector('#d-ortak[open]')
+        assert a.locator('#o-sec input:checked').count() == 1 and '2. Ali' in a.inner_text('#o-mesaj') and '1. Eski' not in a.inner_text('#o-mesaj'); a.click('#d-ortak [data-kapat]')
+        bekle(a, "document.querySelectorAll('.m').length==2"); assert '2. Ali <b>Bey</b>' in a.inner_text('#liste')
         a.click('#hesap'); i = a.locator('#d-hesap input'); i.nth(1).fill('Ortak'); i.nth(2).fill('ortak'); i.nth(3).fill('ortak1234'); a.click('text=Kullanıcı ekle'); a.wait_for_selector('text=Ortak (ortak)'); a.screenshot(path='/tmp/m2.png'); a.click('#d-hesap .ana')
         o = sayfa(); o.goto(U); o.fill('#g-kul', 'ortak'); o.fill('#g-par', 'yanlis111'); o.click('#d-giris .ana'); o.wait_for_selector('text=hatalı'); o.fill('#g-par', 'ortak1234'); o.click('#d-giris .ana'); o.wait_for_selector('.m')
         assert o.locator('[data-sil]:visible').count() == 0
@@ -44,6 +49,10 @@ try:
         a.fill('#f-yer', 'Çorlu'); a.click('#f-ok'); a.wait_for_selector('text=başka biri değiştirdi'); a.click('#d-form [data-kapat]'); a.wait_for_timeout(500); assert a.locator('.m', has_text='Ali').locator('[data-p]').input_value() == '65.000'
         a.locator('.m', has_text='Ali').locator('[data-mus]').click(); a.select_option('#m-kdv', 'haric'); a.fill('#m-pesin', '40'); a.fill('#m-termin', '9'); a.press('#m-termin', 'Tab'); a.wait_for_timeout(600)
         assert '65.000 TL' in a.inner_text('#m-mesaj') and a.get_attribute('#m-wa', 'href').startswith('https://wa.me/905330000000'); a.click('#d-must [data-kapat]')
+        a.locator('.m', has_text='Ali').locator('[data-pdf]').click(); a.wait_for_selector('#k-pdf:enabled')
+        a.evaluate("()=>{navigator.canShare=()=>true;navigator.share=async o=>{window.__p=o.files[0].name+o.files[0].type}}"); a.click('#d-kayit [data-kapat]'); a.locator('.m', has_text='Ali').locator('[data-pdf]').click(); a.wait_for_selector('#k-pay:enabled'); a.click('#k-pay'); assert a.evaluate('window.__p').endswith('.pdfapplication/pdf')
+        with a.expect_download() as d: a.click('#k-pdf')
+        d.value.save_as('/tmp/t2.pdf'); a.click('#d-kayit [data-kapat]')
         a.click('#ortak'); a.wait_for_timeout(300); assert a.input_value('#o-ad') == 'Eski Ortak'; a.fill('#o-ad', 'Veli'); a.wait_for_timeout(1200)
         if a.locator('#o-sec input').count(): a.locator('#o-sec input').first.check()
         with a.expect_download() as d: a.click('#o-pdf')
